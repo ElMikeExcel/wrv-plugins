@@ -1,0 +1,15 @@
+# ExcelLoginGrace - login grace period (D132, Mike Nov 19, 2026)
+#
+# On login/reconnect a player gets this many seconds in ALL worlds
+# during which they take no damage from any cause. Grace ends early
+# on the player's first move (changing blocks) or first attack
+# (landing a hit, or firing a bow). Teleports do not end grace;
+# respawns do not grant it. 1-120; D132 fixes 10.
+grace-seconds: 10
+
+# Send the join line when grace is granted (one chat line only).
+message-on-join: true
+join-message: "Login grace: no damage for %seconds% seconds. It ends when you move or attack."
+
+# true = grant / block / end lines at INFO. Leave off in normal play.
+debug: false
