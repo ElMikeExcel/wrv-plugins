@@ -1,0 +1,63 @@
+# ExcelTDGuard - custody guard for the EternalTD boundary (Wink Reyes Valley)
+#
+# THE RULE: crossing from a non-TD world into any EternalTD world
+# snapshots foodLevel + saturation + exhaustion + allowFlight +
+# flying + flySpeed. Crossing back restores the food trio EXACTLY
+# (a player who entered at 14 food leaves at 14 - TD time is
+# hunger-neutral, never a gift) and restores the flight trio only
+# where EternalTD's own custody would have: a pre-TD flight state
+# restores exactly, and the in-session flight grant is stripped
+# only for survival/adventure players without a keep-flight
+# permission, deferred to ground contact if they are airborne.
+# Creative/spectator flight is vanilla-owned and never touched.
+# Snapshots persist in snapshots.yml, so a disconnect or a server
+# restart restores at next join. One-shot: a restore clears the
+# snapshot in the same tick.
+#
+# 0.1.1 SESSION BOUNDARY: the hub (etd_spawn) is itself a TD
+# world, so /etd quit and match end land the player in the hub
+# instead of leaving TD. A session-clone -> hub crossing now
+# restores the food trio exactly at session end, and a hub ->
+# session-clone crossing snapshots when none is held, so a second
+# match gets a fresh pre-session snapshot. Session entry also
+# starts the entry flight guard (below).
+
+# TD world matching. A world is TD when its Bukkit name OR its key
+# (World#getKey, e.g. minecraft:etd_spawn) matches an exact entry
+# or a prefix entry below. Session worlds are dynamic clones named
+# <level worldName>_<index> (etd_tutorial_0, etd_focus_0, ...), so
+# the etd_ prefix rule is what covers them - exact entries alone
+# cannot enumerate future instances (TD world-name probe,
+# 2026-11-18). The prefix does NOT match the boot scratch world
+# eternaltd_blueprint_conversion, which no player can enter.
+td-worlds:
+  names: ["etd_spawn"]
+  name-prefixes: ["etd_"]
+  keys: ["minecraft:etd_spawn"]
+  key-prefixes: ["minecraft:etd_"]
+
+# Holders of any of these permissions are never flight-stripped on
+# exit, even if their snapshot had allowFlight=false.
+keep-flight-permissions: ["essentials.fly", "exceltdguard.keepflight"]
+
+# Safety-net sweep period, in ticks (20 ticks = 1 second). The
+# sweep reconciles any crossing a teleport event missed and applies
+# deferred airborne flight strips on ground contact.
+sweep-period-ticks: 100
+
+# Entry flight guard window, in ticks (0.1.1, Marvin Bug 3): after
+# a player enters a session clone, flying is forced off every tick
+# until the player touches ground, for at most this long (200 ticks
+# = 10 seconds - a fall from any session spawn height lands well
+# inside it). The guard stops on ground contact, on leaving the
+# session clone, or on logout; it never polices flight later in a
+# match.
+entry-flight-guard-max-ticks: 200
+
+# Snapshots older than this many days are purged on enable (a
+# player who never came back). 0 = never purge.
+snapshot-max-age-days: 30
+
+# true = snapshot/restore/deferral lines at INFO. Leave off in
+# normal play.
+debug: false
