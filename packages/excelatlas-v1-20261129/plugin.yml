@@ -1,0 +1,21 @@
+name: ExcelAtlas
+version: v1
+api-version: '1.21'
+main: com.winkreyes.excelatlas.ExcelAtlas
+description: Our own map plugin on the vanilla map item — tile-cached terrain minimap (north-up, 3 zooms), player arrow, family markers with edge clamping, action-bar info line. Phase 1 core only; radar, waypoints, cave mode and the fog-of-war Atlas are later phases.
+authors: [Iris, Mike]
+depend: [ExcelItems]
+softdepend: [Geyser-Spigot, floodgate]
+
+commands:
+  atlas:
+    description: Atlas map — give, zoom, family markers, settings
+    usage: /atlas [give [player]|zoom <0|1|2|in|out>|markers <on|off>|settings]
+
+permissions:
+  excelatlas.use:
+    description: Use the Atlas (zoom, markers, settings)
+    default: true
+  excelatlas.admin:
+    description: Give Atlases to players
+    default: op
