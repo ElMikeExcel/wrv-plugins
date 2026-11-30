@@ -1,0 +1,10 @@
+INSTALLED (TEXT — LIVE-EDIT EXEMPTION) — EliteMobs goblin_invader_summon_2.yml chestplate typo fix
+Window: wrv-install-failsafe-20261130-1130 (failsafe run 20261130-1130, Nov 30, 2026; Install 1 of 2 in the chained window)
+Marker classification before placement: no foreign marker (window marker is this run's own v2 marker, run_id wrv-install-failsafe-20261130-1130, phase=text-place at placement).
+Live gate fresh on PC at placement: live file 437 B / 379793E1C5A2C6AA83316E573AF353E0AE3C87108529BEAC472E75AD03210609 — matched the packet gate exactly; line 14 "chestplate: CHAIMAIL_CHESTPLATE".
+In-place .bak: plugins/EliteMobs/custombosses/event_megapack_1/goblin_invader_summon_2.yml.bak-20261130-chestplatefix — 437 B / 379793E1C5A2C6AA83316E573AF353E0AE3C87108529BEAC472E75AD03210609 (byte-identical to pre-placement live).
+Placed: 438 B / 1598F11452B0D58A246C51F28F7B6CB3D9539F14155F234E340A37643CBEC830 — byte-equal to the candidate; line 14 "chestplate: CHAINMAIL_CHESTPLATE"; grep CHAIMAIL on the placed file = 0.
+Reload: RCON `em reload` issued 11:37 CT (bridge call interrupted by a service restart after the command had executed; NOT re-fired — verified by read-back: PC-side reload log capture fs1130-reload1-log.txt shows the EliteMobs shutdown/init sequence from 11:37:35 with zero goblin_invader_summon_2 lines, zero "incorrect entry", and latest.log shows "EliteMobs fully initialized!" at 11:37:54).
+SEVERE attributable to the placement: 0.
+Final verify (after the chained window's restart, boot 11:42:53): live file still 438 B / 1598f114… with CHAINMAIL_CHESTPLATE; grep -c "goblin_invader_summon_2" on the new boot's latest.log = 0 — the "incorrect entry for chestplate" WARN is gone at boot, closing the packet's boot-case verify.
+Run record: ~/workspace/wrv-install-queue/runs/20261130-1130-failsafe/RUN-RECORD.md
