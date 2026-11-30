@@ -1,6 +1,6 @@
-# excelprotect-0.1.15-20261129 — SOURCE record
+# excelprotect-0.1.15-20261129 â€” SOURCE record
 
-ExcelProtect 0.1.15 — exact-restore close-out, built and installed
+ExcelProtect 0.1.15 â€” exact-restore close-out, built and installed
 Nov 29, 2026.
 
 - **What it is:** full detail in BUILD-RECORD.md in this package.
@@ -14,12 +14,12 @@ Nov 29, 2026.
   recursive diff) against the port tree of record at records time,
   Nov 29, 2026.
 - **Install of record:** wrv-install-failsafe-20261129-1734, Nov 29,
-  2026 — placed ExcelProtect-0.1.15.jar (306,025 B); boot Done
+  2026 â€” placed ExcelProtect-0.1.15.jar (306,025 B); boot Done
   17:44:05 CT, READY version=0.1.15, SEVERE 0. Full record:
   INSTALLED.txt (copied into this package).
 - **Records note:** jar NOT in git (Drive only, hash-referenced in
   FINGERPRINTS.md).
-- Publication claim: wrv-plugins PR #___ (duplicate checks run Nov 29,
+- Publication claim: wrv-plugins PR #330 (duplicate checks run Nov 29,
   2026, result NO MATCH for 'excelprotect-0.1.15' / '0.1.15' before
   assembly and re-run immediately before push, NO MATCH; lane:
   Homebase git)
