@@ -40,7 +40,9 @@ public final class GearSetsTest {
         check(!GearSetMath.procReady(100, 150, 200), "proc gated inside cooldown");
         check(GearSetMath.procReady(100, 300, 200), "proc ready after cooldown");
         GearSetDef trick = all.stream().filter(d -> d.id().equals("tricksters")).findFirst().orElseThrow();
-        check(!trick.enabled(), "Trickster's ships disabled pending piece verification");
+        check(!trick.enabled(), "Trickster's ships disabled (verified Dec 1, 2026; enable is a release-pass decision)");
+        check(trick.pieceNames().equals(List.of("Trickster's Hood", "Prankster's Garb", "Mischief's Trousers", "Loki's Steps")),
+                "Trickster's piece names verified from pack main-quest item files");
         check(!GearSetMath.fullSet(trick, trick.pieceNames()), "disabled set never activates");
 
         System.out.println("GearSetsTest: " + passed + " passed, " + failed + " failed");

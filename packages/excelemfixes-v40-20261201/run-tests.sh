@@ -87,6 +87,13 @@ rm -rf build/test-classes && mkdir -p build/test-classes
   src/src/excelemfixes/questxp/TargetStore.java \
   src/src/excelemfixes/questxp/QuestXpView.java \
   src/src/excelemfixes/witherskulls/SkullMath.java \
+  src/src/excelemfixes/gearsets/GearSetDef.java \
+  src/src/excelemfixes/gearsets/GearSetMath.java \
+  src/src/excelemfixes/gearsets/GearSetDefaults.java \
+  src/src/excelemfixes/gearsets/grant/GearSetGrantDef.java \
+  src/src/excelemfixes/gearsets/grant/GearSetGrantDefaults.java \
+  src/src/excelemfixes/gearsets/grant/GrantPolicy.java \
+  src/src/excelemfixes/gearsets/grant/GrantLedger.java \
   src/src/excelemfixes/witherskulls/SkullSettings.java \
   src/src/excelemfixes/witherskulls/TopUpDecider.java \
   src/src/excelemfixes/partydrops/MultiplierMath.java \
@@ -134,6 +141,8 @@ rm -rf build/test-classes && mkdir -p build/test-classes
   src/src/excelemfixes/timedevents/TrackedEvent.java \
   $(find src/tests -name '*.java' -not -path '*bedrockabilities*')
 "$JDK/bin/java" -cp "build/test-classes:$CP" TestMain
+"$JDK/bin/java" -cp "build/test-classes:$CP" com.winkreyes.excelemfixes.GearSetsTest
+"$JDK/bin/java" -cp "build/test-classes:$CP" com.winkreyes.excelemfixes.GearSetGrantTest
 
 # bedrock-abilities suites (ported from the standalone bridge
 # 0.2.0): compiled against the pack's compile-time-only

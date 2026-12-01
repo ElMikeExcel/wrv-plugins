@@ -13,9 +13,14 @@ import java.util.List;
  * Piece display names are read from the actual pack item files
  * (gearsets inventory, Nov 30, 2026) for Eternity, the five
  * Oasis sets, and Pontis Mille. Kingdom Miner's names come from
- * BRIEF §3.1's file-level description; Trickster's (Yggdrasil)
- * slot mapping is not file-verified, so that set ships DISABLED
- * until its release pass verifies the pieces.
+ * BRIEF §3.1's file-level description (verified Dec 1, 2026:
+ * dps helmet/chest/leggings + tank boots, all diamond, slots
+ * HEAD/CHEST/LEGS/FEET by material). Trickster's (Yggdrasil)
+ * piece names + slots were verified Dec 1, 2026 from the pack's
+ * main-quest item files (Trickster's Hood / Prankster's Garb /
+ * Mischief's Trousers / Loki's Steps, all diamond Prot 5); the
+ * set still ships DISABLED - enabling it is a release-pass
+ * decision with its surfaces, not a build-side flip.
  *
  * Eternity is TRIMMED TO THE MARGIN (§9 Q5): its bonus is the
  * same +5% cap as every other set, not a bigger number for
@@ -68,7 +73,7 @@ public final class GearSetDefaults {
                         0.03, 0.03, ProcKind.DAMAGE_MARK, 0.05, 100, 240,
                         "Full set: your strikes mark targets, and marked targets take extra damage."),
                 new GearSetDef("tricksters", "Trickster's (Yggdrasil)", false,
-                        List.of("Trickster's", "Prankster's", "Mischief's", "Loki's"),
+                        List.of("Trickster's Hood", "Prankster's Garb", "Mischief's Trousers", "Loki's Steps"),
                         0.04, 0.04, ProcKind.SPEED_BURST, 1.0, 60, 300,
                         "Full set: the trickster's pace - bursts of speed as you strike.")
         );

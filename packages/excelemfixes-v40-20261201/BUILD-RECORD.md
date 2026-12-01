@@ -119,3 +119,17 @@ bonus actually does).
 
 **No install, no filing** — the build is incomplete (grant
 service owed), per the task's filing condition.
+
+---
+
+## ADDENDUM — v1 COMPLETED (Dec 1, 2026, Supervisor run 1288)
+
+The grant service (§6.3) is built, the full regression bundle is
+green, and the mirror load proof passed. Full record:
+GRANT-SERVICE-RECORD.md (same folder). New jar: 847,573 bytes,
+SHA-256 4d74e36a53bdebf730c1f8dd7f458ddba21fba86541c925c7844f32213d0ca8b
+(supersedes the bonus-engine-only jar in PR #339; the records
+follow-on updates that PR). Kingdom Miner's verified unchanged;
+Trickster's names verified + fixed, set stays disabled pending
+its release pass. Still owed before install: a BossTrial-equipped
+rig proof of a real grant dispatch.

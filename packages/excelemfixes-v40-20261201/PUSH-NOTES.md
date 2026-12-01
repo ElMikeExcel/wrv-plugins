@@ -1,26 +1,40 @@
-# PUSH-NOTES — gear-sets v1 partial build (Dec 1, 2026)
+# PUSH-NOTES — gear-sets v1 build (Dec 1, 2026; grant service completed run 1288)
 
-State: bonus engine BUILT + unit-tested; v1 NOT complete.
-Do NOT file or install from this folder until items 1–2 land.
+State: v1 COMPLETE on the build side (Dec 1, 2026, run 1288) -
+bonus engine + grant service built, full regression green,
+mirror load proof passed. See GRANT-SERVICE-RECORD.md in the
+parent folder. NOT installed, NOT filed - the Supervisor files.
 
-REMAINING, in order:
-1. Grant service (BRIEF §6.3): grant-on-completion + one-time
-   retroactive sweep (Primis first), pieces via /bossrewards
-   (never direct give), idempotent grant ledger, completion
-   verified from live EM quest data (questxp module's
-   BackpayLedger is the working precedent). New package
-   excelemfixes.gearsets.grant or a GearSetsModule sub-service.
-2. Mirror/lab load proof: load ExcelEMFixes-v40.jar on the
-   mirror, boot clean, wear a full Oasis Desert set in an EM
-   world, verify boost + proc server-side, screenshots.
-3. Verify Kingdom Miner's 4 piece display names + slots and
-   Yggdrasil Trickster's 4 piece names + slots from the pack
-   files; enable tricksters only after verification.
-4. Run the full existing test bundle (run-tests.sh) against
-   the v40 tree to prove no regression in other modules.
-5. Then: records staging + MANIFEST pointer filing (packet
-   lint per PACKET-TEMPLATE), surfaces bundle, Marvin
-   follow-up (drops already written for these).
+DONE since the partial build:
+1. Grant service (BRIEF SS6.3): package excelemfixes.gearsets.grant
+   - grant-on-completion (QuestCompleteEvent -> lockout-permission
+   check), retroactive sweep on join + /gearsets sweep (Primis
+   first), /bossrewards routing via bosstrial grantclaim emloot,
+   idempotent persisted ledger (write-through per piece, corrupt
+   file = grants refuse). /gearsets status|sweep command.
+2. Mirror load proof: local Paper mirror, Done 44.082s / 38.905s,
+   0 SEVERE, grant service ready, /gearsets console-verified.
+   (In-EM-world worn-set behaviour proof + screenshots remain
+   part of the install chain's self-test, not this build.)
+3. Kingdom Miner's names+slots VERIFIED from pack files
+   (unchanged). Trickster's names VERIFIED + FIXED to the full
+   names (Trickster's Hood / Prankster's Garb / Mischief's
+   Trousers / Loki's Steps); set stays DISABLED - enabling is
+   a release-pass decision with its surfaces.
+4. Full run-tests.sh: exit 0 - 2723/0 main, GearSetsTest 19/19,
+   GearSetGrantTest 21/21 (new), bedrock suites 0 failures.
+   plugin.yml bumped v39 -> v40 (two stale test expectations
+   aligned to v40).
+
+REMAINING (follow-on drops written Dec 1, 2026):
+- Records: update OPEN DRAFT PR #339 with this tree + new jar
+  (847,573 B, sha256 4d74e36a...). Do NOT open a second PR.
+- BossTrial-equipped rig proof of a real grant dispatch
+  (incl. the Kingdom class-loot grantclaim question) - owed
+  before install.
+- Trickster's enable + surfaces (release-pass decision).
+- Then: MANIFEST pointer filing (Supervisor), surfaces bundle,
+  Marvin follow-up (drops already written for these).
 
 GitHub: no push attempted from this seat. When a Homebase-
 capable lane picks this up, the push plan is: copy this tree

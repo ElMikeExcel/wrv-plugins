@@ -209,7 +209,7 @@ public final class TimedEventGuideTest {
                 "plugin.yml: no hard depend line at all");
         Check.ok(yml.contains("softdepend: [EliteMobs"),
                 "plugin.yml: EliteMobs remains a softdepend");
-        Check.ok(yml.contains("version: v39"), "plugin.yml: version v39");
+        Check.ok(yml.contains("version: v40"), "plugin.yml: version v40");
         Check.ok(yml.contains("excelemfixes.eventguide.admin"),
                 "plugin.yml: eventguide permission node declared");
         Check.ok(yml.contains("timed-event-guide"),

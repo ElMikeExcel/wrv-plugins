@@ -51,13 +51,14 @@ import java.util.UUID;
  * recompute on inventory close, join, and a slow periodic
  * refresh; cache the active set per player.
  *
- * NOT YET IN THIS BUILD (banked, see PUSH-NOTES): the
- * grant-on-completion / retroactive sweep service (§6.3) and
- * the /bossrewards routing. This build is the bonus engine
- * only; pieces are still earned exactly as the packs grant
- * them today.
+ * The grant-on-completion + retroactive sweep service (§6.3)
+ * lives in the grant subpackage: it verifies line completion
+ * from EliteMobs' own lockout permissions and routes missing
+ * pieces for the designated sets through ExcelBossTrial's
+ * /bossrewards claims (never a direct give), exactly once per
+ * player + set + piece (persisted ledger).
  */
-public final class GearSetsModule implements FixModule, Listener {
+public final class GearSetsModule implements FixModule, Listener, org.bukkit.command.CommandExecutor {
 
     private ModuleContext ctx;
     private boolean active;
@@ -67,6 +68,8 @@ public final class GearSetsModule implements FixModule, Listener {
     private final Map<UUID, Long> lastProcTickByPlayer = new HashMap<>();
     private final Map<UUID, Mark> markByTarget = new HashMap<>();
     private boolean debug;
+    private excelemfixes.gearsets.grant.GearSetGrantService grantService;
+    private boolean grantSweepOnJoin = true;
 
     private record Mark(UUID marker, long expiresTick, double fraction) {}
 
@@ -82,6 +85,7 @@ public final class GearSetsModule implements FixModule, Listener {
         refreshTask = Bukkit.getScheduler().runTaskTimer(ctx.plugin(),
                 () -> Bukkit.getOnlinePlayers().forEach(this::refreshPlayer), 100L, 100L);
         Bukkit.getOnlinePlayers().forEach(this::refreshPlayer);
+        startGrantService();
         ctx.logger().info("Gear Sets ready - " + sets.stream().filter(GearSetDef::enabled).count()
                 + " quest-line sets active (bonus at 4 of 4 worn).");
     }
@@ -171,7 +175,68 @@ public final class GearSetsModule implements FixModule, Listener {
         if (event.getPlayer() instanceof Player player) refreshPlayer(player);
     }
 
-    @EventHandler public void onJoin(PlayerJoinEvent event) { refreshPlayer(event.getPlayer()); }
+    @EventHandler public void onJoin(PlayerJoinEvent event) {
+        refreshPlayer(event.getPlayer());
+        if (grantService != null && grantSweepOnJoin) {
+            UUID uuid = event.getPlayer().getUniqueId();
+            Bukkit.getScheduler().runTaskLater(ctx.plugin(), () -> {
+                Player online = Bukkit.getPlayer(uuid);
+                if (online != null && online.isOnline()) grantService.sweepPlayer(online, "join-sweep");
+            }, 60L);
+        }
+    }
+
+    // ---- grant service (SS6.3) ----
+
+    private void startGrantService() {
+        ConfigurationSection cfg = ctx.moduleConfig();
+        ConfigurationSection grant = cfg != null ? cfg.getConfigurationSection("grant") : null;
+        if (grant != null && !grant.getBoolean("enabled", true)) {
+            ctx.logger().info("Gear Sets grant service disabled by config.");
+            return;
+        }
+        grantSweepOnJoin = grant == null || grant.getBoolean("sweep-on-join", true);
+        String template = grant != null
+                ? grant.getString("bossrewards-command-template",
+                        excelemfixes.gearsets.grant.GrantPolicy.DEFAULT_COMMAND_TEMPLATE)
+                : excelemfixes.gearsets.grant.GrantPolicy.DEFAULT_COMMAND_TEMPLATE;
+        boolean notify = grant == null || grant.getBoolean("notify-player", true);
+        grantService = new excelemfixes.gearsets.grant.GearSetGrantService(
+                ctx, sets, excelemfixes.gearsets.grant.GearSetGrantDefaults.all(),
+                ctx.plugin().getDataFolder(), template, notify);
+        if (Bukkit.getPluginManager().getPlugin("EliteMobs") != null) {
+            Bukkit.getPluginManager().registerEvents(
+                    new excelemfixes.gearsets.grant.GearSetQuestListener(grantService), ctx.plugin());
+        } else {
+            ctx.logger().info("Gear Sets grant service: EliteMobs absent - completion listener idle, sweeps still run.");
+        }
+        ctx.registerCommand("gearsets", List.of(), "/gearsets status|sweep [player]", this);
+        ctx.logger().info("Gear Sets grant service ready - ledger holds "
+                + grantService.ledgerGrantCount() + " granted pieces"
+                + (grantService.ledgerBroken() ? " (LEDGER BROKEN - grants disabled)" : "") + ".");
+    }
+
+    @Override
+    public boolean onCommand(org.bukkit.command.CommandSender sender, org.bukkit.command.Command command,
+                             String label, String[] args) {
+        if (grantService == null) { sender.sendMessage("Gear Sets grant service is off."); return true; }
+        String sub = args.length > 0 ? args[0].toLowerCase(java.util.Locale.ROOT) : "status";
+        if (sub.equals("sweep")) {
+            if (!sender.isOp() && !(sender instanceof Player)) { sender.sendMessage("Console/op only."); return true; }
+            Player target = args.length > 1 ? Bukkit.getPlayerExact(args[1])
+                    : (sender instanceof Player p ? p : null);
+            if (target == null) { sender.sendMessage("Usage: /gearsets sweep [online player]"); return true; }
+            int routed = grantService.sweepPlayer(target, "manual-sweep");
+            sender.sendMessage("Gear Sets sweep for " + target.getName() + ": " + routed + " piece(s) routed to /bossrewards.");
+            return true;
+        }
+        if (sender instanceof Player player) {
+            sender.sendMessage("§6[Gear Sets] §fGranted pieces so far: " + grantService.statusByPlayer(player.getUniqueId()));
+        } else {
+            sender.sendMessage("Gear Sets grant ledger: " + grantService.ledgerGrantCount() + " piece(s) granted total.");
+        }
+        return true;
+    }
 
     @EventHandler public void onQuit(PlayerQuitEvent event) {
         activeSetByPlayer.remove(event.getPlayer().getUniqueId());

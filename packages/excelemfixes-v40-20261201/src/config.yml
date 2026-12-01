@@ -2275,6 +2275,18 @@ modules:
     # can be used again or what they cost — EliteMobs' class
     # system has no such lever, so no set promises it.
     debug: false
+    # GRANT SERVICE (quest-line completion + retroactive sweep):
+    # when a player finishes a designated set's quest line, any
+    # pieces they do not already own are routed into their
+    # /bossrewards chest (ExcelBossTrial claims - never a direct
+    # give), exactly once per player + set + piece (persisted
+    # ledger in the plugin data folder). The retroactive sweep
+    # runs on join (Primis first) and via /gearsets sweep.
+    grant:
+      enabled: true
+      sweep-on-join: true
+      notify-player: true
+      bossrewards-command-template: "bosstrial grantclaim {player} emloot {file} 1"
     sets:
       eternity:
         enabled: true
@@ -2357,12 +2369,13 @@ modules:
         proc-duration-ticks: 100
         proc-cooldown-ticks: 240
       tricksters:
-        # Disabled until the Yggdrasil release pass verifies
-        # each piece's exact display name and slot from the
-        # pack files (the names below are family names only).
+        # Piece names + slots VERIFIED Dec 1, 2026 from the
+        # pack's main-quest item files (all diamond, Prot 5).
+        # Still disabled: enabling is a release-pass decision
+        # shipped with its surfaces, not a build-side flip.
         enabled: false
         display-name: "Trickster's (Yggdrasil)"
-        pieces: ["Trickster's", "Prankster's", "Mischief's", "Loki's"]
+        pieces: ["Trickster's Hood", "Prankster's Garb", "Mischief's Trousers", "Loki's Steps"]
         damage-dealt-fraction: 0.04
         damage-taken-reduction-fraction: 0.04
         proc: SPEED_BURST
