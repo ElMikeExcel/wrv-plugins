@@ -42,7 +42,7 @@ import java.util.logging.Level;
  */
 public class ExcelEMFixes extends JavaPlugin implements CommandExecutor {
 
-    public static final String VERSION = "v39";
+    public static final String VERSION = "v42";
 
     private MenuRenderer renderer;
     private final Map<String, FixModule> enabledModules =

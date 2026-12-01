@@ -1,57 +1,36 @@
-# PUSH-NOTES — gear-sets v1 build (Dec 1, 2026; grant service completed run 1288)
+# PUSH-NOTES — ExcelEMFixes v42 gear sets FINAL (Dec 1, 2026)
 
-## UPDATE — HARDENING FIX (Dec 1, 2026, ~2:33 AM run 1288 addendum; D228 drop-1796113854854)
-The jar below is SUPERSEDED. Current jar: ExcelEMFixes-v40.jar,
-851,210 B, SHA-256 df4a353acbf48d4533b394afa12874f0477e082f949e7f8349496ac956003643
-(supersedes 847,573 B / 4d74e36a…). The grant service now verifies
-claim landing in BossTrial's team-rewards.dat before ledgering and
-reconciles phantom ledger entries (see HARDENING-RECORD.md in the
-parent folder). Full run-tests.sh exit 0 (GearSetGrantTest 38/38);
-mirror boot SEVERE 0; BossTrial 0.5.7 negative rig case re-run:
-sweep ledgered NOTHING, all 4 phantoms reconciled away. PR #339's
-records update must carry THIS jar + tree, not the superseded one.
+## UPDATE — v42 REBASE SUPERSEDES ALL v40 JARS (Dec 1, 2026, Board Supervisor run 1288 addendum)
 
-State: v1 COMPLETE on the build side (Dec 1, 2026, run 1288) -
-bonus engine + grant service built, full regression green,
-mirror load proof passed. See GRANT-SERVICE-RECORD.md in the
-parent folder. NOT installed, NOT filed - the Supervisor files.
+Current candidate jar: ExcelEMFixes-v42.jar, 877,421 B,
+SHA-256 fa3503b3172b92b31781cbbb18dda6d79788503e8a568ec5dba3045dce4d13b2.
 
-DONE since the partial build:
-1. Grant service (BRIEF SS6.3): package excelemfixes.gearsets.grant
-   - grant-on-completion (QuestCompleteEvent -> lockout-permission
-   check), retroactive sweep on join + /gearsets sweep (Primis
-   first), /bossrewards routing via bosstrial grantclaim emloot,
-   idempotent persisted ledger (write-through per piece, corrupt
-   file = grants refuse). /gearsets status|sweep command.
-2. Mirror load proof: local Paper mirror, Done 44.082s / 38.905s,
-   0 SEVERE, grant service ready, /gearsets console-verified.
-   (In-EM-world worn-set behaviour proof + screenshots remain
-   part of the install chain's self-test, not this build.)
-3. Kingdom Miner's names+slots VERIFIED from pack files
-   (unchanged). Trickster's names VERIFIED + FIXED to the full
-   names (Trickster's Hood / Prankster's Garb / Mischief's
-   Trousers / Loki's Steps); set stays DISABLED - enabling is
-   a release-pass decision with its surfaces.
-4. Full run-tests.sh: exit 0 - 2723/0 main, GearSetsTest 19/19,
-   GearSetGrantTest 21/21 (new), bedrock suites 0 failures.
-   plugin.yml bumped v39 -> v40 (two stale test expectations
-   aligned to v40).
+v42 is the gear-sets delta rebased onto the LIVE v41 tree
+(fall-return + ghast-settle preserved). Built twice from clean,
+byte-identical. Tests: main suite 2798/0 incl. all v41 behavior,
+GearSetsTest 19/19, GearSetGrantTest 54/54, bedrock A/B green;
+mirror boot SEVERE 0 with fall-return + gear-sets modules ready
+(30 modules). Full record: REBASE-V42-RECORD.md in this folder.
 
-REMAINING (follow-on drops written Dec 1, 2026):
-- Records: update OPEN DRAFT PR #339 with this tree + the
-  HARDENED jar above (851,210 B, sha256 df4a353a…). Do NOT open
-  a second PR.
-- BossTrial 0.5.8-equipped rig proof of a real grant dispatch
-  landing (positive case) + the Kingdom class-loot grantclaim
-  question - still owed before install. (The 0.5.7 negative
-  case is now PROVEN by the hardening rig re-run.)
-- Trickster's enable + surfaces (release-pass decision).
-- Then: MANIFEST pointer filing (Supervisor), surfaces bundle,
-  Marvin follow-up (drops already written for these).
+The v40 gear-sets jars must NEVER be installed — they are based
+on v39 and would regress v41 fall-return and the mount settle
+fix. That covers every v40 jar stamped in the earlier notes
+below (851,210 B / df4a353a… hardened; 857,615 B / ff881cfc…
+exactly-once record; 857,622 B / fa5c5586… on disk).
 
-GitHub: no push attempted from this seat. When a Homebase-
-capable lane picks this up, the push plan is: copy this tree
-into the wrv-plugins working clone as the ExcelEMFixes v40
-build folder (same layout as the v39 build record), commit on
-a records branch, open a DRAFT PR (never merged), title
-"ExcelEMFixes v40 — gear sets module (partial: bonus engine)".
+The v42 install packet is FILED PENDING in the MANIFEST
+(Dec 1, 2026): ~/workspace/gear-sets-build-20261201/packet-v42/
+INSTALL-PACKET.md.
+
+Branch-name note: this PR's branch is still named
+record/excelemfixes-v40-20261201 (the v40 label is historical —
+the v40 commits stay in the branch history). The PR was updated
+in place per the duplicate guard; no second PR or branch.
+
+## Earlier notes (history — superseded jars, do not install)
+
+The v40 notes that previously headed this file (exactly-once
+fix, hardening fix, v1 build state) are preserved in the git
+history of this file and in HARDENING-RECORD.md /
+EXACTLY-ONCE-RECORD.md / GRANT-SERVICE-RECORD.md in the build
+folder. Their jars are superseded by v42 above.

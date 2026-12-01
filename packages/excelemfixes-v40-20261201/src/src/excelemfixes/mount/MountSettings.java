@@ -1,5 +1,6 @@
 package excelemfixes.mount;
 
+import excelemfixes.mount.core.SettlePolicy;
 import org.bukkit.configuration.ConfigurationSection;
 
 import java.util.List;
@@ -27,6 +28,10 @@ public final class MountSettings {
     private final List<String> overworldNames;
     private final boolean followTeleport;
     private final double followDistanceSquared;
+    private final boolean settleEnabled;
+    private final int settleRefreshTicks;
+    private final int settleGraceTicks;
+    private final int settleMaxTicks;
 
     private MountSettings(boolean retired, String retirementMessage,
                           double price, double npcPrice,
@@ -38,7 +43,11 @@ public final class MountSettings {
                           List<String> blockedNames,
                           List<String> overworldNames,
                           boolean followTeleport,
-                          double followDistanceSquared) {
+                          double followDistanceSquared,
+                          boolean settleEnabled,
+                          int settleRefreshTicks,
+                          int settleGraceTicks,
+                          int settleMaxTicks) {
         this.retired = retired;
         this.retirementMessage = retirementMessage;
         this.price = price;
@@ -54,6 +63,10 @@ public final class MountSettings {
         this.overworldNames = overworldNames;
         this.followTeleport = followTeleport;
         this.followDistanceSquared = followDistanceSquared;
+        this.settleEnabled = settleEnabled;
+        this.settleRefreshTicks = settleRefreshTicks;
+        this.settleGraceTicks = settleGraceTicks;
+        this.settleMaxTicks = settleMaxTicks;
     }
 
     /** Read from the module's config section; null = all defaults. */
@@ -89,7 +102,20 @@ public final class MountSettings {
                 cfg == null ? List.of("world")
                         : cfg.getStringList("worlds.overworld-names"),
                 cfg == null || cfg.getBoolean("follow-teleport", true),
-                followDistance * followDistance);
+                followDistance * followDistance,
+                cfg == null || cfg.getBoolean("settle.enabled", true),
+                SettlePolicy.refreshTicks(cfg == null
+                        ? SettlePolicy.DEFAULT_REFRESH_TICKS
+                        : cfg.getInt("settle.refresh-ticks",
+                                SettlePolicy.DEFAULT_REFRESH_TICKS)),
+                SettlePolicy.graceTicks(cfg == null
+                        ? SettlePolicy.DEFAULT_GRACE_TICKS
+                        : cfg.getInt("settle.grace-ticks",
+                                SettlePolicy.DEFAULT_GRACE_TICKS)),
+                SettlePolicy.maxTicks(cfg == null
+                        ? SettlePolicy.DEFAULT_MAX_TICKS / 20
+                        : cfg.getInt("settle.max-seconds",
+                                SettlePolicy.DEFAULT_MAX_TICKS / 20)));
     }
 
     public boolean retired() { return retired; }
@@ -115,5 +141,12 @@ public final class MountSettings {
      */
     public List<String> overworldNames() { return overworldNames; }
     public boolean followTeleport() { return followTeleport; }
+    /** The v40 settle guard: reapplies Slow Falling until
+     *  the dismissed rider lands. settleEnabled=false keeps
+     *  the legacy one-shot application. */
+    public boolean settleEnabled() { return settleEnabled; }
+    public int settleRefreshTicks() { return settleRefreshTicks; }
+    public int settleGraceTicks() { return settleGraceTicks; }
+    public int settleMaxTicks() { return settleMaxTicks; }
     public double followDistanceSquared() { return followDistanceSquared; }
 }

@@ -133,6 +133,68 @@ public final class GearSetGrantTest {
                 "reconciled ledger persists across reload");
         check(poisoned.playerUuids().contains(rig), "ledger playerUuids lists the reconciled player");
 
+        // --- Exactly-once fix (Dec 1, 2026, RIG-PROOF-058): polling before FAILED ---
+        // Lag case: the count stays flat for the first polls and
+        // rises mid-window (the cold-file emloot persist arriving
+        // late) - the wait must report landed and stop polling.
+        java.util.concurrent.atomic.AtomicInteger lagReads = new java.util.concurrent.atomic.AtomicInteger();
+        excelemfixes.gearsets.grant.ClaimVerification.PollOutcome lag =
+                excelemfixes.gearsets.grant.ClaimVerification.awaitLanded(
+                        () -> lagReads.incrementAndGet() >= 3 ? 1 : 0, 0, 16, 250, ms -> { });
+        check(lag.landed(), "polling: count rising mid-window = landed (lag case ledgers)");
+        check(lag.pollsUsed() == 3, "polling: lag case stops at the poll that saw the rise (3)");
+        // Ledger-once simulation of the service path: a lagged
+        // landing marks the piece exactly once.
+        GrantLedger lagLedger = new GrantLedger();
+        if (lag.landed()) lagLedger.markGranted(rig, "pontis-mille", 0, "2026-12-01T09:00:00Z", "manual-sweep");
+        check(lagLedger.grantCountForPlayer(rig) == 1 && lagLedger.isGranted(rig, "pontis-mille", 0),
+                "polling: lagged landing ledgers the piece exactly once");
+        // Never rises: the full window is consumed, outcome is
+        // FAILED, and the service path ledgers nothing.
+        excelemfixes.gearsets.grant.ClaimVerification.PollOutcome never =
+                excelemfixes.gearsets.grant.ClaimVerification.awaitLanded(() -> 0, 0, 16, 250, ms -> { });
+        check(!never.landed(), "polling: count never rises = FAILED after the window");
+        check(never.pollsUsed() == 16, "polling: never-rise case consumes the whole window (16 polls at 4000/250)");
+        GrantLedger neverLedger = new GrantLedger();
+        if (never.landed()) neverLedger.markGranted(rig, "pontis-mille", 0, "2026-12-01T09:00:00Z", "manual-sweep");
+        check(neverLedger.grantCountForPlayer(rig) == 0, "polling: FAILED after window ledgers nothing (retryable)");
+        // Window arithmetic + zero-window = pre-fix behaviour.
+        check(excelemfixes.gearsets.grant.ClaimVerification.maxPolls(4000, 250) == 16,
+                "polling: default window 4000 ms at 250 ms = 16 polls");
+        check(excelemfixes.gearsets.grant.ClaimVerification.maxPolls(0, 250) == 0,
+                "polling: verify-poll-ms 0 = no polls (immediate read only)");
+        check(!excelemfixes.gearsets.grant.ClaimVerification.awaitLanded(() -> 1, 0, 0, 250, ms -> { }).landed(),
+                "polling: zero poll budget never waits, even for a count that would rise");
+        // Shared-budget shape: a lagging first piece draws from
+        // the same pool the next piece would use, so one line
+        // can never stall for more than the window in total.
+        int[] sharedBudget = { excelemfixes.gearsets.grant.ClaimVerification.maxPolls(4000, 250) };
+        java.util.concurrent.atomic.AtomicInteger pieceReads = new java.util.concurrent.atomic.AtomicInteger();
+        excelemfixes.gearsets.grant.ClaimVerification.PollOutcome firstPiece =
+                excelemfixes.gearsets.grant.ClaimVerification.awaitLanded(
+                        () -> pieceReads.incrementAndGet() >= 5 ? 1 : 0, 0, sharedBudget[0], 250, ms -> { });
+        sharedBudget[0] -= firstPiece.pollsUsed();
+        check(firstPiece.landed() && sharedBudget[0] == 11,
+                "polling: shared per-line budget - first lagging piece used 5 of 16 polls, 11 remain");
+
+        // PollTracker: the scheduler-driven form the service
+        // actually uses (one read per tick of the verifier).
+        excelemfixes.gearsets.grant.ClaimVerification.PollTracker tracker =
+                new excelemfixes.gearsets.grant.ClaimVerification.PollTracker(0, 8);
+        check(tracker.onPoll(0) == excelemfixes.gearsets.grant.ClaimVerification.PollState.WAITING,
+                "tracker: flat count inside window = WAITING");
+        check(tracker.onPoll(0) == excelemfixes.gearsets.grant.ClaimVerification.PollState.WAITING,
+                "tracker: still flat = WAITING");
+        check(tracker.onPoll(1) == excelemfixes.gearsets.grant.ClaimVerification.PollState.LANDED,
+                "tracker: count rises mid-window = LANDED");
+        check(tracker.pollsUsed() == 3, "tracker: polls used counted (3)");
+        excelemfixes.gearsets.grant.ClaimVerification.PollTracker dryTracker =
+                new excelemfixes.gearsets.grant.ClaimVerification.PollTracker(2, 2);
+        check(dryTracker.onPoll(2) == excelemfixes.gearsets.grant.ClaimVerification.PollState.WAITING,
+                "tracker: first flat poll of 2 = WAITING");
+        check(dryTracker.onPoll(2) == excelemfixes.gearsets.grant.ClaimVerification.PollState.FAILED,
+                "tracker: window exhausted with no rise = FAILED (nothing ledgered)");
+
         System.out.println("GearSetGrantTest: " + passed + " passed, " + failed + " failed");
         if (failed > 0) System.exit(1);
     }

@@ -48,9 +48,27 @@ import java.util.UUID;
  * Now every dispatch is bracketed by read-backs of BossTrial's
  * claims storage (plugins/ExcelBossTrial/team-rewards.dat):
  * the piece ledgers only when the player's stored claim-record
- * count rose (ClaimVerification). A dispatch that stores
- * nothing logs a plain GEAR-SETS grant FAILED line, ledgers
- * nothing, and stays retryable on the next sweep. Sweeps also
+ * count rose (ClaimVerification). EXACTLY-ONCE FIX (Dec 1,
+ * 2026, RIG-PROOF-058.md): on a cold claims file the emloot
+ * persist lags the immediate read-back, so a dispatch whose
+ * immediate read misses is NOT failed at once - it enters a
+ * pending queue and a scheduler task re-reads the count
+ * every 5 ticks (~250 ms) inside a bounded window (config
+ * grant.verify-poll-ms, default 4000 ms = 16 polls). The
+ * polling MUST be scheduler-driven, never a sleep on the
+ * main thread: BossTrial's grant/persist completes on a
+ * later main-thread pass, so sleeping starves the very work
+ * being waited for (rig-proven: a sleep window expired
+ * while the granted claim sat queued behind it, then
+ * landed unledgered the moment the sweep returned). While
+ * a piece is pending, the rest of its line waits (count
+ * attribution stays unambiguous) and sweeps never
+ * re-dispatch it. When the count rises inside the window
+ * the piece ledgers and the verifier chains the player's
+ * next sweep, so a cold line still completes in one
+ * session; when the window expires the plain GEAR-SETS
+ * grant FAILED line logs, nothing ledgers, and the piece
+ * stays retryable on the next sweep. Sweeps also
  * reconcile first: ledger entries in excess of the player's
  * stored claim records are phantoms and are un-ledgered
  * (newest first) so an already-poisoned ledger heals itself;
@@ -66,6 +84,34 @@ public final class GearSetGrantService {
     private final String commandTemplate;
     private final boolean notifyPlayer;
     private final boolean verifyClaimLanding;
+    private final long verifyPollMs;
+    /** Poll cadence of the deferred verifier, in ticks (5 ticks = ~250 ms). */
+    private static final long VERIFY_TASK_TICKS = 5L;
+    /** Pieces dispatched but not yet verified as landed (main-thread confined). */
+    private final java.util.List<PendingGrant> pending = new java.util.ArrayList<>();
+    private org.bukkit.scheduler.BukkitTask verifyTask;
+
+    private static final class PendingGrant {
+        final UUID uuid;
+        final String playerName;
+        final String setId;
+        final int slot;
+        final String itemFile;
+        final String source;
+        final ClaimVerification.PollTracker tracker;
+
+        PendingGrant(UUID uuid, String playerName, String setId, int slot,
+                     String itemFile, String source, ClaimVerification.PollTracker tracker) {
+            this.uuid = uuid;
+            this.playerName = playerName;
+            this.setId = setId;
+            this.slot = slot;
+            this.itemFile = itemFile;
+            this.source = source;
+            this.tracker = tracker;
+        }
+    }
+
     private GrantLedger ledger = new GrantLedger();
     private boolean ledgerBroken;
 
@@ -79,6 +125,14 @@ public final class GearSetGrantService {
                                List<GearSetGrantDef> lines, File dataFolder,
                                String commandTemplate, boolean notifyPlayer,
                                boolean verifyClaimLanding) {
+        this(ctx, sets, lines, dataFolder, commandTemplate, notifyPlayer, verifyClaimLanding,
+                ClaimVerification.DEFAULT_VERIFY_POLL_MS);
+    }
+
+    public GearSetGrantService(ModuleContext ctx, List<GearSetDef> sets,
+                               List<GearSetGrantDef> lines, File dataFolder,
+                               String commandTemplate, boolean notifyPlayer,
+                               boolean verifyClaimLanding, long verifyPollMs) {
         this.ctx = ctx;
         this.sets = sets;
         this.lines = lines;
@@ -94,12 +148,29 @@ public final class GearSetGrantService {
         this.commandTemplate = commandTemplate;
         this.notifyPlayer = notifyPlayer;
         this.verifyClaimLanding = verifyClaimLanding;
+        this.verifyPollMs = Math.max(0L, Math.min(30_000L, verifyPollMs));
         try {
             this.ledger = GrantLedger.load(ledgerFile);
         } catch (java.io.IOException e) {
             this.ledgerBroken = true;
             ctx.logger().severe("Gear Sets grant ledger unreadable - grants DISABLED "
                     + "this session (refusing to risk a double grant): " + e);
+        }
+        // Deferred verifier: re-reads pending pieces' claim
+        // counts on the scheduler (see class header). Started
+        // only in a live Bukkit environment; a scheduler
+        // failure leaves the immediate-read path intact and
+        // pending pieces simply fail at their next sweep's
+        // reconcile/retry cycle via the window check in
+        // processPendingGrants being unreachable - so log it.
+        if (verifyClaimLanding && verifyPollMs > 0) {
+            try {
+                this.verifyTask = Bukkit.getScheduler().runTaskTimer(ctx.plugin(),
+                        this::processPendingGrants, VERIFY_TASK_TICKS, VERIFY_TASK_TICKS);
+            } catch (Throwable t) {
+                ctx.logger().warning("Gear Sets: deferred grant verifier could not start (" + t
+                        + ") - lagged grants will fail closed and retry on later sweeps.");
+            }
         }
     }
 
@@ -154,14 +225,22 @@ public final class GearSetGrantService {
                 ledger.grantedPieces(player.getUniqueId(), line.setId()));
         int routed = 0;
         for (int slot : missing) {
+            // A piece already awaiting deferred verification is
+            // never re-dispatched (that re-dispatch is exactly
+            // the duplicate the exactly-once fix exists to kill),
+            // and the rest of the line waits behind it so the
+            // count rise can only be attributed to that piece.
+            if (hasPending(player.getUniqueId(), line.setId())) break;
             String itemFile = line.itemFiles().get(slot);
             String command = GrantPolicy.routeCommand(commandTemplate, player.getName(), itemFile);
-            // Read-back bracket: BossTrial persists a stored claim
-            // synchronously inside its command handling, so the
-            // claims file read immediately after dispatch is the
-            // post-state. The dispatch boolean alone is never
-            // trusted (it is true even for a usage-line rejection).
+            // Read-back bracket: the dispatch boolean alone is
+            // never trusted (it is true even for a usage-line
+            // rejection). The immediate read is the fast path;
+            // on a cold claims file the emloot persist lags it,
+            // so a miss is polled (below) before it may fail.
             byte[] claimsBefore = verifyClaimLanding ? readClaimsFile() : null;
+            int claimsBeforeCount = verifyClaimLanding
+                    ? ClaimVerification.countClaimRecords(claimsBefore, player.getUniqueId()) : 0;
             boolean ok;
             try {
                 ok = Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
@@ -172,11 +251,29 @@ public final class GearSetGrantService {
             }
             if (ok && verifyClaimLanding) {
                 ok = ClaimVerification.landed(claimsBefore, readClaimsFile(), player.getUniqueId());
+                if (!ok && verifyPollMs > 0 && verifyTask != null) {
+                    // Lag window: hand the piece to the deferred
+                    // verifier instead of failing it. The plain
+                    // FAILED line is logged only if the window
+                    // expires with no rise (processPendingGrants).
+                    int maxPolls = ClaimVerification.maxPolls(verifyPollMs,
+                            VERIFY_TASK_TICKS * 50L);
+                    pending.add(new PendingGrant(player.getUniqueId(), player.getName(),
+                            line.setId(), slot, itemFile, source,
+                            new ClaimVerification.PollTracker(claimsBeforeCount, maxPolls)));
+                    ctx.logger().info("GEAR-SETS grant verify pending player=" + player.getName()
+                            + " set=" + line.setId() + " piece=" + slot + " item=" + itemFile
+                            + " - no new claim on the immediate read-back; polling BossTrial"
+                            + " claims storage for up to " + verifyPollMs + " ms before"
+                            + " declaring failure (lagged emloot persist).");
+                    break;
+                }
                 if (!ok) {
                     ctx.logger().warning("GEAR-SETS grant FAILED player=" + player.getName()
                             + " set=" + line.setId() + " piece=" + slot + " item=" + itemFile
                             + " - dispatch reported success but no new claim for this player"
-                            + " appeared in BossTrial claims storage (team-rewards.dat); the"
+                            + " appeared in BossTrial claims storage (team-rewards.dat) within"
+                            + " the " + verifyPollMs + " ms verify window; the"
                             + " emloot route was rejected or is unavailable. NOT ledgered;"
                             + " the next sweep retries it.");
                     continue;
@@ -188,18 +285,8 @@ public final class GearSetGrantService {
                         + ") - not ledgered; the next sweep retries it.");
                 continue;
             }
-            ledger.markGranted(player.getUniqueId(), line.setId(), slot,
-                    OffsetDateTime.now().toString(), source);
-            try {
-                ledger.save(ledgerFile);
-            } catch (java.io.IOException e) {
-                ctx.logger().severe("Gear Sets grant ledger SAVE FAILED after routing "
-                        + player.getName() + " / " + line.setId() + " piece " + slot + ": " + e);
-            }
+            ledgerPiece(player.getUniqueId(), player.getName(), line.setId(), slot, itemFile, source);
             routed++;
-            ctx.logger().info("GEAR-SETS grant player=" + player.getName() + " set=" + line.setId()
-                    + " piece=" + slot + " item=" + itemFile + " source=" + source
-                    + " route=/bossrewards");
         }
         if (routed > 0 && notifyPlayer) {
             player.sendMessage("§6[Gear Set] §fYou completed the " + set.displayName()
@@ -212,6 +299,75 @@ public final class GearSetGrantService {
             }
         }
         return routed;
+    }
+
+    /** Mark + persist one verified piece and log the grant line. */
+    private void ledgerPiece(UUID uuid, String playerName, String setId, int slot,
+                             String itemFile, String source) {
+        ledger.markGranted(uuid, setId, slot, OffsetDateTime.now().toString(), source);
+        try {
+            ledger.save(ledgerFile);
+        } catch (java.io.IOException e) {
+            ctx.logger().severe("Gear Sets grant ledger SAVE FAILED after routing "
+                    + playerName + " / " + setId + " piece " + slot + ": " + e);
+        }
+        ctx.logger().info("GEAR-SETS grant player=" + playerName + " set=" + setId
+                + " piece=" + slot + " item=" + itemFile + " source=" + source
+                + " route=/bossrewards");
+    }
+
+    private boolean hasPending(UUID uuid, String setId) {
+        for (PendingGrant p : pending) {
+            if (p.uuid.equals(uuid) && p.setId.equals(setId)) return true;
+        }
+        return false;
+    }
+
+    public int pendingCount() { return pending.size(); }
+
+    /**
+     * Deferred verifier tick (scheduler, every 5 ticks): one
+     * re-read per pending piece. LANDED ledgers the piece and
+     * chains the player's next sweep (if online) so the rest
+     * of the line follows in the same session; FAILED (window
+     * expired, count never rose) logs the plain failure line
+     * and drops the piece - nothing ledgered, retryable on
+     * the next sweep. WAITING keeps the piece queued.
+     */
+    private void processPendingGrants() {
+        if (pending.isEmpty() || ledgerBroken) return;
+        byte[] claims = readClaimsFile();
+        java.util.List<PendingGrant> landedNow = new java.util.ArrayList<>();
+        java.util.Iterator<PendingGrant> it = pending.iterator();
+        while (it.hasNext()) {
+            PendingGrant p = it.next();
+            int count = ClaimVerification.countClaimRecords(claims, p.uuid);
+            ClaimVerification.PollState state = p.tracker.onPoll(count);
+            if (state == ClaimVerification.PollState.LANDED) {
+                it.remove();
+                ctx.logger().info("GEAR-SETS grant verify: claim for player=" + p.playerName
+                        + " set=" + p.setId + " piece=" + p.slot
+                        + " appeared after " + p.tracker.pollsUsed() + " poll(s) inside the "
+                        + verifyPollMs + " ms window (lagged emloot persist) - ledgering.");
+                ledgerPiece(p.uuid, p.playerName, p.setId, p.slot, p.itemFile, p.source);
+                landedNow.add(p);
+            } else if (state == ClaimVerification.PollState.FAILED) {
+                it.remove();
+                ctx.logger().warning("GEAR-SETS grant FAILED player=" + p.playerName
+                        + " set=" + p.setId + " piece=" + p.slot + " item=" + p.itemFile
+                        + " - dispatch reported success but no new claim for this player"
+                        + " appeared in BossTrial claims storage (team-rewards.dat) within"
+                        + " the " + verifyPollMs + " ms verify window; the"
+                        + " emloot route was rejected or is unavailable. NOT ledgered;"
+                        + " the next sweep retries it.");
+            }
+        }
+        for (PendingGrant p : landedNow) {
+            Player online = Bukkit.getPlayer(p.uuid);
+            if (online != null && online.isOnline()) {
+                sweepPlayer(online, p.source);
+            }
+        }
     }
 
     /** Raw BossTrial claims storage; absent/unreadable reads as empty (fail-closed). */
@@ -228,6 +384,7 @@ public final class GearSetGrantService {
 
     public File claimsFile() { return claimsFile; }
     public boolean verifyClaimLanding() { return verifyClaimLanding; }
+    public long verifyPollMs() { return verifyPollMs; }
 
     /**
      * Un-ledger phantom entries for one player: ledger entries in

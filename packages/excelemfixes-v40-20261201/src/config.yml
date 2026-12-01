@@ -952,6 +952,24 @@ modules:
     # throw would make the charm useless.
     follow-teleport: true
     follow-distance: 48
+    # RIDE-IN SETTLE (v40). When a world crossing dismisses a
+    # mount in the Overworld, the rider is floated down: Slow
+    # Falling is REAPPLIED until the rider lands, so a despawn
+    # at any height can never become a fall death. (The pre-v40
+    # one-shot 120-tick dose expired mid-descent at altitude:
+    # the v38 self-test lost 9.2 HP on a ~25-block descent.)
+    settle:
+      # The guard itself. false = the legacy one-shot dose.
+      enabled: true
+      # Ticks between landing checks / reapplications.
+      refresh-ticks: 10
+      # Ticks the guard stays armed for a rider who reads
+      # grounded at the crossing, covering a fall that begins
+      # just after it (the v38 self-test control case).
+      grace-ticks: 200
+      # Hard bound on one settle, in seconds. A bound, not
+      # the mechanism: landing ends the settle long before.
+      max-seconds: 300
     # THE GHAST TIER — the Ghast Charm (ExcelItems registry
     # ID 9, permanent), this module's premium product (0.8.0):
     # a second carry-and-toggle charm that calls a flying
@@ -2254,6 +2272,110 @@ modules:
     debug: false
 
   # ==========================================================
+  # MODULE: fall-return  (no commands — a background fix)
+  # ==========================================================
+  fall-return:
+    enabled: true
+    # WHY THIS MODULE EXISTS (the REASON): observed live,
+    # Nov 30, 2026 — in the Primis Blood Temple sanctum the
+    # final boss's own fireballs break the arena floor at
+    # point-blank range (that pack ships its sanctum with
+    # explosion block damage on), the boss falls through its
+    # own holes, is fall-damage-invulnerable, and ends up
+    # buried under the arena: its recorded height stepped
+    # y=22 -> 16 over about a minute and its final phase
+    # spawned seven blocks under its y=23 arena, frozen, and
+    # never died. Players cannot reach it, it cannot reach
+    # players — the fight is a softlock. Fixing that one
+    # pack's switch stops that one arena; this module is the
+    # general guard for the whole class of failure.
+    #
+    # WHAT IT DOES: every EliteMobs elite in combat is
+    # watched against the point EliteMobs placed it — a
+    # custom boss's persistent location (stable across
+    # phases and respawns; a phase spawns where the previous
+    # phase died, so the plain spawn location would follow a
+    # falling boss down), or any other elite's spawn
+    # location. An elite that falls at least
+    # y-drop-threshold blocks below that point, stays there
+    # for sustain-millis without navigating (horizontal
+    # drift restarts the wait), and has no player within
+    # player-near-radius of it is teleported back to the
+    # placement point. Its health, damagers, target and
+    # phase state are never touched — the fight continues
+    # from the top of the arena. An elite in the void band
+    # at the world's floor is returned at once.
+    #
+    # WHAT IT NEVER MOVES: elites not in combat (wandering
+    # elites are left alone), flying kinds (ghast, blaze,
+    # phantom, bee, bat, allay, vex, ender dragon, wither)
+    # and anything without gravity or riding a vehicle, and
+    # any boss file listed in excluded-boss-files. A boss
+    # knocked around INSIDE its arena is never moved: the
+    # drop, the wait, the no-drift and the no-player-near
+    # conditions must all hold together. Returns per fight
+    # are capped (max-returns-per-fight, with a cooldown
+    # between them), so a boss designed to descend between
+    # floors is never fought forever — exclude its file
+    # below and it is never moved at all.
+    #
+    # It complements the leash module (the horizontal
+    # guard): a boss falling straight down through its own
+    # floor barely moves horizontally, so the leash never
+    # engages; a leash return deaggroes, which drops this
+    # module's combat condition, so the two never
+    # double-handle.
+    #
+    # OWNER-USABILITY (D246): shipped defaults are generic
+    # — no boss, world, pack or arena is named in code or
+    # defaults. EliteMobs is a softdepend only: absent, the
+    # module logs one line, stays inert, and the pack boots
+    # clean.
+    #
+    # How far below its placement point (in blocks) an
+    # elite must be before the guard considers it fallen
+    # out. The specimen's drop was 7 blocks.
+    y-drop-threshold: 6.0
+    # How often the guard polls, in ticks (20 = 1 second).
+    check-interval-ticks: 10
+    # How long the elite must stay below the threshold,
+    # stranded, before it is returned.
+    sustain-millis: 3000
+    # Horizontal movement (blocks) from where the wait
+    # started that counts as navigating and restarts the
+    # wait — a boss pacing or descending by design is left
+    # alone.
+    drift-allowance: 2.5
+    # If any player is within this distance (blocks, 3D)
+    # of the stranded elite, the fight is reachable where
+    # it stands and the elite is not returned.
+    player-near-radius: 6.0
+    # Minimum time between two returns of the same elite.
+    cooldown-millis: 10000
+    # Most returns for one elite in one fight; the counter
+    # resets after fight-reset-millis out of combat.
+    max-returns-per-fight: 5
+    fight-reset-millis: 30000
+    # The void band: an elite at or below the world's
+    # minimum height plus this margin (and below the drop
+    # threshold) is returned immediately, no wait.
+    void-margin: 2.0
+    # Boss filenames (EliteMobs custom boss files) that
+    # are never returned — for bosses designed around
+    # dropping between floors or phases. Shipped empty.
+    excluded-boss-files: []
+    # World allowlist: when non-empty, only these worlds
+    # are guarded. Shipped empty = every world.
+    worlds: []
+    # Append one line per return to
+    # fall-return-returns.log in the plugin data folder
+    # (the same line also goes to the server log).
+    log-returns: true
+    # Extra per-poll diagnostics at INFO. Leave off in
+    # normal operation.
+    debug: false
+
+  # ==========================================================
   # MODULE: gear-sets  (no commands — a background bonus module)
   # ==========================================================
   gear-sets:
@@ -2300,6 +2422,22 @@ modules:
       # runs that pass on demand. Leave this ON; turning it off
       # restores the pre-hardening trust-the-dispatch behaviour.
       verify-claim-landing: true
+      # VERIFY POLLING (Dec 1, 2026 exactly-once fix): on a cold
+      # claims file BossTrial's emloot persist can lag the
+      # read-back above - the grant has landed but the file does
+      # not show it yet. A dispatch whose immediate read misses
+      # is therefore not failed at once: it is re-checked on the
+      # server scheduler every quarter second for up to this many
+      # milliseconds before the failure is declared. (Scheduler
+      # checks, never a pause in the sweep: BossTrial finishes
+      # the grant on a later server pass, so pausing to wait
+      # would block the very grant being waited for.) If the
+      # count rises inside the window the piece ledgers
+      # normally; only a count that never rises fails, ledgers
+      # nothing, and retries next sweep. 0 restores the
+      # immediate-read-only behaviour. (Wink Reyes Valley runs
+      # the shipped 4000.)
+      verify-poll-ms: 4000
     sets:
       eternity:
         enabled: true

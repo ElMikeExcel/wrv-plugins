@@ -202,9 +202,12 @@ public final class GearSetsModule implements FixModule, Listener, org.bukkit.com
                 : excelemfixes.gearsets.grant.GrantPolicy.DEFAULT_COMMAND_TEMPLATE;
         boolean notify = grant == null || grant.getBoolean("notify-player", true);
         boolean verifyLanding = grant == null || grant.getBoolean("verify-claim-landing", true);
+        long verifyPollMs = grant != null ? grant.getLong("verify-poll-ms",
+                excelemfixes.gearsets.grant.ClaimVerification.DEFAULT_VERIFY_POLL_MS)
+                : excelemfixes.gearsets.grant.ClaimVerification.DEFAULT_VERIFY_POLL_MS;
         grantService = new excelemfixes.gearsets.grant.GearSetGrantService(
                 ctx, sets, excelemfixes.gearsets.grant.GearSetGrantDefaults.all(),
-                ctx.plugin().getDataFolder(), template, notify, verifyLanding);
+                ctx.plugin().getDataFolder(), template, notify, verifyLanding, verifyPollMs);
         if (Bukkit.getPluginManager().getPlugin("EliteMobs") != null) {
             Bukkit.getPluginManager().registerEvents(
                     new excelemfixes.gearsets.grant.GearSetQuestListener(grantService), ctx.plugin());

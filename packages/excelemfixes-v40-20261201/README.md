@@ -265,6 +265,67 @@ powers) are never affected. Scope it with
 `no-combat-end-heal-boss-files`, or switch it off to restore
 EliteMobs' stock combat-end behavior.
 
+### fall-return — Fall Return (default: ON)
+
+**The defect:** a boss can fall out of its own arena and softlock
+its fight. Observed live (Nov 30, 2026): in the Primis Blood Temple
+sanctum the final boss's own fireballs break the arena floor at
+point-blank range, the boss falls through, is fall-damage
+invulnerable, and ends up buried under the arena — its recorded
+height stepped down seven blocks under the floor and its final
+phase spawned down there, frozen, and never died. Players cannot
+reach it, it cannot reach players, and nothing in EliteMobs notices:
+its leash (and this pack's leash module) only measures *horizontal*
+distance, and a boss that falls straight down barely moves
+horizontally. Any pack whose boss breaks terrain, knocks itself
+around, or fights over a pit can do this.
+
+**The fix:** the module watches every EliteMobs elite in combat
+against the point EliteMobs placed it — a custom boss's persistent
+location (stable across phases and respawns; a phase spawns where
+the previous phase died, so the plain spawn location would follow a
+falling boss down), or any other elite's spawn location. An elite
+that falls at least `y-drop-threshold` blocks below that point
+(default **6**), stays there for `sustain-millis` (default 3 s)
+without navigating (horizontal drift restarts the wait), and has no
+player within `player-near-radius` (default 6 blocks) is teleported
+back to the placement point. An elite in the void band at the
+world's floor comes back at once.
+
+**Questions, in plain language:**
+
+- *What happens to the boss and the fight?* Only its position
+  changes. Health, damagers, target and phase state are never
+  touched — the fight continues from the top of the arena, at
+  exactly the HP the boss had in the hole.
+- *Will it yank a boss I'm legitimately fighting on a lower
+  floor?* No. If a player is within `player-near-radius` of the
+  boss, it is not returned — the fight is reachable where it
+  stands. A boss that keeps moving (a designed descent, pacing a
+  lower floor) restarts the wait by drifting and is left alone.
+  And returns are capped per fight (`max-returns-per-fight`,
+  default 5, with a cooldown between them), so a boss designed
+  around dropping is never fought forever.
+- *What is never moved?* Elites not in combat (a wandering elite
+  that falls in a hole stays there), flying kinds (ghast, blaze,
+  phantom, bee, bat, allay, vex, ender dragon, wither), anything
+  without gravity or riding a vehicle, and any boss file you list
+  in `excluded-boss-files`.
+- *What does it cost / need?* Nothing but EliteMobs (a softdepend —
+  without it the module logs one line and stays inert). No items,
+  no player data, no EliteMobs files are ever read for writing or
+  edited; every return is logged to the server log and, with
+  `log-returns` on (default), appended to
+  `fall-return-returns.log` in the data folder.
+- *How do I turn it off?* Set `modules.fall-return.enabled: false`
+  and reload. Nothing else changes: with the module off, bosses
+  behave exactly as stock EliteMobs.
+- *What stays unchanged?* Everything else — this module only ever
+  teleports a stranded in-combat elite back to the point EliteMobs
+  itself placed it. It composes with the leash module: a leash
+  return deaggroes, which ends this module's combat condition, so
+  the two never double-handle.
+
 ### seal-restore — Seal Restore (default: ON, no rows = no-op)
 
 **The defect:** EliteMobs content can seal an arena when a boss spawns

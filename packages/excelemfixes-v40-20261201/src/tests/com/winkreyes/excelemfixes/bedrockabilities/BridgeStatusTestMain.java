@@ -84,7 +84,7 @@ public final class BridgeStatusTestMain {
         // frozen surface is the command/permission shape, checked
         // below; the module's own version discipline is the pack's.
         String yml = Files.readString(Path.of("src/plugin.yml"));
-        check("plugin.yml version v40 (pack)", yml.contains("version: v40"), yml.lines().findFirst().orElse(""));
+        check("plugin.yml version v42 (pack)", yml.contains("version: v42"), yml.lines().findFirst().orElse(""));
         check("plugin.yml admin node", yml.contains("exceleitemobsabilitybedrockbridge.admin:"), "node missing");
         check("plugin.yml admin default op", yml.contains("default: op"), "default missing");
         check("plugin.yml description names /abilities status surface", yml.contains("/abilities"), "command missing");

@@ -510,7 +510,7 @@ public final class GhastMountService implements Listener {
         // nobody falls out of the sky because a border rule fired.
         if (hadMount && MountWorldMessages.isOverworld(
                 player.getWorld().getName(), settings.overworldNames())) {
-            MountService.settle(player);
+            MountService.settle(plugin, player, settings);
             tellOverworld(player, MessageThrottle.Kind.ENTRY_DISMISSAL,
                     MountWorldMessages.ENTRY_DISMISSAL);
         }

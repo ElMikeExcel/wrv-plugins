@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build ExcelEMFixes-v40.jar (deterministic: two builds byte-identical).
+# Build ExcelEMFixes-v42.jar (deterministic: two builds byte-identical).
 # Manual javac route, same as the other Excel plugins: house build-libs
 # Paper API jar + kyori 4.20 set. SnakeYAML + Gson are used directly
 # (Paper provides both at runtime). EliteMobs is a compile-time-only
@@ -75,7 +75,7 @@ CP="$CP:$RT/io/netty/netty-transport/4.2.15.Final/netty-transport-4.2.15.Final.j
 rm -rf build/classes && mkdir -p build/classes
 "$JDK/bin/javac" --release 21 -proc:none -nowarn -cp "$CP" -d build/classes $(find src/src -name '*.java')
 cp src/plugin.yml src/config.yml src/quest-destinations.yml src/drops-index.yml src/tracker-catalog.yml src/seal-restore.yml src/clarity-menus.yml src/quest-xp.yml src/backpay.yml build/classes/
-OUT=ExcelEMFixes-v40.jar
+OUT=ExcelEMFixes-v42.jar
 rm -f "$OUT"
 "$JDK/bin/jar" --create --file "$OUT" --date=2026-11-25T00:00:00-06:00 -C build/classes .
 sha256sum "$OUT"

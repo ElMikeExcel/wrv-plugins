@@ -6,6 +6,7 @@ import excelemfixes.dropguide.DropGuideModule;
 import excelemfixes.foodheal.FoodHealModule;
 import excelemfixes.jobsdummy.JobsDummyGateModule;
 import excelemfixes.leash.LeashModule;
+import excelemfixes.fallreturn.FallReturnModule;
 import excelemfixes.seal.SealRestoreModule;
 import excelemfixes.questdest.QuestDestinationModule;
 import excelemfixes.tracker.TrackerModule;
@@ -51,6 +52,7 @@ public final class ModuleRegistry {
                 new TrackerModule(),
                 new FoodHealModule(),
                 new LeashModule(),
+                new FallReturnModule(),
                 new SealRestoreModule(),
                 new JobsDummyGateModule(),
                 new EndermanResistanceModule(),

@@ -3,6 +3,7 @@ package excelemfixes.mount;
 import excelemfixes.mount.core.HorseVariant;
 import excelemfixes.mount.core.MessageThrottle;
 import excelemfixes.mount.core.MountWorldMessages;
+import excelemfixes.mount.core.SettlePolicy;
 import excelemfixes.mount.core.WorldRules;
 import excelemfixes.shared.TextUtil;
 import org.bukkit.ChatColor;
@@ -413,7 +414,7 @@ public final class MountService implements Listener {
         // in case the crossing left them airborne.
         if (hadMount && MountWorldMessages.isOverworld(
                 player.getWorld().getName(), settings.overworldNames())) {
-            settle(player);
+            settle(plugin, player, settings);
             tellOverworld(player, MessageThrottle.Kind.ENTRY_DISMISSAL,
                     MountWorldMessages.ENTRY_DISMISSAL);
         }
@@ -480,18 +481,73 @@ public final class MountService implements Listener {
     }
 
     /**
-     * Land a dismissed rider gently: the fall distance is
-     * cleared and, when the crossing left them airborne, a few
-     * seconds of Slow Falling float them down - a despawn at
-     * height must never become a fall death (the ghast case).
-     * Shared with the ghast service.
+     * Land a dismissed rider gently (v40): a watcher reapplies
+     * Slow Falling until the rider actually lands, so a despawn
+     * at ANY height can never become a fall death - the v38/v39
+     * one-shot 120-tick dose expired mid-descent at altitude
+     * (v38 self-test: 9.2 HP lost on a ~25-block descent) and
+     * its airborne-at-the-instant gate missed a control
+     * crossing that read grounded. The watcher is armed
+     * regardless of the grounded read and stays armed through
+     * a grace window (SettlePolicy). Shared with the ghast
+     * service.
      */
-    static void settle(Player player) {
+    private static final java.util.Map<UUID, BukkitTask> SETTLE_WATCHES =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    static void settle(org.bukkit.plugin.Plugin plugin, Player player,
+                       MountSettings settings) {
         player.setFallDistance(0f);
-        if (!player.isOnGround()) {
-            player.addPotionEffect(new org.bukkit.potion.PotionEffect(
-                    org.bukkit.potion.PotionEffectType.SLOW_FALLING,
-                    120, 0, false, false));
+        if (!settings.settleEnabled()) {
+            // Legacy one-shot path (the pre-v40 behaviour),
+            // kept behind the toggle for comparison/rollback.
+            if (!player.isOnGround()) {
+                applySlowFalling(player);
+            }
+            return;
         }
+        UUID id = player.getUniqueId();
+        BukkitTask previous = SETTLE_WATCHES.remove(id);
+        if (previous != null) previous.cancel();
+        final int refresh = settings.settleRefreshTicks();
+        final int grace = settings.settleGraceTicks();
+        final int max = settings.settleMaxTicks();
+        final boolean[] seenAirborne = { !player.isOnGround() };
+        final int[] elapsed = { 0 };
+        if (seenAirborne[0]) applySlowFalling(player);
+        BukkitTask task = plugin.getServer().getScheduler().runTaskTimer(
+                plugin, () -> {
+                    if (!player.isOnline() || player.isDead()) {
+                        stopSettleWatch(id);
+                        return;
+                    }
+                    elapsed[0] += refresh;
+                    boolean airborne = !player.isOnGround()
+                            && !player.isInWater()
+                            && !player.isGliding() && !player.isFlying();
+                    if (airborne) seenAirborne[0] = true;
+                    if (SettlePolicy.isFinished(airborne, seenAirborne[0],
+                            elapsed[0], grace, max)) {
+                        if (!airborne) player.setFallDistance(0f);
+                        stopSettleWatch(id);
+                        return;
+                    }
+                    if (SettlePolicy.shouldApply(airborne, elapsed[0], max)) {
+                        player.setFallDistance(0f);
+                        applySlowFalling(player);
+                    }
+                }, refresh, refresh);
+        SETTLE_WATCHES.put(id, task);
+    }
+
+    private static void applySlowFalling(Player player) {
+        player.addPotionEffect(new org.bukkit.potion.PotionEffect(
+                org.bukkit.potion.PotionEffectType.SLOW_FALLING,
+                SettlePolicy.EFFECT_TICKS, 0, false, false));
+    }
+
+    private static void stopSettleWatch(UUID id) {
+        BukkitTask task = SETTLE_WATCHES.remove(id);
+        if (task != null) task.cancel();
     }
 }

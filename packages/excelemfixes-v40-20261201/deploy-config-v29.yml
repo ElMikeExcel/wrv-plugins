@@ -918,6 +918,24 @@ modules:
     # throw would make the charm useless.
     follow-teleport: true
     follow-distance: 48
+    # RIDE-IN SETTLE (v40). When a world crossing dismisses a
+    # mount in the Overworld, the rider is floated down: Slow
+    # Falling is REAPPLIED until the rider lands, so a despawn
+    # at any height can never become a fall death. (The pre-v40
+    # one-shot 120-tick dose expired mid-descent at altitude:
+    # the v38 self-test lost 9.2 HP on a ~25-block descent.)
+    settle:
+      # The guard itself. false = the legacy one-shot dose.
+      enabled: true
+      # Ticks between landing checks / reapplications.
+      refresh-ticks: 10
+      # Ticks the guard stays armed for a rider who reads
+      # grounded at the crossing, covering a fall that begins
+      # just after it (the v38 self-test control case).
+      grace-ticks: 200
+      # Hard bound on one settle, in seconds. A bound, not
+      # the mechanism: landing ends the settle long before.
+      max-seconds: 300
     # THE GHAST TIER — the Ghast Charm (ExcelItems registry
     # ID 9, permanent), this module's premium product (0.8.0):
     # a second carry-and-toggle charm that calls a flying

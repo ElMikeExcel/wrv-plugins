@@ -17,6 +17,7 @@ public class TestMain {
         BonusPolicyTest.run();
         LeashRemovalPolicyTest.run();
         ReturnPolicyTest.run();
+        FallReturnPolicyTest.run();
         SealRestoreDataTest.run();
         DummyBossListTest.run();
         EndermanResistanceTest.run();
@@ -55,6 +56,7 @@ public class TestMain {
         GuideTextTest.run();
         SigilClaimTest.run();
         MountWorldMessagesTest.run();
+        MountSettleTest.run();
         TimedEventGuideTest.run();
         System.out.println("TOTAL: " + Check.passed + " passed, " + Check.failed + " failed");
         if (Check.failed > 0) System.exit(1);

@@ -35,6 +35,7 @@ rm -rf build/test-classes && mkdir -p build/test-classes
   src/src/excelemfixes/foodheal/BonusPolicy.java \
   src/src/excelemfixes/leash/LeashRemovalPolicy.java \
   src/src/excelemfixes/leash/ReturnPolicy.java \
+  src/src/excelemfixes/fallreturn/FallReturnPolicy.java \
   src/src/excelemfixes/seal/SealRestoreData.java \
   src/src/excelemfixes/jobsdummy/DummyBossList.java \
   src/src/excelemfixes/enderman/ResistanceMath.java \
@@ -120,6 +121,7 @@ rm -rf build/test-classes && mkdir -p build/test-classes
   src/src/excelemfixes/mount/core/WorldRules.java \
   src/src/excelemfixes/mount/core/MountWorldMessages.java \
   src/src/excelemfixes/mount/core/MessageThrottle.java \
+  src/src/excelemfixes/mount/core/SettlePolicy.java \
   src/src/excelemfixes/bedrockabilities/GuideStyle.java \
   src/src/excelemfixes/bedrockabilities/GuideText.java \
   src/src/excelemfixes/bedrockabilities/GuideStyleResolver.java \
