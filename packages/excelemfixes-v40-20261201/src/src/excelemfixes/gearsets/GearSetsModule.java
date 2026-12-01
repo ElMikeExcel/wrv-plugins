@@ -201,16 +201,17 @@ public final class GearSetsModule implements FixModule, Listener, org.bukkit.com
                         excelemfixes.gearsets.grant.GrantPolicy.DEFAULT_COMMAND_TEMPLATE)
                 : excelemfixes.gearsets.grant.GrantPolicy.DEFAULT_COMMAND_TEMPLATE;
         boolean notify = grant == null || grant.getBoolean("notify-player", true);
+        boolean verifyLanding = grant == null || grant.getBoolean("verify-claim-landing", true);
         grantService = new excelemfixes.gearsets.grant.GearSetGrantService(
                 ctx, sets, excelemfixes.gearsets.grant.GearSetGrantDefaults.all(),
-                ctx.plugin().getDataFolder(), template, notify);
+                ctx.plugin().getDataFolder(), template, notify, verifyLanding);
         if (Bukkit.getPluginManager().getPlugin("EliteMobs") != null) {
             Bukkit.getPluginManager().registerEvents(
                     new excelemfixes.gearsets.grant.GearSetQuestListener(grantService), ctx.plugin());
         } else {
             ctx.logger().info("Gear Sets grant service: EliteMobs absent - completion listener idle, sweeps still run.");
         }
-        ctx.registerCommand("gearsets", List.of(), "/gearsets status|sweep [player]", this);
+        ctx.registerCommand("gearsets", List.of(), "/gearsets status|sweep [player]|reconcile [player]", this);
         ctx.logger().info("Gear Sets grant service ready - ledger holds "
                 + grantService.ledgerGrantCount() + " granted pieces"
                 + (grantService.ledgerBroken() ? " (LEDGER BROKEN - grants disabled)" : "") + ".");
@@ -228,6 +229,25 @@ public final class GearSetsModule implements FixModule, Listener, org.bukkit.com
             if (target == null) { sender.sendMessage("Usage: /gearsets sweep [online player]"); return true; }
             int routed = grantService.sweepPlayer(target, "manual-sweep");
             sender.sendMessage("Gear Sets sweep for " + target.getName() + ": " + routed + " piece(s) routed to /bossrewards.");
+            return true;
+        }
+        if (sub.equals("reconcile")) {
+            if (!sender.isOp() && !(sender instanceof Player)) { sender.sendMessage("Console/op only."); return true; }
+            if (!grantService.verifyClaimLanding()) {
+                sender.sendMessage("Gear Sets reconcile is off: claim-landing verification is disabled by config.");
+                return true;
+            }
+            if (args.length > 1) {
+                Player target = Bukkit.getPlayerExact(args[1]);
+                if (target == null) { sender.sendMessage("Usage: /gearsets reconcile [online player] (no argument = every ledgered player)"); return true; }
+                int removed = grantService.reconcilePlayer(target.getUniqueId(), target.getName());
+                sender.sendMessage("Gear Sets reconcile for " + target.getName() + ": "
+                        + removed + " phantom ledger entr" + (removed == 1 ? "y" : "ies") + " removed.");
+            } else {
+                int removed = grantService.reconcileAll();
+                sender.sendMessage("Gear Sets reconcile (all ledgered players): "
+                        + removed + " phantom ledger entr" + (removed == 1 ? "y" : "ies") + " removed.");
+            }
             return true;
         }
         if (sender instanceof Player player) {

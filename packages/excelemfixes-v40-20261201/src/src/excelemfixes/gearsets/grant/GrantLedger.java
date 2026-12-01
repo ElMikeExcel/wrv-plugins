@@ -57,6 +57,29 @@ public final class GrantLedger {
                 .put(piece, new Grant(grantedAt, source));
     }
 
+    /** Removes one entry (reconcile of a phantom grant). Returns true when an entry was removed. */
+    public synchronized boolean removeGranted(UUID uuid, String setId, int piece) {
+        Map<String, Map<Integer, Grant>> perPlayer = granted.get(uuid);
+        if (perPlayer == null) return false;
+        Map<Integer, Grant> perSet = perPlayer.get(setId);
+        if (perSet == null || perSet.remove(piece) == null) return false;
+        if (perSet.isEmpty()) perPlayer.remove(setId);
+        if (perPlayer.isEmpty()) granted.remove(uuid);
+        return true;
+    }
+
+    public synchronized int grantCountForPlayer(UUID uuid) {
+        Map<String, Map<Integer, Grant>> perPlayer = granted.get(uuid);
+        if (perPlayer == null) return 0;
+        int total = 0;
+        for (Map<Integer, Grant> perSet : perPlayer.values()) total += perSet.size();
+        return total;
+    }
+
+    public synchronized java.util.Set<UUID> playerUuids() {
+        return Collections.unmodifiableSet(new LinkedHashSet<>(granted.keySet()));
+    }
+
     public synchronized int grantCountTotal() {
         int total = 0;
         for (Map<String, Map<Integer, Grant>> perPlayer : granted.values()) {

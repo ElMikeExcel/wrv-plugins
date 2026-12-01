@@ -38,9 +38,23 @@ import java.util.UUID;
  * next join, with BossTrial's own "boss rewards are waiting"
  * line). This service never adds an item to an inventory
  * itself. The ledger is marked and saved after EVERY routed
- * piece, and only when the route dispatch succeeds, so a
- * failed route retries on the next sweep instead of being
- * recorded as granted.
+ * piece, and only when the routed claim VERIFIES as landed.
+ *
+ * HARDENING (Dec 1, 2026, rig proof RIG-PROOF.md): the dispatch
+ * boolean is NOT proof - BossTrial's handler returns true even
+ * when it rejects the emloot form with a usage line, and the
+ * pre-hardening service ledgered 4 phantom Pontis pieces on a
+ * BossTrial without the form while zero claims were stored.
+ * Now every dispatch is bracketed by read-backs of BossTrial's
+ * claims storage (plugins/ExcelBossTrial/team-rewards.dat):
+ * the piece ledgers only when the player's stored claim-record
+ * count rose (ClaimVerification). A dispatch that stores
+ * nothing logs a plain GEAR-SETS grant FAILED line, ledgers
+ * nothing, and stays retryable on the next sweep. Sweeps also
+ * reconcile first: ledger entries in excess of the player's
+ * stored claim records are phantoms and are un-ledgered
+ * (newest first) so an already-poisoned ledger heals itself;
+ * /gearsets reconcile runs the same pass on demand.
  */
 public final class GearSetGrantService {
 
@@ -48,20 +62,38 @@ public final class GearSetGrantService {
     private final List<GearSetDef> sets;
     private final List<GearSetGrantDef> lines;
     private final File ledgerFile;
+    private final File claimsFile;
     private final String commandTemplate;
     private final boolean notifyPlayer;
+    private final boolean verifyClaimLanding;
     private GrantLedger ledger = new GrantLedger();
     private boolean ledgerBroken;
 
     public GearSetGrantService(ModuleContext ctx, List<GearSetDef> sets,
                                List<GearSetGrantDef> lines, File dataFolder,
                                String commandTemplate, boolean notifyPlayer) {
+        this(ctx, sets, lines, dataFolder, commandTemplate, notifyPlayer, true);
+    }
+
+    public GearSetGrantService(ModuleContext ctx, List<GearSetDef> sets,
+                               List<GearSetGrantDef> lines, File dataFolder,
+                               String commandTemplate, boolean notifyPlayer,
+                               boolean verifyClaimLanding) {
         this.ctx = ctx;
         this.sets = sets;
         this.lines = lines;
         this.ledgerFile = new File(dataFolder, "gear-set-grants.yml");
+        // BossTrial's claims storage sits in the sibling plugin folder
+        // (plugins/ExcelBossTrial/team-rewards.dat) - resolved from the
+        // file layout, not the plugin object, so load order cannot
+        // hide it. Absent file = zero stored claims = fail-closed.
+        File pluginsFolder = dataFolder != null ? dataFolder.getParentFile() : null;
+        this.claimsFile = pluginsFolder != null
+                ? new File(new File(pluginsFolder, "ExcelBossTrial"), "team-rewards.dat")
+                : new File("team-rewards.dat");
         this.commandTemplate = commandTemplate;
         this.notifyPlayer = notifyPlayer;
+        this.verifyClaimLanding = verifyClaimLanding;
         try {
             this.ledger = GrantLedger.load(ledgerFile);
         } catch (java.io.IOException e) {
@@ -97,6 +129,7 @@ public final class GearSetGrantService {
      * Returns the number of pieces routed.
      */
     public int sweepPlayer(Player player, String source) {
+        if (player != null) reconcilePlayer(player.getUniqueId(), player.getName());
         int routed = 0;
         for (GearSetGrantDef line : lines) {
             if (!line.grantEnabled() || !line.sweepEligible()) continue;
@@ -123,6 +156,12 @@ public final class GearSetGrantService {
         for (int slot : missing) {
             String itemFile = line.itemFiles().get(slot);
             String command = GrantPolicy.routeCommand(commandTemplate, player.getName(), itemFile);
+            // Read-back bracket: BossTrial persists a stored claim
+            // synchronously inside its command handling, so the
+            // claims file read immediately after dispatch is the
+            // post-state. The dispatch boolean alone is never
+            // trusted (it is true even for a usage-line rejection).
+            byte[] claimsBefore = verifyClaimLanding ? readClaimsFile() : null;
             boolean ok;
             try {
                 ok = Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
@@ -130,6 +169,18 @@ public final class GearSetGrantService {
                 ctx.logger().warning("Gear Sets grant route threw for " + player.getName()
                         + " / " + line.setId() + " piece " + slot + ": " + t);
                 ok = false;
+            }
+            if (ok && verifyClaimLanding) {
+                ok = ClaimVerification.landed(claimsBefore, readClaimsFile(), player.getUniqueId());
+                if (!ok) {
+                    ctx.logger().warning("GEAR-SETS grant FAILED player=" + player.getName()
+                            + " set=" + line.setId() + " piece=" + slot + " item=" + itemFile
+                            + " - dispatch reported success but no new claim for this player"
+                            + " appeared in BossTrial claims storage (team-rewards.dat); the"
+                            + " emloot route was rejected or is unavailable. NOT ledgered;"
+                            + " the next sweep retries it.");
+                    continue;
+                }
             }
             if (!ok) {
                 ctx.logger().warning("Gear Sets grant route FAILED for " + player.getName()
@@ -161,6 +212,76 @@ public final class GearSetGrantService {
             }
         }
         return routed;
+    }
+
+    /** Raw BossTrial claims storage; absent/unreadable reads as empty (fail-closed). */
+    private byte[] readClaimsFile() {
+        try {
+            return claimsFile.isFile() ? java.nio.file.Files.readAllBytes(claimsFile.toPath())
+                    : new byte[0];
+        } catch (java.io.IOException e) {
+            ctx.logger().warning("Gear Sets: BossTrial claims storage unreadable (" + e
+                    + ") - treating as zero stored claims.");
+            return new byte[0];
+        }
+    }
+
+    public File claimsFile() { return claimsFile; }
+    public boolean verifyClaimLanding() { return verifyClaimLanding; }
+
+    /**
+     * Un-ledger phantom entries for one player: ledger entries in
+     * excess of the player's stored claim records in BossTrial's
+     * claims storage cannot correspond to any real claim (the
+     * pre-hardening rig case: 4 ledgered, 0 claims). Removes the
+     * excess newest-first (reverse registry order, highest slot
+     * first - a deterministic order that keeps the earliest,
+     * most-likely-genuine entries), saves the ledger, and logs
+     * every removal. Returns entries removed. No-op when claim
+     * verification is disabled or the ledger is broken.
+     */
+    public int reconcilePlayer(UUID uuid, String playerName) {
+        if (!verifyClaimLanding || ledgerBroken || uuid == null) return 0;
+        int claimRecords = ClaimVerification.countClaimRecords(readClaimsFile(), uuid);
+        int excess = ClaimVerification.phantomExcess(ledger.grantCountForPlayer(uuid), claimRecords);
+        if (excess <= 0) return 0;
+        int removed = 0;
+        for (int li = lines.size() - 1; li >= 0 && removed < excess; li--) {
+            String setId = lines.get(li).setId();
+            java.util.List<Integer> slots =
+                    new java.util.ArrayList<>(ledger.grantedPieces(uuid, setId));
+            slots.sort(java.util.Comparator.reverseOrder());
+            for (int slot : slots) {
+                if (removed >= excess) break;
+                if (ledger.removeGranted(uuid, setId, slot)) {
+                    removed++;
+                    ctx.logger().warning("GEAR-SETS reconcile removed phantom ledger entry"
+                            + " player=" + playerName + " uuid=" + uuid + " set=" + setId
+                            + " piece=" + slot + " - ledger held more grants for this player"
+                            + " than BossTrial claims storage holds claims; entry un-ledgered"
+                            + " and retryable on the next sweep.");
+                }
+            }
+        }
+        if (removed > 0) {
+            try {
+                ledger.save(ledgerFile);
+            } catch (java.io.IOException e) {
+                ctx.logger().severe("Gear Sets grant ledger SAVE FAILED after reconcile for "
+                        + playerName + ": " + e);
+            }
+        }
+        return removed;
+    }
+
+    /** Reconcile every player in the ledger (the /gearsets reconcile sweep form). */
+    public int reconcileAll() {
+        int removed = 0;
+        for (UUID uuid : ledger.playerUuids()) {
+            Player online = Bukkit.getPlayer(uuid);
+            removed += reconcilePlayer(uuid, online != null ? online.getName() : uuid.toString());
+        }
+        return removed;
     }
 
     private GearSetDef setById(String setId) {

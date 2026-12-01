@@ -1,5 +1,16 @@
 # PUSH-NOTES — gear-sets v1 build (Dec 1, 2026; grant service completed run 1288)
 
+## UPDATE — HARDENING FIX (Dec 1, 2026, ~2:33 AM run 1288 addendum; D228 drop-1796113854854)
+The jar below is SUPERSEDED. Current jar: ExcelEMFixes-v40.jar,
+851,210 B, SHA-256 df4a353acbf48d4533b394afa12874f0477e082f949e7f8349496ac956003643
+(supersedes 847,573 B / 4d74e36a…). The grant service now verifies
+claim landing in BossTrial's team-rewards.dat before ledgering and
+reconciles phantom ledger entries (see HARDENING-RECORD.md in the
+parent folder). Full run-tests.sh exit 0 (GearSetGrantTest 38/38);
+mirror boot SEVERE 0; BossTrial 0.5.7 negative rig case re-run:
+sweep ledgered NOTHING, all 4 phantoms reconciled away. PR #339's
+records update must carry THIS jar + tree, not the superseded one.
+
 State: v1 COMPLETE on the build side (Dec 1, 2026, run 1288) -
 bonus engine + grant service built, full regression green,
 mirror load proof passed. See GRANT-SERVICE-RECORD.md in the
@@ -27,11 +38,13 @@ DONE since the partial build:
    aligned to v40).
 
 REMAINING (follow-on drops written Dec 1, 2026):
-- Records: update OPEN DRAFT PR #339 with this tree + new jar
-  (847,573 B, sha256 4d74e36a...). Do NOT open a second PR.
-- BossTrial-equipped rig proof of a real grant dispatch
-  (incl. the Kingdom class-loot grantclaim question) - owed
-  before install.
+- Records: update OPEN DRAFT PR #339 with this tree + the
+  HARDENED jar above (851,210 B, sha256 df4a353a…). Do NOT open
+  a second PR.
+- BossTrial 0.5.8-equipped rig proof of a real grant dispatch
+  landing (positive case) + the Kingdom class-loot grantclaim
+  question - still owed before install. (The 0.5.7 negative
+  case is now PROVEN by the hardening rig re-run.)
 - Trickster's enable + surfaces (release-pass decision).
 - Then: MANIFEST pointer filing (Supervisor), surfaces bundle,
   Marvin follow-up (drops already written for these).

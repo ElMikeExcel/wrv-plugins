@@ -94,6 +94,7 @@ rm -rf build/test-classes && mkdir -p build/test-classes
   src/src/excelemfixes/gearsets/grant/GearSetGrantDefaults.java \
   src/src/excelemfixes/gearsets/grant/GrantPolicy.java \
   src/src/excelemfixes/gearsets/grant/GrantLedger.java \
+  src/src/excelemfixes/gearsets/grant/ClaimVerification.java \
   src/src/excelemfixes/witherskulls/SkullSettings.java \
   src/src/excelemfixes/witherskulls/TopUpDecider.java \
   src/src/excelemfixes/partydrops/MultiplierMath.java \

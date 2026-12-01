@@ -2287,6 +2287,19 @@ modules:
       sweep-on-join: true
       notify-player: true
       bossrewards-command-template: "bosstrial grantclaim {player} emloot {file} 1"
+      # CLAIM-LANDING VERIFICATION (Dec 1, 2026 hardening): a piece
+      # is ledgered as granted ONLY when a read-back of BossTrial's
+      # claims storage (plugins/ExcelBossTrial/team-rewards.dat)
+      # shows a new stored claim for the player after the dispatch
+      # - the dispatch result alone is not trusted, because the
+      # route's handler reports success even when it rejects the
+      # command. A dispatch that stores nothing is logged as a
+      # plain failure, ledgers nothing, and retries next sweep.
+      # Sweeps also un-ledger phantom entries (ledger entries in
+      # excess of the player's stored claims); /gearsets reconcile
+      # runs that pass on demand. Leave this ON; turning it off
+      # restores the pre-hardening trust-the-dispatch behaviour.
+      verify-claim-landing: true
     sets:
       eternity:
         enabled: true
