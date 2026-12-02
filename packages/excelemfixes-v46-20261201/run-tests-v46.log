@@ -1,0 +1,3143 @@
+Note: src/src/excelemfixes/tracker/TrackerCatalog.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+== QuestDestinationsTest
+  PASS eleven destinations in WRV's table
+  PASS the shipped template is blank (no server's content)
+  PASS EM's test quest is on the ignore list
+  PASS q9 Gladius Statue wormhole coords
+  PASS q28 teleporter NPC coords
+  PASS sewers wormhole coords
+  PASS quest 15 covered
+  PASS q15 name
+  PASS q15 target
+  PASS q15 place
+  PASS q15 world
+  PASS q15 coords = Advisor wormhole location1 (live-verified)
+  PASS q15 entry named
+  PASS q15 has directions
+  PASS quest 18 covered
+  PASS q18 name
+  PASS q18 coords = Trial of Ice wormhole location1 (live-verified)
+  PASS q18 directions carry the amethyst-block path
+  PASS quest 19 covered
+  PASS q19 name
+  PASS q19 coords = arena wormhole location1 (live-verified)
+  PASS primis_main_quest_15.yml fully populated
+  PASS primis_main_quest_15.yml keyed by quest filename
+  PASS primis_main_quest_18.yml fully populated
+  PASS primis_main_quest_18.yml keyed by quest filename
+  PASS primis_main_quest_19.yml fully populated
+  PASS primis_main_quest_19.yml keyed by quest filename
+  PASS primis_main_quest_9.yml fully populated
+  PASS primis_main_quest_9.yml keyed by quest filename
+  PASS primis_main_quest_23.yml fully populated
+  PASS primis_main_quest_23.yml keyed by quest filename
+  PASS primis_main_quest_28.yml fully populated
+  PASS primis_main_quest_28.yml keyed by quest filename
+  PASS primis_caeruleaum_fishing_2.yml fully populated
+  PASS primis_caeruleaum_fishing_2.yml keyed by quest filename
+  PASS primis_caeruleaum_foraging.yml fully populated
+  PASS primis_caeruleaum_foraging.yml keyed by quest filename
+  PASS primis_farmstead_lighthouse_keeper.yml fully populated
+  PASS primis_farmstead_lighthouse_keeper.yml keyed by quest filename
+  PASS primis_pontis_mille_serious_sewage.yml fully populated
+  PASS primis_pontis_mille_serious_sewage.yml keyed by quest filename
+  PASS primis_pontis_mille_the_battle_for_gladius.yml fully populated
+  PASS primis_pontis_mille_the_battle_for_gladius.yml keyed by quest filename
+  PASS matcher keeps only covered quests
+  PASS matcher returns table order, not player order
+  PASS uncovered quest yields nothing
+  PASS no active quests yields nothing
+  PASS quest 14 (regional temple) not covered
+  PASS primis_main_quest_15.yml glow mode matches its entry kind
+  PASS primis_main_quest_18.yml glow mode matches its entry kind
+  PASS primis_main_quest_19.yml glow mode matches its entry kind
+  PASS primis_main_quest_9.yml glow mode matches its entry kind
+  PASS primis_main_quest_23.yml glow mode matches its entry kind
+  PASS primis_main_quest_28.yml glow mode matches its entry kind
+  PASS primis_main_quest_28.yml names its teleporter NPC
+  PASS primis_caeruleaum_fishing_2.yml glow mode matches its entry kind
+  PASS primis_caeruleaum_foraging.yml glow mode matches its entry kind
+  PASS primis_farmstead_lighthouse_keeper.yml glow mode matches its entry kind
+  PASS primis_pontis_mille_serious_sewage.yml glow mode matches its entry kind
+  PASS primis_pontis_mille_the_battle_for_gladius.yml glow mode matches its entry kind
+  PASS primis_pontis_mille_the_battle_for_gladius.yml names its teleporter NPC
+  PASS whole coord
+  PASS half coord
+  PASS hundredths round to tenths
+  PASS negative coord
+== QuestWhereMenusTest
+  PASS root names quest 15
+  PASS root omits quests the tracker covers
+  PASS root names the target
+  PASS root shows the wormhole coordinates
+  PASS one destination button
+  PASS root carries Close (nav law)
+  PASS button routes to the quest 15 screen
+  PASS quest screen offers glow guidance
+  PASS quest screen states the glow duration
+  PASS guide button fires the guide action
+  PASS directions detail sits behind the directions button
+  PASS quest screen carries Back (nav law)
+  PASS glow off removes the guide button
+  PASS detail names the place
+  PASS detail names the entry
+  PASS detail repeats the coordinates
+  PASS detail covers the fetch objective
+  PASS detail states the no-teleport rule
+  PASS three destination buttons
+  PASS quest 18 detail: peak wormhole + path start
+  PASS quest 19 detail: arena wormhole + target
+  PASS all-clear headline
+  PASS all-clear lists the player's active quests by name
+  PASS no-quest player told plainly
+  PASS EM-down panel says so
+== TrackerBlankScanTest
+  PASS overworld-spawn boss quest is not blank
+  PASS instanced-only boss quest is blank
+  PASS instanced boss + spawn-less summon is blank
+  PASS one overworld boss is enough to not be blank
+  PASS no kill objectives is not this defect class
+  PASS a future pack's instanced quest is blank too
+  PASS spawn world parses from EM's location string
+  PASS em_id_ prefix marks an instance world
+  PASS the pack's main world is not an instance
+TrackerBlankScanTest done
+ArcaneMathTest:
+  PASS arcane scale only
+  PASS arcane echo-inclusive dealt gets scale only
+  PASS arcane neutral
+  PASS arcane weak scale no negative
+  PASS arcane zero dealt
+  PASS arcane negative dealt
+  PASS arcane nan dealt
+  PASS arcane nan scale
+  PASS arcane split plain
+  PASS arcane split absorption first
+  PASS arcane split lethal clamps
+  PASS arcane split zero
+  PASS arcane split partial soak
+  PASS arcane pairing unmarked
+  PASS arcane pairing same tick
+  PASS arcane pairing window edge
+  PASS arcane pairing expired
+  PASS arcane pairing wrong caster
+  PASS arcane pairing wrong elite
+  PASS arcane pairing multi-step 1
+  PASS arcane pairing multi-step 2
+  PASS arcane pairing refreshed
+  PASS arcane pairing refresh expiry
+  PASS arcane pairing null caster
+  PASS arcane pairing null mark safe
+IndexTest
+  PASS places >= 30 (actual 38)
+  PASS mobs >= 400 (actual 407)
+  PASS drops >= 4000 (actual 4066)
+  PASS Sewers place exists
+  PASS Shredder mob exists in Sewers
+  PASS Shredder drops the Sewage Keys
+  PASS Sewage Keys is a quest drop
+  PASS Sewage Keys icon is BONE_MEAL
+  PASS Shredder drops the Caravan Pointer as class loot
+  PASS every drop icon is a valid Material
+  PASS every generated-loot drop states its stats roll at drop
+  PASS no drop-chance text anywhere in the guide
+  PASS every listed mob has at least one drop
+  PASS every place/mob/drop has a non-blank name
+  PASS raw index carries no chance fields
+DropGuideMenusTest
+  PASS places view lists every place
+  PASS places root has a Close button
+  PASS places root has no Back (it is the root)
+  PASS place buttons open their mobs at page 0
+  PASS mobs view has a Back button
+  PASS Sewers lists its 3 mobs
+  PASS drops view has a Back button
+  PASS Shredder drops view shows Sewage Keys icon
+  PASS Sewage Keys detail marks it a quest item (Bedrock)
+  PASS drop detail names the dropping mob
+  PASS standard-loot footer shows on the last drops page
+  PASS every drop button carries a detail screen
+  PASS biggest place pages (mobs=105)
+  PASS first page: Next only
+  PASS last page: Prev only
+  PASS pagination never repeats a mob
+  PASS pagination covers every mob exactly once
+  PASS unknown place falls back to the places view
+  PASS unknown mob falls back to the mobs view
+  PASS out-of-range page clamps to a real page
+ExpertiseTest
+  PASS no tier at zero
+  PASS ?1 is Novice
+  PASS ?2 is Familiar
+  PASS ?4 is Familiar
+  PASS ?5 is Experienced
+  PASS ?9 is Experienced
+  PASS ?10 is Veteran
+  PASS ?19 is Veteran
+  PASS ?20 is Expert
+  PASS ?39 is Expert
+  PASS ?40 is Master
+  PASS ?74 is Master
+  PASS ?75 is Mastered
+  PASS huge counts stay Mastered
+  PASS Novice is gray
+  PASS Familiar is white
+  PASS Experienced is green
+  PASS Veteran is blue
+  PASS Expert is purple
+  PASS Master is gold
+  PASS Mastered is mythic light-blue
+  PASS ?21 renders purple (Expert)
+  PASS ?2 renders white (Familiar) ? same scale for dungeons
+  PASS zero renders a plain dash, no fake tier
+  PASS legend is compact (10 lines)
+  PASS legend covers ?1
+  PASS legend covers ?2?4
+  PASS legend covers ?5?9
+  PASS legend covers ?10?19
+  PASS legend covers ?20?39
+  PASS legend covers ?40?74
+  PASS legend covers ?75+
+  PASS legend covers Novice
+  PASS legend covers Familiar
+  PASS legend covers Experienced
+  PASS legend covers Veteran
+  PASS legend covers Expert
+  PASS legend covers Master
+  PASS legend covers Mastered
+  PASS legend button carries the same lines as its detail
+TrackerCatalogTest
+  PASS 111 player quests derived from configs
+  PASS main chain is 31 files (prologue + 30)
+  PASS main chain starts with the prologue
+  PASS chain position 27 is main quest 27
+  PASS 14 enabled instanced dungeons derived from configs
+  PASS 38 places
+  PASS Sewers dungeon exists
+  PASS Sewers world is the instanced dungeon world
+  PASS Sewers objective (final) boss is The Shredder
+  PASS Sewers boss files include the Shredder (lockout map)
+  PASS main quest 27 is The Four Guardians
+  PASS test quest is excluded from the catalog
+TrackerMenusTest
+  PASS 61 distinct quests
+  PASS main chain 26 done
+  PASS 8 dungeons downed
+  PASS currently on main quest 27 (The Four Guardians)
+  PASS hub shows 63 completions
+  PASS hub shows 61 of 111 distinct
+  PASS hub shows main chain 26 of 31
+  PASS hub shows 20 dungeon runs
+  PASS hub shows 1,622 kills
+  PASS hub shows highest elite 25
+  PASS completions labeled as a repeats-counting total
+  PASS distinct labeled as from the cooldown record
+  PASS completed list pages (61 entries)
+  PASS completed list totals exactly 61 across pages
+  PASS remaining list totals 50 (111 - 61)
+  PASS Sewers clears show ?2 in Familiar white
+  PASS dungeons menu carries the expertise legend
+  PASS dungeons legend lists the top tier and its range
+  PASS dungeon runs labeled as a total
+  PASS Shredder shows ?2 kills in Familiar white
+  PASS Noxious Ninja shows ?21 in Expert purple
+  PASS Spore Spreader shows ?34 in Expert purple
+  PASS bosses menu carries the expertise legend
+  PASS lockout-only boss shows Downed, not a count
+  PASS no count is fabricated when records are absent
+  PASS menus show a counting state while records aggregate
+  PASS combat panel shows kills and highest elite
+  PASS classes panel shows the current class and its XP
+  PASS classes panel shows top skill XP
+  PASS unavailable data shows the unavailable panel
+  PASS every tracker submenu has a Back button
+  PASS tracker hub (root) has a Close button
+ProtectKillsTest
+  PASS instance world strips its number
+  PASS plain world is unchanged
+  PASS only Jester's two Shredder killing blows count
+  PASS gzipped day files aggregate too
+  PASS the other player sees only his own kill
+  PASS Sewers clears = Shredder killing blows (2)
+  PASS countFor resolves the Shredder by world + nameplate
+  PASS missing records folder yields no counts, not an error
+TextUtilTest
+  PASS color code stripped
+  PASS multi-code name stripped
+  PASS ladder line stripped
+  PASS null is empty
+  PASS plain text untouched
+  PASS EM nameplate cleans to the boss name
+  PASS bracket nameplate cleans to the boss name
+  PASS config name cleans to the boss name
+  PASS second nameplate form cleans
+  PASS null nameplate is empty
+FoodTableTest
+  PASS steak saturation 12.8
+  PASS bread saturation 6.0
+  PASS golden carrot saturation 14.4
+  PASS cookie saturation 0.4
+  PASS cake has no table entry (never fires consume)
+  PASS milk has no table entry
+  PASS non-food has no table entry
+  PASS steak-class total in 8-10% band
+  PASS steak total exactly 9.6%
+  PASS porkchop total exactly 9.6%
+  PASS bread-class total in 4-5% band
+  PASS bread total exactly 4.5%
+  PASS baked potato total exactly 4.5%
+  PASS snack-class (carrot) total in 2-3% band
+  PASS carrot total exactly 2.7%
+  PASS golden carrot clamps to the 10% ceiling
+  PASS huge saturation clamps to ceiling
+  PASS cookie floors to the 1% minimum (instant only)
+  PASS melon slice floors to the 1% minimum
+  PASS zero saturation floors to minimum
+  PASS golden apple total 7.2%
+  PASS cooked salmon total 7.2%
+  PASS cooked chicken total 5.4%
+  PASS apple total 1.8%
+  PASS rabbit stew total 9.0%
+WorldGateTest
+  PASS registry + list -> in scope
+  PASS registry only (instanced dungeon) -> in scope
+  PASS list only (permanent world) -> in scope
+  PASS neither (overworld/nether/end) -> out of scope
+HealEngineTest
+  PASS steak meal returns the 1% instant
+  PASS budget not finished after instant
+  PASS remaining is total minus instant (8.6)
+  PASS tick 0 delivers
+  PASS tick 0 delivers the 0.5%/s rate
+  PASS tick 0 is not a resume
+  PASS tick 1 delivers
+  PASS tick 1 delivers the 0.5%/s rate
+  PASS tick 1 is not a resume
+  PASS tick 2 delivers
+  PASS tick 2 delivers the 0.5%/s rate
+  PASS tick 2 is not a resume
+  PASS tick 3 delivers
+  PASS tick 3 delivers the 0.5%/s rate
+  PASS tick 3 is not a resume
+  PASS tick 4 delivers
+  PASS tick 4 delivers the 0.5%/s rate
+  PASS tick 4 is not a resume
+  PASS tick 5 delivers
+  PASS tick 5 delivers the 0.5%/s rate
+  PASS tick 5 is not a resume
+  PASS tick 6 delivers
+  PASS tick 6 delivers the 0.5%/s rate
+  PASS tick 6 is not a resume
+  PASS tick 7 delivers
+  PASS tick 7 delivers the 0.5%/s rate
+  PASS tick 7 is not a resume
+  PASS tick 8 delivers
+  PASS tick 8 delivers the 0.5%/s rate
+  PASS tick 8 is not a resume
+  PASS tick 9 delivers
+  PASS tick 9 delivers the 0.5%/s rate
+  PASS tick 9 is not a resume
+  PASS tick 10 delivers
+  PASS tick 10 delivers the 0.5%/s rate
+  PASS tick 10 is not a resume
+  PASS tick 11 delivers
+  PASS tick 11 delivers the 0.5%/s rate
+  PASS tick 11 is not a resume
+  PASS tick 12 delivers
+  PASS tick 12 delivers the 0.5%/s rate
+  PASS tick 12 is not a resume
+  PASS tick 13 delivers
+  PASS tick 13 delivers the 0.5%/s rate
+  PASS tick 13 is not a resume
+  PASS tick 14 delivers
+  PASS tick 14 delivers the 0.5%/s rate
+  PASS tick 14 is not a resume
+  PASS tick 15 delivers
+  PASS tick 15 delivers the 0.5%/s rate
+  PASS tick 15 is not a resume
+  PASS tick 16 delivers
+  PASS tick 16 delivers the 0.5%/s rate
+  PASS tick 16 is not a resume
+  PASS after 17 ticks + instant, 0.1% remains
+  PASS final tick delivers only the remainder (no overshoot)
+  PASS budget finishes on the final tick
+  PASS meal removed after completion
+  PASS first in-combat tick reports PAUSED
+  PASS pause does not drain the budget
+  PASS in-combat tick at 4000 waits
+  PASS in-combat tick at 5000 waits
+  PASS in-combat tick at 6000 waits
+  PASS in-combat tick at 7000 waits
+  PASS in-combat tick at 8000 waits
+  PASS in-combat tick at 9000 waits
+  PASS in-combat tick at 10000 waits
+  PASS in-combat tick at 11000 waits
+  PASS in-combat tick at 12000 waits
+  PASS in-combat tick at 13000 waits
+  PASS in-combat tick at 14000 waits
+  PASS in-combat tick at 15000 waits
+  PASS in-combat tick at 16000 waits
+  PASS in-combat tick at 17000 waits
+  PASS in-combat tick at 18000 waits
+  PASS in-combat tick at 19000 waits
+  PASS in-combat tick at 20000 waits
+  PASS in-combat tick at 21000 waits
+  PASS budget fully intact after the whole combat window
+  PASS ticks resume once the 20 s window passes
+  PASS resume tick is flagged as a resume
+  PASS resume tick delivers the normal rate
+  PASS refreshed window still in combat at 39.999 s
+  PASS refreshed window ends 20 s after the LAST hit
+  PASS a combat mark (dealt or taken) pauses delivery
+  PASS replacement meal returns its own instant
+  PASS active meal is the replacement food
+  PASS remaining is the NEW total, not old + new (no stacking)
+  PASS replacement drains against its own total
+  PASS replacement meal survives the original deadline
+  PASS no expiry before 90 s
+  PASS budget expires at 90 s
+  PASS expiry reports the undelivered remainder
+  PASS expired meal is removed
+  PASS expiry fires even while paused in combat
+  PASS zero delivery does not finish the budget
+  PASS zero delivery does not drain the budget (instant waits too)
+  PASS ticks still offer delivery while waiting at full health
+  PASS repeated zero delivery still does not drain
+  PASS budget intact until health is actually missing
+  PASS once damage lands, delivered % drains normally
+  PASS floor meal's whole budget is the instant
+  PASS floor meal finishes on its instant delivery
+  PASS no HoT state lingers for a floor meal
+  PASS forget drops the meal
+  PASS forget drops the combat mark
+  PASS tick with no meal waits quietly
+  PASS report with no meal is a no-op finish
+BonusPolicyTest
+  PASS enabled + EM world + out of combat delivers the 1.0 default
+  PASS configured rate passes through (2.5)
+  PASS disabled by config delivers 0
+  PASS overworld (not an EM world) delivers 0
+  PASS in combat delivers 0
+  PASS zero rate delivers 0
+  PASS negative rate delivers 0
+  PASS all conditions failing delivers 0
+LeashRemovalPolicyTest
+  PASS radius 2 removed
+  PASS radius 2 classifies UNLEASH
+  PASS radius 20 removed (feral wolf case)
+  PASS radius 20 classifies UNLEASH
+  PASS radius 35 removed (the old floor is not a refuge)
+  PASS radius 46 removed
+  PASS radius 80 removed (largest stock)
+  PASS radius 80 classifies UNLEASH
+  PASS radius 0.5 removed
+  PASS radius 0.5 classifies UNLEASH
+  PASS no-radius boss stays 0
+  PASS no-radius classifies NONE
+  PASS negative sentinel untouched
+  PASS negative classifies NONE
+  PASS no trigger inside range (camp fight)
+  PASS no trigger exactly at range
+  PASS trigger just past range
+  PASS trigger far past range
+  PASS no trigger when not in combat
+  PASS no re-trigger while already returning
+  PASS range is the caller's value (48 vs 96)
+  PASS arrived at spawn point
+  PASS arrived inside arrive radius
+  PASS not arrived just outside arrive radius
+  PASS not arrived mid-walk
+  PASS no fallback while progressing
+  PASS fallback when stuck past the progress window
+  PASS no fallback at exactly the stuck window
+  PASS fallback when the return overruns in total
+  PASS damage mid-return re-aggroes
+  PASS damage in a normal fight is ordinary combat
+  PASS D251: combat-touched return does not heal
+  PASS D251: untouched return still heals to full
+  PASS D251: tuning off = classic heal-to-full
+  PASS D251: out-of-scope boss keeps classic heal
+  PASS D251: touched return HP unchanged at arrival
+  PASS D251: touched return at 1 HP stays at 1 HP (no courtesy heal)
+  PASS D251: untouched return restores max HP
+  PASS D251: module heal at arrival is zero; recovery is regen-only (D184)
+  PASS D251 scope: empty list covers every boss
+  PASS D251 scope: null list covers every boss
+  PASS D251 scope: listed boss is in scope
+  PASS D251 scope: unlisted boss is out of scope
+  PASS D251 scope: unidentified boss fails open to classic heal when a list is set
+  PASS v30: combat-end reset heal for a touched elite is vetoed
+  PASS v30: untouched elite keeps the stock combat-end heal
+  PASS v30: in-combat full heal is never vetoed
+  PASS v30: amount-based heal is never vetoed
+  PASS v30: tuning off = stock combat-end heal
+  PASS v30: out-of-scope boss keeps the stock combat-end heal
+FallReturnPolicyTest
+  PASS specimen drop 23->16 is below at threshold 6
+  PASS drop exactly at threshold counts
+  PASS drop under threshold does not count
+  PASS above the anchor is never below
+  PASS at minY+margin is the void band
+  PASS above minY+margin is not
+  PASS drift is horizontal distance
+  PASS not below: no action
+  PASS not below: still no action
+  PASS wandering elite below: no action
+  PASS wandering elite below: never fires
+  PASS ineligible below: no action
+  PASS ineligible below: never fires
+  PASS first sight below: window starts
+  PASS inside sustain: no return yet
+  PASS sustain reached: RETURN
+  PASS window starts
+  PASS back above threshold: window resets
+  PASS below again: new window
+  PASS new window not yet mature
+  PASS new window matures: RETURN
+  PASS window starts at origin
+  PASS drift 3 > 2.5: window restarts
+  PASS restarted window not yet mature
+  PASS restarted window matures: RETURN
+  PASS window starts
+  PASS small shuffle inside allowance: RETURN on time
+  PASS window starts
+  PASS player near at maturity: held
+  PASS player still near: still held
+  PASS player gone, still stranded: RETURN
+  PASS void band: immediate RETURN
+  PASS window starts
+  PASS first return fires
+  PASS one return counted
+  PASS cooldown: window does not even start
+  PASS cooldown over: window starts
+  PASS second return after cooldown + sustain
+  PASS cap run 0: window
+  PASS cap run 0: return
+  PASS cap run 1: window
+  PASS cap run 1: return
+  PASS cap run 2: window
+  PASS cap run 2: return
+  PASS cap run 3: window
+  PASS cap run 3: return
+  PASS cap run 4: window
+  PASS cap run 4: return
+  PASS capped after 5 returns
+  PASS capped: window does not fire
+  PASS capped: never fires again this fight
+  PASS out of combat: reset timer starts
+  PASS out of combat 30s: budget resets
+  PASS returns counter reset for the new fight
+  PASS new fight: window starts
+  PASS new fight: return fires again
+SealRestoreDataTest
+  PASS two boss rows parsed, junk skipped
+  PASS three blocks total
+  PASS arena boss has two blocks
+  PASS unknown boss yields no blocks
+  PASS null input parses empty
+  PASS non-list input parses empty
+  PASS guard: still sealed -> restore
+  PASS guard: already restored -> skip
+  PASS guard: changed to something else -> never touch
+  PASS no seal state: differs from target -> restore
+  PASS no seal state: already at target -> skip
+DummyBossListTest
+  PASS shipped default list has five bosses
+  PASS lv1 vetoed (filename with .yml)
+  PASS lv25 vetoed (bare id)
+  PASS lv50 vetoed
+  PASS lv75 vetoed
+  PASS lv100 vetoed
+  PASS matching ignores case and extension case
+  PASS matching trims whitespace
+  PASS duplicates collapse after normalization
+  PASS class-trial construct NOT vetoed (keeps paying by design)
+  PASS class-trial wolf NOT vetoed (keeps paying by design)
+  PASS unlisted dummy level NOT vetoed
+  PASS unrelated boss NOT vetoed
+  PASS real boss NOT vetoed
+  PASS entity type is never a key
+  PASS null list parses empty
+  PASS non-list parses empty
+  PASS blank entries are dropped
+  PASS empty list vetoes nothing
+  PASS null filename is not vetoed
+  PASS empty filename is not vetoed
+  PASS normalize strips .yml and lower-cases
+  PASS normalize leaves a bare id alone
+  PASS normalize null -> empty
+EndermanResistanceTest:
+  PASS enderman fraction 0.5 kept
+  PASS enderman fraction 0 kept (deliberate)
+  PASS enderman fraction 1 kept (deliberate)
+  PASS enderman fraction >1 -> default
+  PASS enderman fraction <0 -> default
+  PASS enderman fraction NaN -> default
+  PASS enderman landed half of 2.285
+  PASS enderman restore half of 2.285
+  PASS enderman fraction 1 lands all
+  PASS enderman fraction 1 restores none
+  PASS enderman zero dealt lands zero
+  PASS enderman NaN dealt restores zero
+  PASS enderman landed + restored = dealt
+  PASS enderman decision: damage measured -> LANDED
+  PASS enderman decision: no damage, reroutable -> REROUTE
+  PASS enderman decision: no damage, not reroutable -> NONE
+  PASS enderman decision: healed during window counts as no damage
+  PASS enderman decision: NaN delta -> REROUTE path, never LANDED
+  PASS enderman restoreSplit health only
+  PASS enderman restoreSplit absorption soaked all
+  PASS enderman restoreSplit split across both
+  PASS enderman restoreSplit restore capped at loss
+  PASS enderman restoreSplit zero restore
+  PASS enderman restoreSplit no loss no restore
+  PASS enderman arrow seed full draw
+  PASS enderman arrow seed weak draw
+  PASS enderman arrow seed zero base
+  PASS enderman arrow seed zero speed
+  PASS enderman arrow seed clamped
+  PASS enderman seed kept
+  PASS enderman negative seed -> fallback
+  PASS enderman NaN seed -> fallback
+  PASS enderman scope: elite anywhere
+  PASS enderman scope: registry world
+  PASS enderman scope: listed world
+  PASS enderman scope: prefix world
+  PASS enderman scope: prefix is case-insensitive
+  PASS enderman scope: plain world out
+  PASS enderman scope: empty prefix never matches
+  PASS enderman scope: null world out
+  PASS enderman targeting: dead-ahead candidate wins
+  PASS enderman targeting: 45-degree candidate outside a 0.90 cone
+  PASS enderman targeting: wider cone admits the 45-degree candidate
+  PASS enderman targeting: beyond max distance ignored
+  PASS enderman targeting: zero direction selects nothing
+  PASS enderman targeting: no candidates selects nothing
+  PASS enderman targeting: straighter candidate beats farther one
+  PASS enderman targeting: equal angle breaks to the nearer one
+  PASS enderman learned: fallback before any
+  PASS enderman learned: remembered amount
+  PASS enderman learned: categories are separate
+  PASS enderman learned: negative ignored
+  PASS enderman learned: NaN ignored
+  PASS enderman learned: knows WANDS
+  PASS enderman learned: does not know STAVES
+  PASS enderman learned: clear resets
+FieldMedicTest:
+  PASS first use starts
+  PASS nothing due before 1 s
+  PASS second 1 offers 7%
+  PASS second 2 offers 7%
+  PASS second 3 offers 7%
+  PASS second 4 offers 7%
+  PASS second 5 offers 7%
+  PASS five seconds offer exactly 35%
+  PASS heal complete at 5 s
+  PASS no offers after completion
+  PASS work set empty after completion
+  PASS lagged tick at 3.5 s offers 21%
+  PASS final tick offers the remaining 14%
+  PASS 35% over 6 s totals exactly 35%
+  PASS 6 s heal complete at 6 s
+  PASS second use while bandaging refused
+  PASS use during cooldown refused
+  PASS cooldown refusal reports the remaining 30 s
+  PASS use at cooldown end starts
+  PASS death clears heal and cooldown
+  PASS quit ends the heal
+  PASS quit keeps the cooldown
+  PASS restored cooldown refuses
+  PASS restored cooldown reports its remaining 45 s
+  PASS restored cooldown expires on time
+  PASS shorter stored cooldown does not shorten the live one
+  PASS heal percent 0 rejected
+  PASS heal percent over 100 rejected
+  PASS duration 0 rejected
+  PASS negative cooldown rejected
+  PASS bandage registry id is 6
+  PASS bandage registry key
+  PASS bandage is a physical item
+  PASS bandage material is PAPER
+  PASS bandage handler label
+  PASS bandage lore carries the $150 shop line
+  PASS bandage has no legacy mark (born in the registry era)
+  PASS builtins registry holds the four first items
+  PASS bandage registers into the registry
+  PASS id 6 resolves to the bandage
+  PASS a second claim on id 6 is rejected
+  PASS a second claim on the bandage key is rejected
+  PASS a config line for id 6 produces exactly one problem
+  PASS the problem is the unknown-id trap: assignment names unknown id 6 ('field_bandage')
+  PASS the shipped builtins assignments validate clean
+VendorFlowTest:
+  PASS potion registry id is 7
+  PASS potion registry key
+  PASS potion is a physical item
+  PASS potion material is SPLASH_POTION
+  PASS potion base type is STRONG_HEALING (Instant Health II, not a dud)
+  PASS potion handler label
+  PASS potion lore carries the $150 shop line
+  PASS potion lore carries the $112.50 vendor line
+  PASS potion has no legacy mark (born in the registry era)
+  PASS builtins + bandage + potion = 6 definitions
+  PASS id 7 resolves to the potion
+  PASS id 6 still resolves to the bandage
+  PASS next free id after 1-7 is 8
+  PASS a second claim on id 7 is rejected
+  PASS a second claim on the potion key is rejected
+  PASS a config line for id 7 produces exactly one problem
+  PASS the problem is the unknown-id trap: assignment names unknown id 7 ('strong_healing_potion')
+  PASS potion shop price is the $150 list
+  PASS potion vendor price is $112.50 (25% off, D200)
+  PASS pearls vendor price is $300 (25% off $400)
+  PASS empty map vendor price is $75 (25% off $100)
+  PASS pearls are not sold at shop venue by this flow
+  PASS empty map is not sold at shop venue by this flow
+  PASS good lookup: potion
+  PASS good lookup is case-insensitive
+  PASS good lookup: emptymap
+  PASS unknown good resolves empty
+  PASS null good resolves empty
+  PASS pearl bundle is a stack of 16
+  PASS pearl material
+  PASS empty map sells one at a time
+  PASS empty map material is MAP
+  PASS potion delivery is a registry mint
+  PASS potion good points at registry id 7
+  PASS negative price rejected
+  PASS NaN price rejected
+  PASS config prices drive the table
+  PASS no review armed at first
+  PASS confirm with nothing armed is NOT_ARMED
+  PASS armed review names the good
+  PASS armed review snapshots the price
+  PASS review live inside its window
+  PASS review expires after 30 s
+  PASS an expired review cannot be confirmed
+  PASS arming a second review replaces the first
+  PASS the replacement is the live review
+  PASS consume returns the review
+  PASS a consumed review cannot be confirmed twice
+  PASS nothing armed after consume
+  PASS forget drops the review
+MeleePremiumTest:
+  PASS melee multiplier 1.15 kept
+  PASS melee multiplier 1.0 kept (deliberate no-premium)
+  PASS melee multiplier 2.5 kept
+  PASS melee multiplier <1 (penalty) -> default
+  PASS melee multiplier >3 -> default
+  PASS melee multiplier NaN -> default
+  PASS melee multiplier +Inf -> default
+  PASS melee premium: Marvin-baseline 1.29 hit -> 1.4835
+  PASS melee premium: extra on 1.29 is 0.1935
+  PASS melee premium: multiplier 1.0 changes nothing
+  PASS melee premium: zero damage stays zero
+  PASS melee premium: negative damage stays zero
+  PASS melee premium: NaN damage stays zero
+  PASS melee premium: extra on zero is zero
+  PASS melee classifier: direct sword hit earns the premium
+  PASS melee classifier: sweep echo excluded
+  PASS melee classifier: arrow excluded
+  PASS melee classifier: projectile damager excluded even on attack cause
+  PASS melee classifier: non-player damager excluded
+  PASS melee classifier: EliteMobs ranged flag excluded
+  PASS melee classifier: wand/staff in hand is magic delivery, excluded
+  PASS melee classifier: EliteMobs magic hit excluded
+  PASS melee classifier: custom/synthetic damage excluded
+  PASS melee classifier: MAGIC cause excluded
+  PASS melee classifier: null cause excluded
+  PASS melee scope: registry world in
+  PASS melee scope: listed world in
+  PASS melee scope: prefix world in
+  PASS melee scope: prefix is case-insensitive
+  PASS melee scope: overworld out
+  PASS melee scope: the End out
+  PASS melee scope: empty prefix never matches
+  PASS melee scope: null world out
+MeleeMitigationTest:
+  PASS mit base alone = 15%
+  PASS mit sword+totem = 17%
+  PASS mit sword+shield = 22%
+  PASS mit total capped at cap
+  PASS mit 100 at 15% -> 85
+  PASS mit 100 at 22% -> 78
+  PASS mit 0% is a no-op
+  PASS mit zero damage untouched
+  PASS mit negative damage untouched
+  PASS mit percent in range kept
+  PASS mit percent 0 kept (deliberate off)
+  PASS mit negative percent -> fallback
+  PASS mit >0.90 percent -> fallback
+  PASS mit NaN percent -> fallback
+  PASS cls diamond sword is melee
+  PASS cls netherite axe is melee
+  PASS cls mace is melee
+  PASS cls spear is melee
+  PASS cls hoe (EM scythe) is melee
+  PASS cls held trident is melee
+  PASS cls bow is not melee
+  PASS cls crossbow is not melee
+  PASS cls blaze rod (wand) is not melee
+  PASS cls stick is not melee
+  PASS cls empty hand is not melee
+  PASS cls null is not melee
+  PASS cls pickaxe is not melee
+  PASS cls staff (wooden spear, magic) is NOT melee
+  PASS cls any magic-flagged item is NOT melee
+  PASS cls config-excluded trident is not melee
+  PASS cls config-added suffix counts as melee
+  PASS off totem kind
+  PASS off shield kind
+  PASS off torch kind none
+  PASS off null kind none
+  PASS off totem pays 2%
+  PASS off shield pays 7%
+  PASS off none pays 0
+  PASS ind shield line reads 7% mitigation activated
+  PASS ind totem line reads 2% mitigation activated
+  PASS ind percent 2.5 formats clean
+  PASS ind reconcile appends, original lore untouched
+  PASS ind reconcile no-change returns null
+  PASS ind reconcile removal restores original lore exactly
+  PASS ind reconcile swaps percent when item kind changes
+  PASS ind reconcile inactive + no line = no change
+SkillNudgeMathTest
+  PASS level 9 unlocks no tier
+  PASS level 10 unlocks tier 1
+  PASS level 24 still tier 1 only
+  PASS level 25 unlocks tier 2
+  PASS level 50 unlocks tier 3
+  PASS level 75 unlocks tier 4
+  PASS level 150 stays 4 tiers
+  PASS armor level 9: nothing unlocked
+  PASS armor level 14: 3 tier-1 bonuses
+  PASS armor level 25: tiers 1+2 = 5
+  PASS armor level 75: all 10
+  PASS armor 14, none selected: 3 claimable (cap)
+  PASS armor 14, two selected: 1 claimable
+  PASS armor 14, three selected: cap reached, 0 claimable
+  PASS armor 9, none selected: nothing unlocked yet
+  PASS over-selected never goes negative
+  PASS fallback armor 14, none selected: 1 claimable
+  PASS fallback armor 14, one selected: 0 claimable
+  PASS fallback level 30: two tiers = 2 claimable
+  PASS fallback level 80: capped at 3
+  PASS Jester-shaped: 6 claimable across armor + wands
+  PASS Jester-shaped: armor named first on the tie
+  PASS Marvin-shaped: 0 claimable ? no nudge
+  PASS Marvin-shaped: no top skill
+  PASS fresh player: 0 claimable
+  PASS armor full, wands open: 3 claimable
+  PASS armor full, wands open: wands is top skill
+BonusCatalogTest
+  PASS catalog has ARMOR
+  PASS armor tier 1 count = 1
+  PASS armor tier 2 count = 0
+  PASS armor tier 3 count = 2
+  PASS disabled bonus excluded (no SWORDS)
+  PASS non-yml file ignored (no BOWS)
+  PASS missing folder reads as empty catalog
+RespawnGraceTest
+  PASS no ticket before any death
+  PASS grant without a death fails (no ticket)
+  PASS failed grant leaves the player unprotected
+  PASS no death id before any death
+  PASS death in scope arms the ticket
+  PASS ticket carries the death instance id
+  PASS ticket live 1 ms before its window ends
+  PASS ticket lapsed at exactly the window end (half-open)
+  PASS lapsed ticket drops its death id
+  PASS a second death re-arms with the new death id
+  PASS re-armed ticket runs from the second death, not the first
+  PASS re-armed ticket lapses on its own clock
+  PASS return with a live ticket grants
+  PASS grant enters the PRELOOT phase
+  PASS protected right after the grant
+  PASS damage blocked mid-preloot
+  PASS protected 1 ms before the cap
+  PASS cap ends protection at exactly cap (half-open)
+  PASS remaining time tracks the cap deadline
+  PASS another player is never protected by A's grace
+  PASS countdown cannot start with no grace at all
+  PASS countdown cannot start from a ticket (no grant yet)
+  PASS first own-loot pickup starts the countdown
+  PASS pickup moves PRELOOT to COUNTDOWN
+  PASS still protected while the countdown runs
+  PASS damage blocked 1 ms before the countdown ends
+  PASS countdown zero ends protection (half-open)
+  PASS remaining time tracks the countdown deadline
+  PASS pickup 1 s before the cap still starts the countdown
+  PASS countdown runs past the old cap deadline ? the countdown is the fuse
+  PASS and ends on the countdown's own clock
+  PASS a second own-loot pickup does NOT restart the countdown
+  PASS protection still ends on the FIRST pickup's clock
+  PASS a pickup after protection ended starts nothing
+  PASS attack during PRELOOT ends it and reports PRELOOT
+  PASS damage flows right after the attack
+  PASS a second attack ends nothing
+  PASS attack during COUNTDOWN ends it and reports COUNTDOWN
+  PASS the countdown is cancelled, not paused
+  PASS attacking while holding only a ticket ends nothing
+  PASS and the ticket survives it
+  PASS an attack after the cap ends nothing (already over)
+  PASS first return grants
+  PASS the same ticket cannot grant twice (one death, one grant)
+  PASS endGrace reports the phase it ended
+  PASS ending a grace does not resurrect its ticket
+  PASS a lapsed ticket grants nothing
+  PASS clearTicket drops a held ticket
+  PASS clearTicket on nothing reports false
+  PASS a cleared ticket grants nothing
+  PASS clearTicket never touches an active grace
+  PASS grace survives a clearTicket call
+  PASS sweep reports exactly the ended protection
+  PASS pre-loot deadline reports as CAP_EXPIRED (plain end)
+  PASS expiry names the player
+  PASS an expiry is reported exactly once
+  PASS the other player's ticket is untouched by the sweep
+  PASS sweep reports the finished countdown
+  PASS countdown deadline reports as COUNTDOWN_EXPIRED (flourish end)
+  PASS a lapsed ticket lapses silently (no expiry report)
+  PASS lapsed ticket removed by the sweep
+  PASS ticketCount counts held tickets
+  PASS grant consumes the ticket
+  PASS graceCount counts active protections
+  PASS clear (quit) drops the grace
+  PASS cleared player is unprotected
+  PASS scope: registry world is in scope
+  PASS scope: listed world is in scope
+  PASS scope: neither signal, out of scope
+  PASS death in scope arms the ticket
+  PASS death out of scope arms nothing
+  PASS respawn landing in scope may grant
+  PASS respawn out of scope never grants
+  PASS crossing INTO scope may grant
+  PASS moving between EM worlds does not grant
+  PASS moving outside scope does not grant
+  PASS leaving scope ends protection
+  PASS moving within scope keeps protection
+  PASS entering scope is not an end
+  PASS damage blocked: protected and in scope
+  PASS damage NOT blocked out of scope even if the ledger says protected
+  PASS damage NOT blocked when unprotected
+  PASS own loot: owner and death id both match
+  PASS another player's drops are not own loot
+  PASS loot from an EARLIER death is not this death's loot
+  PASS loot from a LATER death does not belong to the running grace
+  PASS untagged ground loot is never own loot
+  PASS no running grace, no own loot
+  PASS cap: shipped default passes through
+  PASS cap: non-positive clamps to minimum
+  PASS cap: zero falls back to the default
+  PASS cap: huge clamps to maximum
+  PASS window: shipped default passes through
+  PASS window: below minimum clamps up
+  PASS window: huge clamps to maximum
+  PASS countdown: shipped default (Mike's 10 s) passes through
+  PASS countdown: zero falls back to the default
+  PASS countdown: negative clamps to minimum
+  PASS countdown: huge clamps to maximum
+KseaTest
+  PASS Lv.10 BOSS kill pays 1,000
+  PASS Lv.100 BOSS kill pays 10,000
+  PASS Lv.10 MINIBOSS kill pays 400
+  PASS Lv.10 natural elite pays 200
+  PASS Lv.150 natural elite pays 3,000
+  PASS Lv.10 TRASH kill pays 100
+  PASS level 0 pays 0 (unreadable level fails low)
+  PASS negative level pays 0
+  PASS rank BOSS maps
+  PASS rank name matching ignores case
+  PASS unresolved rank name prices TRASH (fail-low)
+  PASS null rank prices TRASH (fail-low)
+  PASS unknown rank prices TRASH (fail-low)
+  PASS full award fits under an empty ceiling
+  PASS award is fitted to what remains under the ceiling
+  PASS ceiling reached: nothing fits (hard stop)
+  PASS window total is the granted sum
+  PASS ceiling is per skill
+  PASS ceiling is per player
+  PASS ledger counts the post-multiplier granted amount
+  PASS window rolls after 60 minutes
+  PASS ledger survives a serialize round-trip (restart)
+  PASS fractional (post-multiplier) amounts persist exactly
+  PASS second player's entries persist
+  PASS malformed ledger lines are skipped
+  PASS entries outside the window are dropped on save
+  PASS a gain within the TTL matches its hit token
+  PASS a consumed token cannot match twice
+  PASS a gain after the TTL does not match (token expired)
+  PASS tokens are skill-keyed (Axes gain ignores a Swords hit)
+  PASS tokens are earner-keyed
+  PASS FIFO: first gain consumes a token
+  PASS FIFO: second gain consumes the second token
+  PASS FIFO: third gain has nothing to match
+  PASS share candidates find the token
+  PASS share budget exhausts (bounded shares per hit)
+  PASS the earner's own gain still matches after share vetoes
+  PASS sword -> SWORDS
+  PASS axe -> AXES
+  PASS mace -> MACES
+  PASS spear -> SPEARS
+  PASS trident in hand -> TRIDENTS
+  PASS bow -> ARCHERY
+  PASS crossbow -> CROSSBOWS
+  PASS a wand is not an mcMMO weapon (null; caller falls back)
+  PASS non-weapon in hand prices UNARMED (mcMMO's own rule)
+  PASS empty hand prices UNARMED
+  PASS arrow -> ARCHERY
+  PASS thrown trident -> TRIDENTS
+  PASS a crossbow's arrow prices CROSSBOWS (weapon wins)
+  PASS a bow's arrow prices ARCHERY
+  PASS watchdog: empty totals 0
+  PASS watchdog: minute window sums the player's skill only
+  PASS watchdog: hour window sums
+  PASS watchdog: skills are separate
+  PASS watchdog: players are separate
+  PASS watchdog: minute window rolls off the oldest gain
+  PASS watchdog: hour window still holds both gains
+  PASS watchdog: junk records change nothing
+  PASS watchdog: serialize round-trips the totals
+  PASS watchdog: restored entries still roll off
+  PASS watchdog: hour window rolls off completely
+  PASS tokens: liveCountFor counts the player's skill
+  PASS tokens: liveCountFor respects the TTL
+  PASS guild dummy lv1 matches
+  PASS guild dummy lv100 matches
+  PASS directory prefixes are ignored
+  PASS matching ignores case
+  PASS the damage-test dummy matches
+  PASS a generic training_dummy is not the set
+  PASS ordinary bosses do not match
+  PASS null filename does not match
+EmCeilingTest
+  PASS emworlds: em_primis is an EM world
+  PASS emworlds: em_adventurers_guild is an EM world
+  PASS emworlds: instanced em_id_ copy is an EM world
+  PASS emworlds: GoblinKingdom_vf is an EM world
+  PASS emworlds: Goblin Kingdom instance copy is an EM world
+  PASS emworlds: matching is case-insensitive
+  PASS emworlds: overworld is not an EM world
+  PASS emworlds: nether is not an EM world
+  PASS emworlds: bare 'em' is not an EM world
+  PASS emworlds: emx_world lookalike is not an EM world
+  PASS emworlds: em_ mid-name is not an EM world
+  PASS emworlds: empty name never matches
+  PASS emworlds: null never matches
+  PASS emworlds: extra exact name matches case-insensitively
+  PASS emworlds: extra exact name does not prefix-match
+  PASS emworlds: extra prefix matches case-insensitively
+  PASS emworlds: extra prefix must anchor at the start
+  PASS emceiling: fresh ledger leaves the full budget
+  PASS emceiling: 1,000 + 1,000 against 2,500 leaves 500
+  PASS emceiling: a non-EM world returns -1
+  PASS emceiling: an unlisted skill returns -1
+  PASS emceiling: a spent budget reads exactly 0
+  PASS emceiling: an over-spent budget still floors at 0
+  PASS emceiling: serialize round-trips the spent budget
+  PASS emceiling: malformed lines skipped on load
+  PASS emceiling: the rolling hour frees the budget
+== QuestBeacon ==
+  PASS edge anchor x due east
+  PASS edge anchor z due east
+  PASS far beam rides the edge
+  PASS far distance reported
+  PASS diagonal distance 3-4-5
+  PASS diagonal anchor at edge distance
+  PASS diagonal anchor on the destination line
+  PASS diagonal beam rides the edge
+  PASS westward anchor x
+  PASS westward anchor z
+  PASS near beam settles
+  PASS settled anchor is the destination x
+  PASS settled anchor is the destination z
+  PASS at edge distance the beam settles
+  PASS on the destination settles
+  PASS on the destination distance 0
+  PASS anchor repositions as the player moves
+  PASS anchor advances with the player
+  PASS horizontal distance 3-4-5
+  PASS far tracked covered quest shows the edge beam
+  PASS near tracked covered quest shows the settled beam
+  PASS at edge distance the beam is settled
+  PASS arrival radius ends the beam
+  PASS standing on the destination ends the beam
+  PASS untracked (or completed) quest ends the beam
+  PASS blank tracked file reads as no track
+  PASS a quest with no table row gets no beam
+  PASS another world gets no beam
+  PASS the player's own off switch wins
+  PASS off beats every other condition
+  PASS no-track beats uncovered and wrong-world
+  PASS shows() covers exactly the two drawing modes
+== QuestGlowTest ==
+  PASS anchor: full spawn string parses
+  PASS anchor: bare world,x,y,z parses
+  PASS anchor: literal null is no home
+  PASS anchor: blank is no home
+  PASS anchor: null is no home
+  PASS anchor: too few fields is no home
+  PASS anchor: non-numeric is no home
+  PASS within: 3-4-5 lands exactly on the boundary
+  PASS within: just past the boundary is out
+  PASS within: standing on the spot is in
+  PASS fresh player: the giver glows ACCEPT
+  PASS nothing available: the giver stays dark
+  PASS carried quest: no ACCEPT at the giver
+  PASS finished quest: the turn-in NPC glows TURNIN
+  PASS unfinished quest: no TURNIN glow
+  PASS turn-in owed elsewhere: this NPC stays dark
+  PASS both states at one NPC: TURNIN wins over ACCEPT
+  PASS one available quest of several: ACCEPT
+  PASS someone else's available quest lights nothing here
+  PASS null NPC: NONE
+  PASS null player data: NONE
+  PASS an NPC with no quest list never glows ACCEPT
+  PASS anchorless giver: ACCEPT still decided
+  PASS anchorless giver: TURNIN still decided
+  PASS carried dialog outstanding: target OBJECTIVE
+  PASS pure dialog target: OBJECTIVE for the carrier
+  PASS pure dialog target: NONE for a non-carrier
+  PASS someone else's dialog target lights nothing here
+  PASS both objective and turn-in: TURNIN wins
+  PASS both objective and accept: OBJECTIVE wins
+  PASS dialog completed: no OBJECTIVE remains
+  PASS stronger: TURNIN over OBJECTIVE
+  PASS stronger: OBJECTIVE over ACCEPT
+  PASS stronger: OBJECTIVE kept over ACCEPT either order
+  PASS null objective data: NONE
+== DialogDerivation ==
+  PASS no row + dialog: source DIALOG
+  PASS no row + dialog: destination present
+  PASS derived x is NPC spawn x
+  PASS derived y is NPC spawn y
+  PASS derived z is NPC spawn z
+  PASS derived world is NPC spawn world
+  PASS derived row keeps the quest file
+  PASS row + no dialog: source TABLE
+  PASS row + no dialog: the row itself is returned
+  PASS first incomplete dialog: beam at first NPC
+  PASS after first dialog completes: beam moves to next NPC
+  PASS moved destination x is next NPC spawn x
+  PASS row + dialog: source TABLE (row precedence)
+  PASS row + dialog: the row itself is returned
+  PASS toggle off + dialog + no row: NONE (old behavior)
+  PASS toggle off + dialog + no row: no destination
+  PASS toggle off + dialog + row: TABLE (old behavior)
+  PASS toggle off + dialog + row: the row itself
+  PASS no row + no spawn: NONE
+  PASS no row + no spawn: no destination
+  PASS derived target names the talk
+  PASS derived place is the NPC
+  PASS derived glow mode is entity (lights the NPC)
+  PASS derived glow entity is the NPC name
+  PASS derived row carries directions text
+  PASS derived quest name falls back to the file
+== FetchDerivation ==
+  PASS open-world dropper: kind BOSS
+  PASS open-world dropper: destination
+  PASS centroid x
+  PASS centroid y
+  PASS centroid z
+  PASS centroid world
+  PASS target is the item
+  PASS directions name the dropper
+  PASS B5 shape: kind BOSS
+  PASS B5 shape: north pole world
+  PASS B5 shape: elf centroid x (elf sorts first)
+  PASS B5 shape: elf centroid z
+  PASS instance-only: kind INSTANCE
+  PASS instance entry x
+  PASS instance entry is in the parent world
+  PASS wormhole entry glows as a marker
+  PASS teleporter entry: kind INSTANCE
+  PASS teleporter entry glows the NPC entity
+  PASS teleporter entry names the NPC
+  PASS instance without entry: NONE
+  PASS instance without entry: no destination
+  PASS chest: kind CHEST
+  PASS chest x
+  PASS chest z
+  PASS dropper beats chest
+  PASS sorted-filename winner is order-independent
+  PASS a_boss (sorted first) wins
+  PASS no source: NONE
+  PASS no source: no destination
+  PASS centroid x averages same-world only
+  PASS centroid z averages same-world only
+  PASS centroid of an absent world is null
+  PASS em_id_ worlds are instanced
+  PASS shared dungeon worlds are not em_id_ instances
+== TurnInDerivation ==
+  PASS all complete: source TURN_IN
+  PASS all complete: destination present
+  PASS specimen x is Navita's spawn x
+  PASS specimen y is Navita's spawn y
+  PASS specimen z is Navita's spawn z
+  PASS specimen world is Navita's spawn world
+  PASS derived row keeps the quest file
+  PASS specimen x rounds to 596
+  PASS specimen y rounds to 72
+  PASS specimen z rounds to 772
+  PASS not all complete: source NONE
+  PASS not all complete: no destination
+  PASS toggle off: source NONE
+  PASS toggle off: no destination
+  PASS no spawn: source NONE
+  PASS no spawn: no destination
+  PASS derived row glows the entity, not a marker
+  PASS derived row's glow entity is the turn-in NPC
+  PASS derived row's target names the turn-in
+  PASS derived row's place is the turn-in NPC
+  PASS derived directions name the turn-in NPC
+ClarityMenusTest
+  PASS clarity text loads
+  PASS page exists: home
+  PASS view builds: home
+  PASS page exists: skills
+  PASS view builds: skills
+  PASS page exists: quests
+  PASS view builds: quests
+  PASS page exists: shops
+  PASS view builds: shops
+  PASS page exists: gear
+  PASS view builds: gear
+  PASS unknown page id -> null view
+  PASS home has four page doors
+  PASS home doors are page actions
+  PASS home carries Close
+  PASS home has no Back (it is the root)
+  PASS skills carries Back
+  PASS skills has no Close (submenu)
+  PASS skills route target exists: my-bonuses
+  PASS skills detail button carries text: &f&lHow to claim skill bonuses
+  PASS skills route target exists: claim-bonuses
+  PASS skills detail button carries text: &f&lBonus types in plain words
+  PASS skills detail button carries text: &f&lWhere bonuses come from
+  PASS quests carries Back
+  PASS quests has no Close (submenu)
+  PASS quests detail button carries text: &f&lHow quests work
+  PASS quests route target exists: my-quests
+  PASS quests detail button carries text: &c&lCareful: the 'Accepted!' line
+  PASS quests detail button carries text: &f&lFinding where to go
+  PASS quests route target exists: questwhere
+  PASS shops carries Back
+  PASS shops has no Close (submenu)
+  PASS shops detail button carries text: &f&lElite Coins
+  PASS shops route target exists: coin-balance
+  PASS shops detail button carries text: &f&lBuying: two shops
+  PASS shops detail button carries text: &f&lThe reroll button
+  PASS shops detail button carries text: &f&lSelling
+  PASS shops route target exists: shop-set
+  PASS shops route target exists: shop-rolling
+  PASS gear carries Back
+  PASS gear has no Close (submenu)
+  PASS gear detail button carries text: &f&lRepair ? fix elite gear
+  PASS gear route target exists: repair
+  PASS gear detail button carries text: &f&lEnchant ? add enchantments
+  PASS gear route target exists: enchant
+  PASS gear detail button carries text: &f&lElite Scrolls ? make gear elite
+  PASS gear route target exists: scroll
+  PASS gear detail button carries text: &f&lUnbind ? remove soulbound
+  PASS gear route target exists: unbind
+  PASS the broken bare-/em skills route is gone
+  PASS claim-bonuses route opens the EM skill-bonus menu
+  PASS my-quests route runs /em quest check
+  PASS coin-balance route runs /em money check
+  PASS shop-set route runs /em shop custom
+  PASS shop-rolling route runs /em shop dynamic
+  PASS repair route runs /em repair
+  PASS enchant route runs /em enchant
+  PASS scroll route runs /em scroll
+  PASS unbind route runs /em unbind
+  PASS questwhere route runs /questwhere
+  PASS skills text names the click-the-skill-itself step
+  PASS quests text carries the Accepted-line warning
+  PASS canonical term 'skill bonuses' is used
+  PASS retired term 'passive skills' never appears
+  PASS canonical term 'soulbound' is used
+  PASS currency is named 'Elite Coins'
+  PASS loader rejects a button with two action kinds
+  PASS loader rejects a dangling page target
+  PASS loader rejects a route with both command and em-menu
+  PASS loader rejects a route with neither command nor em-menu
+  PASS loader rejects an unknown em-menu target
+  PASS planner: absent stamp is a no-op
+  PASS planner: null view is a no-op
+  PASS planner: rat stamp seen
+  PASS planner: default-flagged stamp removes the food component
+  PASS planner: rat consumption restored to the backed-up 1.6s
+  PASS planner: own-food stamp rebuilds the component
+  PASS planner: rebuilt from backup values, always-edible as backed up
+  PASS planner: backed-up always-edible true survives
+  PASS planner: incomplete backup leaves food untouched
+  PASS planner: default flag takes precedence over backup values
+  PASS merger: four split piles converge into the first slot
+  PASS merger: groups stay separate
+  PASS merger: fills to max, remainder flows forward
+  PASS merger: respects a max of 16
+  PASS merger: empty and full slots untouched
+  PASS merger: single stack unchanged
+SkillsMenuModelTest
+  PASS level below requirement -> LOCKED
+  PASS level exactly at requirement -> ACTIVATE
+  PASS one slot free -> ACTIVATE
+  PASS all slots used -> CAPPED
+  PASS active bonus switches off even at the cap
+  PASS locked check runs before the active check (EM order)
+  PASS armor active count
+  PASS armor has two unlocked bonuses waiting
+  PASS level 4 swords has nothing unlocked yet
+  PASS overview title
+  PASS one button per skill
+  PASS overview carries Close (it is the root)
+  PASS overview has no Back
+  PASS skill button action
+  PASS overview button names the skill and its level
+  PASS overview lore carries formatted XP
+  PASS overview lore carries the active count
+  PASS overview lore flags bonuses waiting
+  PASS overview intro counts waiting bonuses
+  PASS low-level skill lore points at the first unlock
+  PASS skill view title
+  PASS skill view carries Back
+  PASS skill view has no Close (submenu)
+  PASS one button per bonus
+  PASS bonuses sort by tier, then level, then name
+  PASS active bonus name carries [ON] (Bedrock-readable)
+  PASS toggle action
+  PASS active bonus lore offers switch-off
+  PASS unlocked bonus name is plain
+  PASS unlocked bonus lore offers switch-on
+  PASS locked bonus name carries its level (Bedrock-readable)
+  PASS locked bonus lore names the requirement
+  PASS bonus description lines reach the lore
+  PASS EliteMobs' formatted effect reaches the lore
+  PASS skill view intro carries the slot count
+  PASS empty skill shows one placeholder row
+  PASS empty skill view still carries Back
+  PASS open action parses
+  PASS toggle action is not an open action
+  PASS toggle action round-trips
+  PASS foreign action is not a toggle
+  PASS armor icon
+  PASS unknown skill falls back to a book icon
+QuestChainCoreTest:
+  PASS no-perms: one deduped step
+  PASS no-perms: walk reaches the chain's ground
+  PASS specimen: one step
+  PASS specimen: names The groves call!
+  PASS specimen: giver is Bromia Curio
+  PASS specimen: location from the objective
+  PASS specimen: the line itself
+  PASS groves done: one step
+  PASS groves done: the line itself
+  PASS pop done: one step
+  PASS pop done: the line itself
+  PASS all done: no steps
+  PASS carried quest skipped, chain kept
+  PASS carried quest skipped: same next step
+  PASS nemian click: deduped to one line
+  PASS nemian click: names The groves call!
+  PASS unnameable prerequisite: silent
+  PASS cycle: silent, no hang
+  PASS cap: maxLines respected
+  PASS cap: distinct next steps, deduped
+  PASS multi-perm: one step
+  PASS multi-perm: walks the first unmet permission
+  PASS unknown NPC: no steps
+  PASS unlock: one quest named
+  PASS unlock: the line itself
+  PASS unlock 2: one quest named
+  PASS unlock 2: the line itself
+  PASS unlock 3: one quest named
+  PASS unlock 3: Feeding the sick named
+  PASS unlock 4: one quest named
+  PASS unlock 4: the line itself
+  PASS unlock: already-completed stays silent
+  PASS unlock: carried quest stays silent
+  PASS unlock: unknown quest stays silent
+  PASS unlock: null progress stays silent
+  PASS unlock: cap respected
+  PASS unlock: both direct dependents named
+CasterXpTest
+  PASS parse STOCK
+  PASS parse shared (case-free)
+  PASS parse carry (trimmed)
+  PASS parse unknown -> STOCK
+  PASS parse null -> STOCK
+  PASS WANDS is a caster skill
+  PASS STAVES is a caster skill
+  PASS SWORDS is not
+  PASS other of WANDS
+  PASS other of STAVES
+  PASS pair: other of ARMOR in the paladin pair
+  PASS pair: other of SWORDS in the paladin pair
+  PASS pair: a foreign skill has no other in this pair
+  PASS split 100: kept 50
+  PASS split 100: moved 50
+  PASS split 101: kept ceiling 51
+  PASS split 101: moved floor 50
+  PASS split preserves the total
+  PASS split 1: kept 1 (never halved into nothing)
+  PASS split 1: moved 0
+  PASS split 0: nothing
+  PASS split negative: nothing
+  PASS carry: gain on the leading track mirrors in full
+  PASS carry: gain on the lagging track mirrors nothing
+  PASS carry: lagging gain that only reaches a tie mirrors nothing
+  PASS carry: lagging gain overshooting by 5 mirrors the overshoot
+  PASS carry: gain from a tie mirrors in full (tracks stay tied)
+  PASS carry: no gain, no mirror
+  PASS carry: negative gain, no mirror
+  PASS catch-up: Jester case lags STAVES
+  PASS catch-up: Jester case amount 198,969
+  PASS catch-up: staves ahead lags WANDS
+  PASS catch-up: staves ahead amount
+  PASS catch-up: equal tracks lag nothing
+  PASS catch-up: equal tracks amount 0
+  PASS catch-up: fresh player amount 0
+  PASS catch-up: Marvin case lags ARMOR
+  PASS catch-up: Marvin case amount 29,913
+  PASS catch-up: pair order does not change the lagging track
+  PASS state: unrecorded player gets the STOCK default
+  PASS state: unrecorded player gets the configured default
+  PASS state: stored choice beats the configured default
+  PASS state: other players still on the default
+  PASS state: catch-up not done before it fires
+  PASS state: catch-up recorded done
+  PASS state: catch-up amount recorded
+  PASS state: catch-up track recorded
+  PASS state: catch-up wands-before recorded
+  PASS state: mode survives the map round-trip
+  PASS state: catch-up-done survives the round-trip (fires once)
+  PASS state: catch-up amount survives the round-trip
+  PASS state: malformed rows are skipped, good rows still load
+  PASS state: only the well-formed row loaded
+  PASS trees: nothing consumed before any catch-up
+  PASS trees: paladin catch-up consumed
+  PASS trees: paladin's catch-up does not consume spellcaster's
+  PASS trees: paladin's catch-up does not consume berserker's
+  PASS trees: paladin record keeps its amount
+  PASS trees: paladin record keeps its form
+  PASS trees: per-tree record survives the round-trip
+  PASS trees: before-totals survive the round-trip
+  PASS trees: a non-spellcaster record does not light the legacy flag
+  PASS migration: the 0.20.0 mode carries over
+  PASS migration: a fired 0.20.0 catch-up is consumed (never refires)
+  PASS migration: the fired amount is preserved
+  PASS migration: the fired track is preserved
+  PASS migration: wands-before lands in the pair's before-a
+  PASS migration: the legacy mirror reads done after load
+  PASS migration: save + reload keeps the spellcaster record
+  PASS migration: save + reload keeps the fired amount
+  PASS migration: an owed row keeps its mode
+  PASS migration: an unfired 0.20.0 catch-up stays owed
+  PASS mirror: STAVES-first record maps wands-before by name
+  PASS mirror: STAVES-first record maps staves-before by name
+  PASS view: title
+  PASS view: three mode buttons
+  PASS view: one nav button (Back)
+  PASS view: intro names the active form
+  PASS view: intro carries the Wands XP (Bedrock rule)
+  PASS view: intro carries the Staves XP (Bedrock rule)
+  PASS view: a paladin snapshot shows the paladin pair
+  PASS view: no form selected says so instead of showing zeros
+  PASS view: the current mode is the marked one
+  PASS view: stock button action
+  PASS view: parseSet CARRY
+  PASS view: parseSet unknown -> null
+  PASS view: parseSet open -> null
+  PASS view: isOpen
+  PASS view: isOpen rejects a set action
+  PASS view: XP formatting with separators
+  PASS view: XP formatting below a thousand
+  PASS skills row: hidden while the module flag is down
+  PASS skills row: shown on the Wands screen
+  PASS skills row: shown on the Staves screen
+  PASS skills row: shown on EVERY screen since 0.21.0 (the setting is global; the pair follows the selected form)
+  PASS skills row: labeled Class XP Sharing
+  PASS skills row: flag reset leaves screens as before
+ClassFormTableTest
+  PASS table: 76 forms probed
+  PASS table: expectation covers all 76 forms
+  PASS table: pair resolves for adventurer
+  PASS table: adventurer skill A
+  PASS table: adventurer skill B
+  PASS table: adventurer tree
+  PASS table: adventurer form carries its pair
+  PASS table: adventurer other of A is B
+  PASS table: adventurer other of a foreign skill is null
+  PASS table: pair resolves for paladin
+  PASS table: paladin skill A
+  PASS table: paladin skill B
+  PASS table: paladin tree
+  PASS table: paladin form carries its pair
+  PASS table: paladin other of A is B
+  PASS table: paladin other of a foreign skill is null
+  PASS table: pair resolves for guardian
+  PASS table: guardian skill A
+  PASS table: guardian skill B
+  PASS table: guardian tree
+  PASS table: guardian form carries its pair
+  PASS table: guardian other of A is B
+  PASS table: guardian other of a foreign skill is null
+  PASS table: pair resolves for aegis
+  PASS table: aegis skill A
+  PASS table: aegis skill B
+  PASS table: aegis tree
+  PASS table: aegis form carries its pair
+  PASS table: aegis other of A is B
+  PASS table: aegis other of a foreign skill is null
+  PASS table: pair resolves for bulwark
+  PASS table: bulwark skill A
+  PASS table: bulwark skill B
+  PASS table: bulwark tree
+  PASS table: bulwark form carries its pair
+  PASS table: bulwark other of A is B
+  PASS table: bulwark other of a foreign skill is null
+  PASS table: pair resolves for shieldbearer
+  PASS table: shieldbearer skill A
+  PASS table: shieldbearer skill B
+  PASS table: shieldbearer tree
+  PASS table: shieldbearer form carries its pair
+  PASS table: shieldbearer other of A is B
+  PASS table: shieldbearer other of a foreign skill is null
+  PASS table: pair resolves for justicar
+  PASS table: justicar skill A
+  PASS table: justicar skill B
+  PASS table: justicar tree
+  PASS table: justicar form carries its pair
+  PASS table: justicar other of A is B
+  PASS table: justicar other of a foreign skill is null
+  PASS table: pair resolves for templar
+  PASS table: templar skill A
+  PASS table: templar skill B
+  PASS table: templar tree
+  PASS table: templar form carries its pair
+  PASS table: templar other of A is B
+  PASS table: templar other of a foreign skill is null
+  PASS table: pair resolves for inquisitor
+  PASS table: inquisitor skill A
+  PASS table: inquisitor skill B
+  PASS table: inquisitor tree
+  PASS table: inquisitor form carries its pair
+  PASS table: inquisitor other of A is B
+  PASS table: inquisitor other of a foreign skill is null
+  PASS table: pair resolves for warlord
+  PASS table: warlord skill A
+  PASS table: warlord skill B
+  PASS table: warlord tree
+  PASS table: warlord form carries its pair
+  PASS table: warlord other of A is B
+  PASS table: warlord other of a foreign skill is null
+  PASS table: pair resolves for marshal
+  PASS table: marshal skill A
+  PASS table: marshal skill B
+  PASS table: marshal tree
+  PASS table: marshal form carries its pair
+  PASS table: marshal other of A is B
+  PASS table: marshal other of a foreign skill is null
+  PASS table: pair resolves for bannerlord
+  PASS table: bannerlord skill A
+  PASS table: bannerlord skill B
+  PASS table: bannerlord tree
+  PASS table: bannerlord form carries its pair
+  PASS table: bannerlord other of A is B
+  PASS table: bannerlord other of a foreign skill is null
+  PASS table: pair resolves for strategist
+  PASS table: strategist skill A
+  PASS table: strategist skill B
+  PASS table: strategist tree
+  PASS table: strategist form carries its pair
+  PASS table: strategist other of A is B
+  PASS table: strategist other of a foreign skill is null
+  PASS table: pair resolves for conqueror
+  PASS table: conqueror skill A
+  PASS table: conqueror skill B
+  PASS table: conqueror tree
+  PASS table: conqueror form carries its pair
+  PASS table: conqueror other of A is B
+  PASS table: conqueror other of a foreign skill is null
+  PASS table: pair resolves for tyrant
+  PASS table: tyrant skill A
+  PASS table: tyrant skill B
+  PASS table: tyrant tree
+  PASS table: tyrant form carries its pair
+  PASS table: tyrant other of A is B
+  PASS table: tyrant other of a foreign skill is null
+  PASS table: pair resolves for champion
+  PASS table: champion skill A
+  PASS table: champion skill B
+  PASS table: champion tree
+  PASS table: champion form carries its pair
+  PASS table: champion other of A is B
+  PASS table: champion other of a foreign skill is null
+  PASS table: pair resolves for berserker
+  PASS table: berserker skill A
+  PASS table: berserker skill B
+  PASS table: berserker tree
+  PASS table: berserker form carries its pair
+  PASS table: berserker other of A is B
+  PASS table: berserker other of a foreign skill is null
+  PASS table: pair resolves for bloodrager
+  PASS table: bloodrager skill A
+  PASS table: bloodrager skill B
+  PASS table: bloodrager tree
+  PASS table: bloodrager form carries its pair
+  PASS table: bloodrager other of A is B
+  PASS table: bloodrager other of a foreign skill is null
+  PASS table: pair resolves for reaver
+  PASS table: reaver skill A
+  PASS table: reaver skill B
+  PASS table: reaver tree
+  PASS table: reaver form carries its pair
+  PASS table: reaver other of A is B
+  PASS table: reaver other of a foreign skill is null
+  PASS table: pair resolves for bloodstorm
+  PASS table: bloodstorm skill A
+  PASS table: bloodstorm skill B
+  PASS table: bloodstorm tree
+  PASS table: bloodstorm form carries its pair
+  PASS table: bloodstorm other of A is B
+  PASS table: bloodstorm other of a foreign skill is null
+  PASS table: pair resolves for deathless
+  PASS table: deathless skill A
+  PASS table: deathless skill B
+  PASS table: deathless tree
+  PASS table: deathless form carries its pair
+  PASS table: deathless other of A is B
+  PASS table: deathless other of a foreign skill is null
+  PASS table: pair resolves for slayer
+  PASS table: slayer skill A
+  PASS table: slayer skill B
+  PASS table: slayer tree
+  PASS table: slayer form carries its pair
+  PASS table: slayer other of A is B
+  PASS table: slayer other of a foreign skill is null
+  PASS table: pair resolves for headsman
+  PASS table: headsman skill A
+  PASS table: headsman skill B
+  PASS table: headsman tree
+  PASS table: headsman form carries its pair
+  PASS table: headsman other of A is B
+  PASS table: headsman other of a foreign skill is null
+  PASS table: pair resolves for harvester
+  PASS table: harvester skill A
+  PASS table: harvester skill B
+  PASS table: harvester tree
+  PASS table: harvester form carries its pair
+  PASS table: harvester other of A is B
+  PASS table: harvester other of a foreign skill is null
+  PASS table: pair resolves for juggernaut
+  PASS table: juggernaut skill A
+  PASS table: juggernaut skill B
+  PASS table: juggernaut tree
+  PASS table: juggernaut form carries its pair
+  PASS table: juggernaut other of A is B
+  PASS table: juggernaut other of a foreign skill is null
+  PASS table: pair resolves for crusher
+  PASS table: crusher skill A
+  PASS table: crusher skill B
+  PASS table: crusher tree
+  PASS table: crusher form carries its pair
+  PASS table: crusher other of A is B
+  PASS table: crusher other of a foreign skill is null
+  PASS table: pair resolves for siegebreaker
+  PASS table: siegebreaker skill A
+  PASS table: siegebreaker skill B
+  PASS table: siegebreaker tree
+  PASS table: siegebreaker form carries its pair
+  PASS table: siegebreaker other of A is B
+  PASS table: siegebreaker other of a foreign skill is null
+  PASS table: pair resolves for titanbane
+  PASS table: titanbane skill A
+  PASS table: titanbane skill B
+  PASS table: titanbane tree
+  PASS table: titanbane form carries its pair
+  PASS table: titanbane other of A is B
+  PASS table: titanbane other of a foreign skill is null
+  PASS table: pair resolves for dreadnought
+  PASS table: dreadnought skill A
+  PASS table: dreadnought skill B
+  PASS table: dreadnought tree
+  PASS table: dreadnought form carries its pair
+  PASS table: dreadnought other of A is B
+  PASS table: dreadnought other of a foreign skill is null
+  PASS table: pair resolves for warmonger
+  PASS table: warmonger skill A
+  PASS table: warmonger skill B
+  PASS table: warmonger tree
+  PASS table: warmonger form carries its pair
+  PASS table: warmonger other of A is B
+  PASS table: warmonger other of a foreign skill is null
+  PASS table: pair resolves for colossus
+  PASS table: colossus skill A
+  PASS table: colossus skill B
+  PASS table: colossus tree
+  PASS table: colossus form carries its pair
+  PASS table: colossus other of A is B
+  PASS table: colossus other of a foreign skill is null
+  PASS table: pair resolves for ranger
+  PASS table: ranger skill A
+  PASS table: ranger skill B
+  PASS table: ranger tree
+  PASS table: ranger form carries its pair
+  PASS table: ranger other of A is B
+  PASS table: ranger other of a foreign skill is null
+  PASS table: pair resolves for sniper
+  PASS table: sniper skill A
+  PASS table: sniper skill B
+  PASS table: sniper tree
+  PASS table: sniper form carries its pair
+  PASS table: sniper other of A is B
+  PASS table: sniper other of a foreign skill is null
+  PASS table: pair resolves for bowmaster
+  PASS table: bowmaster skill A
+  PASS table: bowmaster skill B
+  PASS table: bowmaster tree
+  PASS table: bowmaster form carries its pair
+  PASS table: bowmaster other of A is B
+  PASS table: bowmaster other of a foreign skill is null
+  PASS table: pair resolves for deadeye
+  PASS table: deadeye skill A
+  PASS table: deadeye skill B
+  PASS table: deadeye tree
+  PASS table: deadeye form carries its pair
+  PASS table: deadeye other of A is B
+  PASS table: deadeye other of a foreign skill is null
+  PASS table: pair resolves for raincaller
+  PASS table: raincaller skill A
+  PASS table: raincaller skill B
+  PASS table: raincaller tree
+  PASS table: raincaller form carries its pair
+  PASS table: raincaller other of A is B
+  PASS table: raincaller other of a foreign skill is null
+  PASS table: pair resolves for arbalist
+  PASS table: arbalist skill A
+  PASS table: arbalist skill B
+  PASS table: arbalist tree
+  PASS table: arbalist form carries its pair
+  PASS table: arbalist other of A is B
+  PASS table: arbalist other of a foreign skill is null
+  PASS table: pair resolves for artillerist
+  PASS table: artillerist skill A
+  PASS table: artillerist skill B
+  PASS table: artillerist tree
+  PASS table: artillerist form carries its pair
+  PASS table: artillerist other of A is B
+  PASS table: artillerist other of a foreign skill is null
+  PASS table: pair resolves for dragonslayer
+  PASS table: dragonslayer skill A
+  PASS table: dragonslayer skill B
+  PASS table: dragonslayer tree
+  PASS table: dragonslayer form carries its pair
+  PASS table: dragonslayer other of A is B
+  PASS table: dragonslayer other of a foreign skill is null
+  PASS table: pair resolves for skirmisher
+  PASS table: skirmisher skill A
+  PASS table: skirmisher skill B
+  PASS table: skirmisher tree
+  PASS table: skirmisher form carries its pair
+  PASS table: skirmisher other of A is B
+  PASS table: skirmisher other of a foreign skill is null
+  PASS table: pair resolves for windrunner
+  PASS table: windrunner skill A
+  PASS table: windrunner skill B
+  PASS table: windrunner tree
+  PASS table: windrunner form carries its pair
+  PASS table: windrunner other of A is B
+  PASS table: windrunner other of a foreign skill is null
+  PASS table: pair resolves for pathfinder
+  PASS table: pathfinder skill A
+  PASS table: pathfinder skill B
+  PASS table: pathfinder tree
+  PASS table: pathfinder form carries its pair
+  PASS table: pathfinder other of A is B
+  PASS table: pathfinder other of a foreign skill is null
+  PASS table: pair resolves for tempest_archer
+  PASS table: tempest_archer skill A
+  PASS table: tempest_archer skill B
+  PASS table: tempest_archer tree
+  PASS table: tempest_archer form carries its pair
+  PASS table: tempest_archer other of A is B
+  PASS table: tempest_archer other of a foreign skill is null
+  PASS table: pair resolves for saboteur
+  PASS table: saboteur skill A
+  PASS table: saboteur skill B
+  PASS table: saboteur tree
+  PASS table: saboteur form carries its pair
+  PASS table: saboteur other of A is B
+  PASS table: saboteur other of a foreign skill is null
+  PASS table: pair resolves for trapper
+  PASS table: trapper skill A
+  PASS table: trapper skill B
+  PASS table: trapper tree
+  PASS table: trapper form carries its pair
+  PASS table: trapper other of A is B
+  PASS table: trapper other of a foreign skill is null
+  PASS table: pair resolves for demolitionist
+  PASS table: demolitionist skill A
+  PASS table: demolitionist skill B
+  PASS table: demolitionist tree
+  PASS table: demolitionist form carries its pair
+  PASS table: demolitionist other of A is B
+  PASS table: demolitionist other of a foreign skill is null
+  PASS table: pair resolves for cleric
+  PASS table: cleric skill A
+  PASS table: cleric skill B
+  PASS table: cleric tree
+  PASS table: cleric form carries its pair
+  PASS table: cleric other of A is B
+  PASS table: cleric other of a foreign skill is null
+  PASS table: pair resolves for priest
+  PASS table: priest skill A
+  PASS table: priest skill B
+  PASS table: priest tree
+  PASS table: priest form carries its pair
+  PASS table: priest other of A is B
+  PASS table: priest other of a foreign skill is null
+  PASS table: pair resolves for hierophant
+  PASS table: hierophant skill A
+  PASS table: hierophant skill B
+  PASS table: hierophant tree
+  PASS table: hierophant form carries its pair
+  PASS table: hierophant other of A is B
+  PASS table: hierophant other of a foreign skill is null
+  PASS table: pair resolves for saint
+  PASS table: saint skill A
+  PASS table: saint skill B
+  PASS table: saint tree
+  PASS table: saint form carries its pair
+  PASS table: saint other of A is B
+  PASS table: saint other of a foreign skill is null
+  PASS table: pair resolves for exorcist
+  PASS table: exorcist skill A
+  PASS table: exorcist skill B
+  PASS table: exorcist tree
+  PASS table: exorcist form carries its pair
+  PASS table: exorcist other of A is B
+  PASS table: exorcist other of a foreign skill is null
+  PASS table: pair resolves for oracle
+  PASS table: oracle skill A
+  PASS table: oracle skill B
+  PASS table: oracle tree
+  PASS table: oracle form carries its pair
+  PASS table: oracle other of A is B
+  PASS table: oracle other of a foreign skill is null
+  PASS table: pair resolves for fateweaver
+  PASS table: fateweaver skill A
+  PASS table: fateweaver skill B
+  PASS table: fateweaver tree
+  PASS table: fateweaver form carries its pair
+  PASS table: fateweaver other of A is B
+  PASS table: fateweaver other of a foreign skill is null
+  PASS table: pair resolves for seraph
+  PASS table: seraph skill A
+  PASS table: seraph skill B
+  PASS table: seraph tree
+  PASS table: seraph form carries its pair
+  PASS table: seraph other of A is B
+  PASS table: seraph other of a foreign skill is null
+  PASS table: pair resolves for shaman
+  PASS table: shaman skill A
+  PASS table: shaman skill B
+  PASS table: shaman tree
+  PASS table: shaman form carries its pair
+  PASS table: shaman other of A is B
+  PASS table: shaman other of a foreign skill is null
+  PASS table: pair resolves for lifewarden
+  PASS table: lifewarden skill A
+  PASS table: lifewarden skill B
+  PASS table: lifewarden tree
+  PASS table: lifewarden form carries its pair
+  PASS table: lifewarden other of A is B
+  PASS table: lifewarden other of a foreign skill is null
+  PASS table: pair resolves for grovekeeper
+  PASS table: grovekeeper skill A
+  PASS table: grovekeeper skill B
+  PASS table: grovekeeper tree
+  PASS table: grovekeeper form carries its pair
+  PASS table: grovekeeper other of A is B
+  PASS table: grovekeeper other of a foreign skill is null
+  PASS table: pair resolves for shepherd
+  PASS table: shepherd skill A
+  PASS table: shepherd skill B
+  PASS table: shepherd tree
+  PASS table: shepherd form carries its pair
+  PASS table: shepherd other of A is B
+  PASS table: shepherd other of a foreign skill is null
+  PASS table: pair resolves for spiritcaller
+  PASS table: spiritcaller skill A
+  PASS table: spiritcaller skill B
+  PASS table: spiritcaller tree
+  PASS table: spiritcaller form carries its pair
+  PASS table: spiritcaller other of A is B
+  PASS table: spiritcaller other of a foreign skill is null
+  PASS table: pair resolves for mistweaver
+  PASS table: mistweaver skill A
+  PASS table: mistweaver skill B
+  PASS table: mistweaver tree
+  PASS table: mistweaver form carries its pair
+  PASS table: mistweaver other of A is B
+  PASS table: mistweaver other of a foreign skill is null
+  PASS table: pair resolves for soulwarden
+  PASS table: soulwarden skill A
+  PASS table: soulwarden skill B
+  PASS table: soulwarden tree
+  PASS table: soulwarden form carries its pair
+  PASS table: soulwarden other of A is B
+  PASS table: soulwarden other of a foreign skill is null
+  PASS table: pair resolves for spellcaster
+  PASS table: spellcaster skill A
+  PASS table: spellcaster skill B
+  PASS table: spellcaster tree
+  PASS table: spellcaster form carries its pair
+  PASS table: spellcaster other of A is B
+  PASS table: spellcaster other of a foreign skill is null
+  PASS table: pair resolves for mage
+  PASS table: mage skill A
+  PASS table: mage skill B
+  PASS table: mage tree
+  PASS table: mage form carries its pair
+  PASS table: mage other of A is B
+  PASS table: mage other of a foreign skill is null
+  PASS table: pair resolves for elementalist
+  PASS table: elementalist skill A
+  PASS table: elementalist skill B
+  PASS table: elementalist tree
+  PASS table: elementalist form carries its pair
+  PASS table: elementalist other of A is B
+  PASS table: elementalist other of a foreign skill is null
+  PASS table: pair resolves for pyromancer
+  PASS table: pyromancer skill A
+  PASS table: pyromancer skill B
+  PASS table: pyromancer tree
+  PASS table: pyromancer form carries its pair
+  PASS table: pyromancer other of A is B
+  PASS table: pyromancer other of a foreign skill is null
+  PASS table: pair resolves for cryomancer
+  PASS table: cryomancer skill A
+  PASS table: cryomancer skill B
+  PASS table: cryomancer tree
+  PASS table: cryomancer form carries its pair
+  PASS table: cryomancer other of A is B
+  PASS table: cryomancer other of a foreign skill is null
+  PASS table: pair resolves for battlemage
+  PASS table: battlemage skill A
+  PASS table: battlemage skill B
+  PASS table: battlemage tree
+  PASS table: battlemage form carries its pair
+  PASS table: battlemage other of A is B
+  PASS table: battlemage other of a foreign skill is null
+  PASS table: pair resolves for spellblade
+  PASS table: spellblade skill A
+  PASS table: spellblade skill B
+  PASS table: spellblade tree
+  PASS table: spellblade form carries its pair
+  PASS table: spellblade other of A is B
+  PASS table: spellblade other of a foreign skill is null
+  PASS table: pair resolves for arcane_knight
+  PASS table: arcane_knight skill A
+  PASS table: arcane_knight skill B
+  PASS table: arcane_knight tree
+  PASS table: arcane_knight form carries its pair
+  PASS table: arcane_knight other of A is B
+  PASS table: arcane_knight other of a foreign skill is null
+  PASS table: pair resolves for occultist
+  PASS table: occultist skill A
+  PASS table: occultist skill B
+  PASS table: occultist tree
+  PASS table: occultist form carries its pair
+  PASS table: occultist other of A is B
+  PASS table: occultist other of a foreign skill is null
+  PASS table: pair resolves for necromancer
+  PASS table: necromancer skill A
+  PASS table: necromancer skill B
+  PASS table: necromancer tree
+  PASS table: necromancer form carries its pair
+  PASS table: necromancer other of A is B
+  PASS table: necromancer other of a foreign skill is null
+  PASS table: pair resolves for lich
+  PASS table: lich skill A
+  PASS table: lich skill B
+  PASS table: lich tree
+  PASS table: lich form carries its pair
+  PASS table: lich other of A is B
+  PASS table: lich other of a foreign skill is null
+  PASS table: pair resolves for plaguebringer
+  PASS table: plaguebringer skill A
+  PASS table: plaguebringer skill B
+  PASS table: plaguebringer tree
+  PASS table: plaguebringer form carries its pair
+  PASS table: plaguebringer other of A is B
+  PASS table: plaguebringer other of a foreign skill is null
+  PASS table: pair resolves for summoner
+  PASS table: summoner skill A
+  PASS table: summoner skill B
+  PASS table: summoner tree
+  PASS table: summoner form carries its pair
+  PASS table: summoner other of A is B
+  PASS table: summoner other of a foreign skill is null
+  PASS table: pair resolves for demonologist
+  PASS table: demonologist skill A
+  PASS table: demonologist skill B
+  PASS table: demonologist tree
+  PASS table: demonologist form carries its pair
+  PASS table: demonologist other of A is B
+  PASS table: demonologist other of a foreign skill is null
+  PASS table: pair resolves for spiritbinder
+  PASS table: spiritbinder skill A
+  PASS table: spiritbinder skill B
+  PASS table: spiritbinder tree
+  PASS table: spiritbinder form carries its pair
+  PASS table: spiritbinder other of A is B
+  PASS table: spiritbinder other of a foreign skill is null
+  PASS table: exactly the six class trees
+  PASS F2: berserker root pair starts AXES
+  PASS F2: berserker root pair ends MACES
+  PASS F2: cleric root pair starts MACES
+  PASS F2: cleric root pair ends TRIDENTS
+  PASS F2: HOES+TRIDENTS belongs to shaman
+  PASS F2: paladin root pair starts ARMOR
+  PASS F2: paladin root pair ends SWORDS
+  PASS table: guardian pair is ARMOR+SPEARS, not the root pair
+  PASS table: inquisitor pair is SWORDS+MACES
+  PASS table: tyrant pair is AXES+ARMOR
+  PASS table: tempest archer pair is BOWS+TRIDENTS
+  PASS table: spellcaster pair constant deep in the tree
+  PASS table: lich belongs to the spellcaster tree
+  PASS table: the starter form is its own tree
+  PASS table: unknown form has no pair
+  PASS table: unknown form has no tree
+  PASS table: null form has no pair
+  PASS table: null form has no tree
+  PASS src/quest-xp.yml parses (the bundled table source)
+  PASS bundled table carries all 112 quests
+  PASS bundled table totals 130,355 XP
+  PASS src/quest-xp.yml parses (the bundled table source)
+  PASS bare filename lookup pays main quest 1 = 20
+  PASS primis/-prefixed filename lookup pays the same row
+  PASS display-name lookup (dotted name) pays its row = 20
+  PASS test_quest is a configured zero
+  PASS test_quest row exists (configured zero, not missing)
+  PASS xmas_quest_0 (repeatable) is a configured zero
+  PASS unknown quest pays 0
+  PASS unknown quest matches nothing
+  PASS Armor share of 20 is floor(20/3) = 6
+  PASS Armor share of 80 is 26
+  PASS Armor share of 480 is 160
+  PASS Armor share of 1 is 0
+  PASS Armor share of 0 is 0
+  PASS highest resolution picks the max index
+  PASS highest resolution breaks a tie to the first skill
+  PASS highest resolution of an empty table is -1
+  PASS a pinned skill wins even when another skill is higher (D159)
+  PASS no pin defers to highest
+  PASS an out-of-range pin defers to highest
+  PASS first claim succeeds
+  PASS second claim is refused (exactly once)
+  PASS claims are per-player
+  PASS claims are per-quest
+  PASS a released claim can be retaken (grant-failure path)
+  PASS backpay fixture parses 2 players
+  PASS backpay fixture skips nothing
+  PASS backpay entry resolves by UUID
+  PASS backpay entry carries the staged name
+  PASS backpay quest amount parses
+  PASS backpay entry resolves by name, case-insensitive
+  PASS counter guard passes on an exact match
+  PASS counter guard refuses a moved counter
+  PASS a null backpay document parses as an empty table
+  PASS nothing is paid in a fresh ledger
+  PASS a paid quest stays paid across a save/load (no double pay)
+  PASS paid ledger totals 3 quests
+  PASS paid ledger counts per player
+  PASS paid state is per player AND per quest
+  PASS a corrupt paid ledger throws (backpay refuses, never reads as empty)
+  PASS a missing paid ledger loads empty (fresh state)
+  PASS target resolves by enum name, case-insensitive
+  PASS target resolves the staff alias to STAVES
+  PASS target resolves the singular alias
+  PASS Armor can never be a target (it always gains its 1/3 share)
+  PASS an unknown skill resolves to null (refused, nothing stored)
+  PASS 'auto' is a highest word
+  PASS 'highest' is a highest word
+  PASS a skill name is not a highest word
+  PASS a fresh store has no pin (HIGHEST)
+  PASS a pin survives save/load
+  PASS the store counts both pins
+  PASS clearing a pin returns the player to HIGHEST
+  PASS a stored pin for a non-weapon skill is skipped on load
+  PASS popup title matches 1.1.0
+  PASS the popup leads with Highest (auto), as 1.1.0
+  PASS skill buttons carry questxp:set:<ENUM>
+  PASS the popup ends with Close, as 1.1.0
+  PASS the pinned skill is marked in the popup
+  PASS a set action parses back to the enum name
+  PASS the highest action is not a set action
+  PASS XP formats with separators
+SkullMathTest
+  PASS vanilla chance, no Looting = 2.5
+  PASS vanilla chance, Looting I = 3.5
+  PASS vanilla chance, Looting II = 4.5
+  PASS vanilla chance, Looting III = 5.5
+  PASS negative Looting clamps to base
+  PASS top-up at 25 target, no Looting = 22.5
+  PASS top-up at 25 target, Looting I = 21.5
+  PASS top-up at 25 target, Looting II = 20.5
+  PASS top-up at 25 target, Looting III = 19.5
+  PASS target 3 < Looting III 5.5 -> 0
+  PASS target == vanilla base -> 0
+  PASS target 0 -> 0
+  PASS negative target clamps -> 0
+  PASS target 100, no Looting = 97.5
+  PASS target 250 clamps to 100 first
+  PASS NaN target -> 0 (no roll)
+  PASS realized total, 25 target, no Looting = 24.4375
+  PASS realized total, 25 target, Looting III = 23.9275
+  PASS realized total at target 100 = 97.5625 (the difference roll can never quite reach 100)
+  PASS realized total at target == vanilla = vanilla
+  PASS roll 0 always succeeds on a real chance
+  PASS roll just under chance succeeds
+  PASS roll == chance misses
+  PASS roll 99.999 misses a 22.5 chance
+  PASS zero chance never succeeds
+SkullSettingsTest
+  PASS defaults: enabled
+  PASS defaults: target 25.0
+  PASS defaults: debug off
+  PASS all keys absent = defaults
+  PASS override: disabled honored
+  PASS override: target 40 honored
+  PASS override: debug on honored
+  PASS target 250 clamps to 100
+  PASS target -5 clamps to 0
+  PASS NaN target falls back to default 25
+  PASS infinite target falls back to default 25
+  PASS small fractional target kept
+TopUpDeciderTest
+  PASS elite player kill, roll under top-up -> ADD
+  PASS roll just under 22.5 top-up -> ADD
+  PASS roll == top-up chance -> MISS
+  PASS high roll -> MISS
+  PASS Looting III: roll under 19.5 top-up -> ADD
+  PASS Looting III: roll == 19.5 -> MISS
+  PASS skull already in drops, roll 0 -> no double
+  PASS elite wither, non-player kill, roll 0 -> no boost
+  PASS elite zombie, player kill -> untouched
+  PASS regular wither skeleton, player kill, roll 0 -> no boost
+  PASS regular wither skeleton with skull present -> NOT_ELITE (plugin never involved)
+  PASS target 3 vs Looting III 5.5 -> no-op even on roll 0
+  PASS target == vanilla base -> no-op
+  PASS target 0 -> no-op
+  PASS disabled + perfect kill -> DISABLED
+  PASS disabled + nothing -> DISABLED first
+  PASS non-wither non-elite -> type verdict first
+  PASS non-elite non-player-kill -> elite verdict first
+  PASS skull present beats target-below-vanilla
+  PASS target 100, roll 97.4999 -> ADD
+  PASS target 100, roll == 97.5 top-up -> MISS (boundary is exact)
+  PASS target 100, roll 0 -> ADD
+  PASS plugin.yml: no hard depend line at all
+  PASS plugin.yml: EliteMobs remains a softdepend
+  PASS plugin.yml: frozen permission node declared
+  PASS config.yml: wither-skulls section present
+  PASS config.yml: shipped default target 25.0
+MultiplierMathTest
+  PASS multiplier(0) = 1.0
+  PASS multiplier(1) = 1.0
+  PASS multiplier(2) = 1.5
+  PASS multiplier(3) = 2.0
+  PASS multiplier(4) = 2.5
+  PASS multiplier(5) = 3.0
+  PASS multiplier(6) = 3.0
+  PASS multiplier(12) = 3.0
+  PASS multiplier(-3) = 1
+  PASS cap 2.0 clamps trio to 2.0
+  PASS step 0.25 duo = 1.25
+  PASS step 0 = always 1x
+  PASS NaN step falls back to 0.5
+  PASS NaN cap falls back to 3.0
+  PASS negative step falls back to 0.5
+  PASS cap below 1 falls back to 3.0 path (duo 1.5)
+  PASS amount 5 at 1.0x = 5
+  PASS 1.0x consumed no draws
+  PASS amount 2 at 3.0x = 6
+  PASS amount 2 at 2.0x = 4
+  PASS amount 3 at 3.0x = 9
+  PASS integer totals consumed no draws
+  PASS amount 0 stays 0
+  PASS negative amount passes through
+  PASS degenerate amounts consumed no draws
+  PASS amount 1 at 1.5x: mean ~1.5 over 20k
+  PASS fractional case draws once per stack
+  PASS amount 3 at 2.5x: mean ~7.5 over 20k
+  PASS amount 2 at 1.5x = exactly 3 every time (7.5-style frac only)
+  PASS amount 2 at 1.5x has zero fraction: no draws
+  PASS scaled amounts always floor or floor+1
+  PASS draw 0.0 < 0.5 -> extra item
+  PASS draw ~1.0 >= 0.5 -> no extra
+  PASS draw exactly == frac -> no extra (strict <)
+PartyRangeTest
+  PASS DEFAULT_RADIUS mirrors ExcelTogether (50.0)
+  PASS same point counts
+  PASS exactly 50.0 on +x counts (inclusive)
+  PASS exactly 50.0 on -x counts
+  PASS exactly 50.0 vertical counts
+  PASS exactly 50.0 on -z counts
+  PASS 50.0001 does not count
+  PASS 51 does not count
+  PASS diagonal 30/40/0 = exactly 50 counts
+  PASS diagonal a hair past 50 does not count
+  PASS clearly inside counts
+  PASS cross-world never counts, even at zero distance
+  PASS cross-world never counts in range either
+  PASS radius 10: exactly 10 counts
+  PASS radius 10: 10.0001 does not
+ParticipantCounterTest
+  PASS nobody online -> 0
+  PASS null list -> 0
+  PASS killer alone at the corpse -> 1
+  PASS two in range -> 2
+  PASS second a hair past 50 -> 1
+  PASS second at exactly 50 -> 2
+  PASS dead player excluded
+  PASS spectator excluded
+  PASS offline snapshot excluded
+  PASS other world excluded
+  PASS Bedrock (Floodgate) player counts as a normal participant
+  PASS same UUID twice counts once
+  PASS 7 in range, cap 5 -> 5
+  PASS cap 20 lets all 7 count (config plumbing)
+  PASS eligible returns distinct UUIDs in snapshot order
+OriginGateTest
+  PASS natural elite, no flags -> eligible
+  PASS reason SPAWNER -> 1x
+  PASS reason SPAWNER_EGG -> 1x
+  PASS reason BREEDING -> 1x
+  PASS reason RAID -> 1x
+  PASS reason COMMAND -> 1x
+  PASS reason CUSTOM -> 1x
+  PASS reason BUILD_IRONGOLEM -> 1x
+  PASS reason BUILD_WITHER -> 1x
+  PASS reason MOUNT -> 1x
+  PASS reason DISPENSE_EGG -> 1x
+  PASS reason EGG -> 1x
+  PASS reason NATURAL -> 1x
+  PASS null reason -> 1x
+  PASS lowercase 'natural' is not the enum name -> 1x
+  PASS isNaturalEntity false -> 1x
+  PASS anti-exploit triggered -> 1x (stand-down)
+  PASS EM absent -> inert, 1x
+  PASS everything wrong at once -> 1x
+HintGateTest
+  PASS first multiplied kill shows the hint
+  PASS 1 ms later: suppressed
+  PASS just inside cooldown: suppressed
+  PASS exactly at cooldown end: shows again
+  PASS clock restarts from the latest showing
+  PASS another player has their own clock
+  PASS null player never shows
+  PASS cooldown 0 = every multiplied kill may show (config choice)
+  PASS fresh gate shows
+  PASS forget() re-arms the teaching showing (rejoin)
+  PASS 100 multiplied kills in 100 s show the hint exactly once
+  PASS plugin.yml: no hard depend line at all
+  PASS plugin.yml: EliteMobs remains a softdepend
+  PASS plugin.yml: frozen permission node declared
+  PASS plugin.yml: no Together dependency (range math is a copy)
+  PASS config.yml: party-drops section present
+  PASS config.yml: shipped default radius 50.0
+  PASS config.yml: shipped default step 0.5
+  PASS config.yml: shipped default multiplier cap 3.0
+  PASS config.yml: shipped default participant cap 5
+  PASS plugin.yml: no hard depend line at all
+  PASS plugin.yml: EliteMobs remains a softdepend
+  PASS plugin.yml: floodgate is softdepend-only (gate 7)
+  PASS plugin.yml: frozen permission node declared
+  PASS plugin.yml: v36 player-surface node declared
+  PASS plugin.yml: use node is the player surface
+  PASS config.yml: v36 per-player toggle note present
+  PASS config.yml: bedrock-abilities section present
+  PASS config.yml: shipped default debug-log-fires false
+  PASS module: id present
+  PASS module: never disables the pack (leg stands down only)
+== GestureMachineTest ==
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS attack inside the window fires Signature
+  PASS the fire closes the window
+  PASS one fire per window: a second attack (sneak released) fires nothing
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS use inside the window fires Utility
+  PASS one fire per window: a second use (sneak released) fires nothing
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS window lapses after openWindowMs
+  PASS attack after expiry is ordinary play
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS third sneak tap inside the window fires Mobility
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS swap on: third sneak tap fires Utility
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS swap on: use inside the window fires Mobility
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS swap on: attack still fires Signature
+  PASS presses 700 ms apart do not open the window
+  PASS no window and not sneaking: the attack fires nothing
+  PASS presses 550 ms apart open the window (probe pair spacing)
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS double-tap completing inside the reopen cooldown opens nothing
+  PASS double-tap after the cooldown opens the window again
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS double-tap inside the post-expiry cooldown opens nothing
+  PASS double-tap after the post-expiry cooldown opens the window
+  PASS sneak spam (8 presses) yields exactly one fire
+  PASS sneak spam leaves no open window
+  PASS single sneak tap + attack fires nothing (hold off the table)
+  PASS single sneak tap + use fires nothing
+  PASS hold OFF: sneak held through a fight fires nothing, ever
+  PASS hold OFF: attack after release fires nothing
+  PASS hold ON: sneak + attack fires Signature (intended)
+  PASS hold ON: sneak + use fires Utility (intended)
+  PASS hold ON: attack after sneak release fires nothing
+  PASS a single press opens no window
+  PASS hold: attack while sneaking fires Signature
+  PASS hold: repeats fire again (EliteMobs' cooldown gates them)
+  PASS hold: a second press while held is not a Mobility fire
+  PASS chord OFF: double-tap opens no window
+  PASS chord OFF: sneak + attack still fires via hold
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS window open: sneak press is the third tap, not a hold input
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS window fire consumes the window (attack)
+  PASS still sneaking after the window: hold mapping takes the next attack
+  PASS all off: double-tap opens nothing
+  PASS all off: attack fires nothing
+  PASS all off: use fires nothing
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS isolation: player B's attack is not in player A's window
+  PASS isolation: player A's own attack fires
+  PASS double-tap opens the window
+  PASS window reads open after the opener
+  PASS reset closes the window
+  PASS reset clears the sneak state
+  PASS sigil: left-click fires Signature
+  PASS sigil: sneak + left-click fires Mobility
+  PASS sigil: right-click fires Utility
+  PASS sigil: sneak + right-click still fires Utility
+  PASS cue names all three live abilities on their inputs
+  PASS cue follows the third-tap-utility swap
+  PASS no class: no cue (a window that can fire nothing stays silent)
+  PASS cue omits absent slots
+  PASS double-tap window clamps to its 150 ms floor
+  PASS open window clamps to its 200 ms floor
+  PASS reopen cooldown clamps to its 5000 ms ceiling
+  PASS defaults have methods on; ALL_OFF has none
+  PASS gesture predicate follows the chord/hold toggles
+  PASS sigil registry ID is 8 (next free)
+  PASS sigil registry key is class_sigil
+  PASS sigil definition carries ID 8
+  PASS sigil definition carries the key
+  PASS sigil material is an amethyst shard
+== SwapMachineTest ==
+  PASS engage refused for LEG_OFF
+  PASS refusal carries its check LEG_OFF
+  PASS still NORMAL after refusal LEG_OFF
+  PASS a player-readable refusal line exists for LEG_OFF
+  PASS engage refused for NO_CLASS
+  PASS refusal carries its check NO_CLASS
+  PASS still NORMAL after refusal NO_CLASS
+  PASS a player-readable refusal line exists for NO_CLASS
+  PASS engage refused for WRONG_GAMEMODE
+  PASS refusal carries its check WRONG_GAMEMODE
+  PASS still NORMAL after refusal WRONG_GAMEMODE
+  PASS a player-readable refusal line exists for WRONG_GAMEMODE
+  PASS engage refused for DEAD_OR_DOWNED
+  PASS refusal carries its check DEAD_OR_DOWNED
+  PASS still NORMAL after refusal DEAD_OR_DOWNED
+  PASS a player-readable refusal line exists for DEAD_OR_DOWNED
+  PASS engage refused for STUCK_VAULT
+  PASS refusal carries its check STUCK_VAULT
+  PASS still NORMAL after refusal STUCK_VAULT
+  PASS a player-readable refusal line exists for STUCK_VAULT
+  PASS engage refused for WAND_IN_SWAP_SLOTS
+  PASS refusal carries its check WAND_IN_SWAP_SLOTS
+  PASS still NORMAL after refusal WAND_IN_SWAP_SLOTS
+  PASS a player-readable refusal line exists for WAND_IN_SWAP_SLOTS
+  PASS no refusal line for OK
+  PASS engage OK engages
+  PASS SWAPPED after engage
+  PASS a second engage while SWAPPED is a no-op
+  PASS wand in slots 1-3 refuses the engage
+  PASS wand refusal carries its check
+  PASS still NORMAL after the wand refusal
+  PASS wand refusal line names slots 4-9 as the destination
+  PASS wand refusal line names the wand
+  PASS toggle with a wand in slots 1-3 refuses the same way
+  PASS toggle refusal leaves the machine NORMAL
+  PASS engage succeeds once the wand is out of slots 1-3 (OK)
+  PASS toggle from NORMAL engages
+  PASS toggle from SWAPPED restores
+  PASS NORMAL after the toggle-off
+  PASS restore trigger from SWAPPED restores
+  PASS restore from NORMAL is a no-op
+  PASS disengage from NORMAL is a no-op
+  PASS disengage from SWAPPED restores
+  PASS fire from NORMAL does nothing (attack)
+  PASS fire from NORMAL does nothing (use)
+  PASS held slot 1 attack fires Signature
+  PASS held slot 2 attack fires Utility
+  PASS held slot 3 attack fires Mobility
+  PASS held slot 1 use fires Signature
+  PASS held slot 2 use fires Utility
+  PASS held slot 3 use fires Mobility
+  PASS held slot 4 is ordinary play
+  PASS held slot 5 is ordinary play
+  PASS held slot 6 is ordinary play
+  PASS held slot 7 is ordinary play
+  PASS held slot 8 is ordinary play
+  PASS held slot 9 is ordinary play
+  PASS firing never changes the swap state
+  PASS death without keepInventory sends the items to the drops
+  PASS NORMAL after a drops death
+  PASS respawn after a drops death has nothing to restore
+  PASS death with keepInventory keeps the vault
+  PASS still SWAPPED through a keepInventory death
+  PASS respawn after a keepInventory death restores
+  PASS NORMAL after the respawn restore
+  PASS death while NORMAL is untouched
+  PASS keepInventory death while NORMAL is untouched
+  PASS ten toggles settle NORMAL (even count)
+  PASS the eleventh toggle engages cleanly
+  PASS SWAPPED after the odd toggle
+  PASS reset drops all state
+  PASS no restore is owed after a reset
+== IconPolicyTest ==
+  PASS swapped click on a swap slot cancelled: PLAIN
+  PASS swapped click on a swap slot cancelled even without the marker read: PLAIN
+  PASS swapped click on a swap slot cancelled: SHIFT
+  PASS swapped click on a swap slot cancelled even without the marker read: SHIFT
+  PASS swapped click on a swap slot cancelled: NUMBER_KEY
+  PASS swapped click on a swap slot cancelled even without the marker read: NUMBER_KEY
+  PASS swapped click on a swap slot cancelled: SWAP_OFFHAND
+  PASS swapped click on a swap slot cancelled even without the marker read: SWAP_OFFHAND
+  PASS swapped click on a swap slot cancelled: DOUBLE_CLICK
+  PASS swapped click on a swap slot cancelled even without the marker read: DOUBLE_CLICK
+  PASS swapped click on a swap slot cancelled: DROP
+  PASS swapped click on a swap slot cancelled even without the marker read: DROP
+  PASS swapped click on a swap slot cancelled: OTHER
+  PASS swapped click on a swap slot cancelled even without the marker read: OTHER
+  PASS icon on cursor cancels the click in SWAP_SLOT
+  PASS icon on cursor cancels the click while NORMAL in SWAP_SLOT
+  PASS icon on cursor cancels the click in HOTBAR_OTHER
+  PASS icon on cursor cancels the click while NORMAL in HOTBAR_OTHER
+  PASS icon on cursor cancels the click in MAIN_ROW
+  PASS icon on cursor cancels the click while NORMAL in MAIN_ROW
+  PASS icon on cursor cancels the click in CONTAINER
+  PASS icon on cursor cancels the click while NORMAL in CONTAINER
+  PASS icon on cursor cancels the click in OUTSIDE
+  PASS icon on cursor cancels the click while NORMAL in OUTSIDE
+  PASS NORMAL player untouched: SWAP_SLOT PLAIN
+  PASS NORMAL player untouched: SWAP_SLOT SHIFT
+  PASS NORMAL player untouched: SWAP_SLOT NUMBER_KEY
+  PASS NORMAL player untouched: SWAP_SLOT SWAP_OFFHAND
+  PASS NORMAL player untouched: SWAP_SLOT DOUBLE_CLICK
+  PASS NORMAL player untouched: SWAP_SLOT DROP
+  PASS NORMAL player untouched: SWAP_SLOT OTHER
+  PASS NORMAL player untouched: HOTBAR_OTHER PLAIN
+  PASS NORMAL player untouched: HOTBAR_OTHER SHIFT
+  PASS NORMAL player untouched: HOTBAR_OTHER NUMBER_KEY
+  PASS NORMAL player untouched: HOTBAR_OTHER SWAP_OFFHAND
+  PASS NORMAL player untouched: HOTBAR_OTHER DOUBLE_CLICK
+  PASS NORMAL player untouched: HOTBAR_OTHER DROP
+  PASS NORMAL player untouched: HOTBAR_OTHER OTHER
+  PASS NORMAL player untouched: MAIN_ROW PLAIN
+  PASS NORMAL player untouched: MAIN_ROW SHIFT
+  PASS NORMAL player untouched: MAIN_ROW NUMBER_KEY
+  PASS NORMAL player untouched: MAIN_ROW SWAP_OFFHAND
+  PASS NORMAL player untouched: MAIN_ROW DOUBLE_CLICK
+  PASS NORMAL player untouched: MAIN_ROW DROP
+  PASS NORMAL player untouched: MAIN_ROW OTHER
+  PASS NORMAL player untouched: CONTAINER PLAIN
+  PASS NORMAL player untouched: CONTAINER SHIFT
+  PASS NORMAL player untouched: CONTAINER NUMBER_KEY
+  PASS NORMAL player untouched: CONTAINER SWAP_OFFHAND
+  PASS NORMAL player untouched: CONTAINER DOUBLE_CLICK
+  PASS NORMAL player untouched: CONTAINER DROP
+  PASS NORMAL player untouched: CONTAINER OTHER
+  PASS NORMAL player untouched: OUTSIDE PLAIN
+  PASS NORMAL player untouched: OUTSIDE SHIFT
+  PASS NORMAL player untouched: OUTSIDE NUMBER_KEY
+  PASS NORMAL player untouched: OUTSIDE SWAP_OFFHAND
+  PASS NORMAL player untouched: OUTSIDE DOUBLE_CLICK
+  PASS NORMAL player untouched: OUTSIDE DROP
+  PASS NORMAL player untouched: OUTSIDE OTHER
+  PASS swapped real play allowed: HOTBAR_OTHER
+  PASS swapped shift-click on real stacks allowed: HOTBAR_OTHER
+  PASS swapped real play allowed: MAIN_ROW
+  PASS swapped shift-click on real stacks allowed: MAIN_ROW
+  PASS swapped real play allowed: CONTAINER
+  PASS swapped shift-click on real stacks allowed: CONTAINER
+  PASS number-key to slot 1 cancelled while swapped
+  PASS number-key to slot 1 allowed while NORMAL
+  PASS number-key to slot 2 cancelled while swapped
+  PASS number-key to slot 2 allowed while NORMAL
+  PASS number-key to slot 3 cancelled while swapped
+  PASS number-key to slot 3 allowed while NORMAL
+  PASS number-key to slot 4 allowed while swapped
+  PASS number-key to slot 5 allowed while swapped
+  PASS number-key to slot 6 allowed while swapped
+  PASS number-key to slot 7 allowed while swapped
+  PASS number-key to slot 8 allowed while swapped
+  PASS number-key to slot 9 allowed while swapped
+  PASS offhand swap with an icon current cancelled
+  PASS offhand swap between real stacks allowed while swapped
+  PASS icon in hotbar slot 5 while swapped is deleted
+  PASS icon in a main row while swapped is deleted
+  PASS icon in a container while swapped is deleted
+  PASS icon in slot 1 of a NORMAL player is deleted
+  PASS icon in a container of a NORMAL player is deleted
+  PASS icon at home is cancelled, not deleted
+  PASS collect-to-cursor of an icon material cancelled while swapped
+  PASS collect-to-cursor of other materials allowed while swapped
+  PASS collect-to-cursor untouched while NORMAL
+  PASS drag touching a swap slot cancelled
+  PASS dragging an icon cancelled
+  PASS dragging an icon cancelled even while NORMAL
+  PASS drag over real slots allowed while swapped
+  PASS drag untouched while NORMAL
+  PASS dropping an icon cancelled
+  PASS dropping a real item allowed
+  PASS hand swap with an icon in the main hand cancelled
+  PASS hand swap with an icon in the offhand cancelled
+  PASS hand swap between real stacks allowed
+  PASS interacting with an entity while holding an icon cancelled
+  PASS interacting with a real item allowed
+== SwapVaultTest ==
+  PASS store of three stacks lands
+  PASS vault engaged after store
+  PASS full round-trip returns the three stacks in position order
+  PASS no overflow in normal play
+  PASS vault empty after the restore plan
+  PASS empty store still plans three slots
+  PASS empty slots restore as the same empties - no phantom items
+  PASS a real item in slot 2 reads back
+  PASS an empty slot 1 reads back empty
+  PASS mixed round-trip keeps the middle stack in position
+  PASS originals restore to slots 1-3 first
+  PASS overflow restores after the originals, in rescue order
+  PASS a second restore plan is empty - restore is idempotent
+  PASS a second restore plan has no overflow
+  PASS clear drops the vault (the death path)
+  PASS nothing restores after a clear - the drops carried the items
+  PASS first store lands
+  PASS a double store is refused - real stacks live in exactly one place
+  PASS the refused store changed nothing
+  PASS a null overflow add is ignored
+  PASS an out-of-range read is empty, not an error
+  PASS an unengaged vault reads empty
+  PASS a loaded vault is engaged (crash recovery)
+  PASS the engage tick survives the round-trip
+  PASS loaded original 1 restores
+  PASS loaded empty slot restores empty
+  PASS loaded original 3 restores
+  PASS loaded overflow restores
+  PASS a short persisted list still plans three slots
+== IconRendererTest ==
+  PASS Signature icon material
+  PASS the icon carries EM's live ability name
+  PASS a present slot is not locked
+  PASS lore line 1 is the slot label
+  PASS lore cost uses the form's wording (Labels.number + resource)
+  PASS Utility icon material
+  PASS an unaffordable slot says so in the form's words
+  PASS Mobility icon material
+  PASS a slot with no reported cost gets the plain line
+  PASS an absent slot renders locked
+  PASS locked icon material
+  PASS locked name is the slot label + not unlocked
+  PASS locked lore is the form's nothing-learned wording
+  PASS the engage cue names the live abilities in hotbar order
+  PASS no cue when nothing is present
+  PASS no cue for a null view
+  PASS hotbar 1 = Signature
+  PASS hotbar 2 = Utility
+  PASS hotbar 3 = Mobility
+  PASS no ability at position 4
+  PASS Signature index
+  PASS Mobility index
+  PASS swap slots are exactly 0-2
+  PASS the PDC marker value for Signature
+  PASS the PDC key name
+  PASS the icon material set is exactly the four icon materials
+== FireArbiterTest ==
+  PASS the first fire at a tick is accepted
+  PASS a second fire in the same tick is dropped
+  PASS the next tick accepts again
+  PASS players are isolated
+  PASS the second player is arbitrated too
+  PASS a cleared player can fire at the same tick (fresh session)
+  PASS clearAll resets everyone
+== SwapSettingsTest ==
+  PASS the leg ships on
+  PASS use-click firing ships on
+  PASS refresh ships at 20 ticks
+  PASS OFF is off
+  PASS refresh clamps at the 1-tick floor
+  PASS a negative refresh clamps at the floor
+  PASS refresh clamps at the 200-tick ceiling
+  PASS an in-band refresh passes through
+  PASS the use-click flag parses off
+== GesturePrefsTest ==
+  PASS defaults: every input on (v34/v35 behavior)
+  PASS fromKey: chord
+  PASS fromKey: case-insensitive
+  PASS fromKey: trims
+  PASS fromKey: unknown leg is null (nothing binds to jump)
+  PASS fromKey: null is null
+  PASS with: flips only the named leg
+  PASS with: the original is untouched
+  PASS merge: defaults over an all-on server change nothing
+  PASS merge: third-tap mapping is the server's
+  PASS merge: double-tap timing is the server's
+  PASS merge: open-window timing is the server's
+  PASS merge: reopen timing is the server's
+  PASS merge: the player's offs win leg by leg
+  PASS merge: a server-off leg stays off (master switch)
+  PASS merge: the other legs are untouched by one master off
+  PASS merge: a null server reads as all-off, never throws
+  PASS view: title
+  PASS view: 3 legs + swap + close
+  PASS view: chord row on
+  PASS view: sigil row on
+  PASS view: swap row state
+  PASS view: close is a nav button (Back/Close law)
+  PASS view: the player's off shows on their row
+  PASS view: swap on shows
+  PASS view: a server-off leg says so in its lore
+  PASS view: swap row names the server-off state
+  PASS actions: chord maps to its leg
+  PASS actions: sigil maps to its leg
+  PASS actions: swap is not a gesture leg
+  PASS actions: renderer chrome is not a leg
+  PASS player status: header
+  PASS player status: swap line
+  PASS player status: chord on
+  PASS player status: points at the settings door
+  PASS player status: swap leg off server-wide reads plainly
+  PASS player status: a player's own off is named as theirs
+  PASS player status: a server off is named as the server's
+  PASS use node: exact string
+  PASS admin node: unchanged from the standalone
+  PASS admin gate: console still passes
+  PASS admin gate: a plain player still fails the GLOBAL status gate
+  PASS use denial: plain words, no node named at the player
+== GuideTextTest ==
+  PASS prompt body matches PROMPT
+  PASS signature body matches
+  PASS utility body matches
+  PASS mobility body matches
+  PASS waiting line is never rewritten
+  PASS practiced line is never rewritten
+  PASS checks-off line is never rewritten
+  PASS completion line is never rewritten
+  PASS hyphen instead of em dash does not match
+  PASS trailing space does not match
+  PASS missing prefix does not match
+  PASS extra punctuation does not match
+  PASS unrelated chat does not match
+  PASS empty does not match
+  PASS null does not match
+  PASS STOCK keeps PROMPT
+  PASS null style keeps PROMPT
+  PASS STOCK keeps REMAINING_SIGNATURE
+  PASS null style keeps REMAINING_SIGNATURE
+  PASS STOCK keeps REMAINING_UTILITY
+  PASS null style keeps REMAINING_UTILITY
+  PASS STOCK keeps REMAINING_MOBILITY
+  PASS null style keeps REMAINING_MOBILITY
+  PASS chord prompt
+  PASS chord signature
+  PASS chord utility (default mapping)
+  PASS chord mobility (default mapping)
+  PASS chord utility (thirdTapUtility)
+  PASS chord mobility (thirdTapUtility)
+  PASS hold prompt (sigil on)
+  PASS hold prompt (sigil off)
+  PASS hold signature
+  PASS hold utility
+  PASS hold mobility (sigil on)
+  PASS hold mobility (sigil off)
+  PASS sigil signature
+  PASS sigil utility
+  PASS sigil mobility
+  PASS swap signature is slot 1
+  PASS swap utility is slot 2
+  PASS swap mobility is slot 3
+  PASS menu prompt
+  PASS fresh stamp wins over last input and swap
+  PASS stale stamp falls through to last input
+  PASS last-used input speaks
+  PASS disabled last input falls through to swap
+  PASS swap on speaks even for Java
+  PASS bedrock default is chord first
+  PASS bedrock falls to hold when chord off
+  PASS bedrock falls to sigil when gestures off
+  PASS bedrock with no input enabled gets the menu
+  PASS java on the stock layer stays stock
+  PASS null inputs resolve stock
+  PASS key round-trips for STOCK
+  PASS key round-trips for CHORD
+  PASS key round-trips for HOLD
+  PASS key round-trips for SIGIL
+  PASS key round-trips for SWAP
+  PASS key round-trips for MENU
+  PASS null key is null
+  PASS bogus key is null
+  PASS empty key is null
+== SigilClaimTest ==
+  PASS no class = refused (NO_CLASS)
+  PASS class + no sigil = claimable (OK)
+  PASS class + sigil possessed = refused (ALREADY_OWNED)
+  PASS class + sigil lost = claimable again (OK)
+  PASS no class + sigil in a box somewhere = still NO_CLASS
+  PASS claim toggle off = DISABLED, ahead of every other check
+  PASS sigil leg down = UNAVAILABLE
+  PASS class system down = UNAVAILABLE
+  PASS everything down = UNAVAILABLE (never a guess)
+  PASS confirm with nothing armed = NOT_ARMED
+  PASS peek: nothing armed
+  PASS armed review is live inside the window
+  PASS confirm at the window edge = READY
+  PASS a review confirms exactly once
+  PASS confirm after the window = EXPIRED, never a delivery
+  PASS an expired review is dropped on sight
+  PASS re-arm replaces the old review (new window governs)
+  PASS one player's review is not another's
+  PASS forget drops the review
+  PASS story: first claim opens
+  PASS story: first confirm is READY
+  PASS story: second claim refused while possessed
+  PASS story: claim opens again after the loss
+== MountWorldMessagesTest ==
+  PASS the overworld is blocked once 'world' is on the list
+  PASS world_nether stays allowed (name-exact, not a prefix)
+  PASS world_the_end stays allowed
+  PASS em_primis stays allowed - the EliteMobs home world
+  PASS a guild-named lookalike is not name-blocked
+  PASS the guild stays blocked, as before
+  PASS instanced worlds stay blocked by prefix, as before
+  PASS a null world name fails closed, as before
+  PASS the overworld gets the Overworld explanation
+  PASS world_nether is not 'the overworld' for messaging
+  PASS the guild keeps the generic refusal (not an overworld)
+  PASS instances keep the generic refusal
+  PASS null world = no Overworld explanation
+  PASS no configured overworld names = no Overworld explanation
+  PASS null overworld list = no Overworld explanation
+  PASS first refusal explanation is shown
+  PASS click-spam 100 ms later is suppressed
+  PASS still suppressed at the window edge
+  PASS shown again once the window passes
+  PASS the dismissal kind has its own window
+  PASS another player has their own window
+  PASS forget (quit) resets the player's window
+  PASS refusal names the Overworld and where mounts work
+  PASS dismissal says the mount was dismissed, and why
+  PASS settle: every airborne tick reapplies Slow Falling
+  PASS settle: an airborne watch never finishes mid-descent
+  PASS settle: effect duration outlasts the refresh cadence (no gap between applications)
+  PASS settle: still applying at 1000 ticks (old dose died at 120)
+  PASS settle: grounded after being airborne = landed, watch ends
+  PASS settle: no effect applied while grounded
+  PASS settle: grounded inside grace window stays armed
+  PASS settle: a fall starting inside the grace window is covered
+  PASS settle: grace window passed, never airborne = watch retires
+  PASS settle: past the hard max the watch ends even airborne
+  PASS settle: no application past the hard max
+  PASS settle: refresh 0 falls back to the default
+  PASS settle: refresh is capped at 100 ticks
+  PASS settle: a sane refresh passes through
+  PASS settle: max-seconds 0 falls back to the default
+  PASS settle: max-seconds converts to ticks
+  PASS settle: max-seconds is capped at one hour
+  PASS settle: negative grace falls back to the default
+  PASS settle: grace 0 is honored (watch only a live descent)
+TimedEventGuideTest
+  PASS settings: defaults on, server-wide + debug off
+  PASS settings: default min 20
+  PASS settings: default max 48
+  PASS settings: default attempts 24
+  PASS settings: default view 256
+  PASS settings: default height 40
+  PASS settings: default step 2
+  PASS settings: default refresh 10
+  PASS settings: default pending 300
+  PASS settings: default track 40
+  PASS settings: all-null config = defaults
+  PASS settings: explicit booleans honored
+  PASS settings: min below range -> default
+  PASS settings: max above range -> default
+  PASS settings: attempts 0 -> default
+  PASS settings: view below range -> default
+  PASS settings: height below range -> default
+  PASS settings: step 0 -> default
+  PASS settings: refresh 1 -> default
+  PASS settings: pending below range -> default
+  PASS settings: track 0 -> default
+  PASS settings: min 60 honored
+  PASS settings: max below min raised to min
+  PASS settings: NaN min -> default
+  PASS settings: infinite max -> default
+  PASS settings: NaN view -> default
+  PASS names: gradient + level placeholder cleaned
+  PASS names: legacy code cleaned
+  PASS names: null -> empty
+  PASS names: markup only -> empty
+  PASS names: boss filename prettified
+  PASS names: event filename prettified (path + _event stripped)
+  PASS names: configured name wins over the truncated live name
+  PASS names: live name is the fallback
+  PASS names: total fallback
+  PASS compass: -Z is north
+  PASS compass: +Z is south
+  PASS compass: +X is east
+  PASS compass: -X is west
+  PASS compass: diagonal NE
+  PASS compass: diagonal SW
+  PASS compass: diagonal NW
+  PASS compass: diagonal SE
+  PASS compass: near-axis rounds to north
+  PASS compass: distance rounds (87.0)
+  PASS compass: guidance line shape
+  PASS relocation: no player -> stay
+  PASS relocation: at max -> stay
+  PASS relocation: inside band -> stay
+  PASS relocation: past max -> move
+  PASS relocation: EM scatter corner -> move
+  PASS relocation: roll 0 lands at min
+  PASS relocation: roll 1 lands at max
+  PASS relocation: roll 0.5 lands mid-band
+  PASS relocation: roll above 1 clamps to max
+  PASS relocation: roll below 0 clamps to min
+  PASS tracking: boss filename matches
+  PASS tracking: match is case-insensitive
+  PASS tracking: other boss does not match
+  PASS tracking: pending event is not 'all gone'
+  PASS tracking: pending expires after timeout
+  PASS tracking: pending alive inside timeout
+  PASS tracking: bind records the boss
+  PASS tracking: bound event never pending-expires
+  PASS tracking: one of two gone is not closed
+  PASS tracking: foreign uuid changes nothing
+  PASS tracking: all bound gone closes
+  PASS tracking: broadcast starts unsent
+  PASS tracking: broadcast marked sent
+  PASS tracking: failsafe age expires
+  PASS tracking: inside failsafe age alive
+  PASS plugin.yml: no hard depend line at all
+  PASS plugin.yml: EliteMobs remains a softdepend
+  PASS plugin.yml: version v46
+  PASS plugin.yml: eventguide permission node declared
+  PASS plugin.yml: module described
+  PASS config.yml: section present
+  PASS config.yml: shipped default min 20.0
+  PASS config.yml: shipped default max 48.0
+  PASS config.yml: shipped default world-scope broadcast
+  PASS config.yml: shipped default track 40
+== ArenaCheckpointsTest ==
+  PASS intermission list is the checkpoint list
+  PASS empty intermission list falls back to interval 5
+  PASS interval fallback honours a different interval
+  PASS wave 1 and waveCount are never checkpoints
+  PASS checkpoints are sorted and de-duplicated
+  PASS reach 4 unlocks nothing
+  PASS reach 5 unlocks wave 5
+  PASS reach 13 unlocks up to 10
+  PASS full clear unlocks all
+  PASS unlocked list at reach 12
+  PASS next checkpoint above 12 is 15
+  PASS no next checkpoint after a full clear
+  PASS earned pick stands
+  PASS pick above own unlock is capped at the highest unlocked checkpoint
+  PASS a non-checkpoint pick degrades to wave 1
+  PASS a pick with no unlock degrades to wave 1
+  PASS wave 1 pick stays wave 1
+  PASS group starts at the lowest pick
+  PASS one wave-1 starter keeps the group at wave 1
+  PASS no starters means wave 1
+  PASS a solo starter starts at their pick
+  PASS first reach records
+  PASS lower reach does not lower the record
+  PASS higher reach raises the record
+  PASS reach reads back
+  PASS reach is per player
+  PASS reach is per arena
+  PASS wave 0 never records
+  PASS round-trip keeps jester reach
+  PASS round-trip keeps marvin reach
+  PASS malformed lines are skipped; duplicates keep the higher wave
+  PASS arenasOf lists the player's arenas
+  PASS entering wave 1 pays wave 0 (a stock start pays nothing)
+  PASS entering wave 10 pays wave 9 ? the v43 seam leak, documented
+  PASS entering wave 11 pays wave 10 in full
+  PASS stock first wave repositions to the checkpoint
+  PASS wave-5 checkpoint repositions
+  PASS a normal wave-1 start never repositions
+  PASS a not-yet-started match never repositions
+  PASS an already-advanced match never repositions
+  PASS a match already on the checkpoint wave never repositions
+  PASS checkpoint start pays 0 at the seam, then the fought wave's full table
+  PASS the seam wave (checkpoint - 1) pays nothing
+  PASS normal start payout sequence unchanged
+  PASS interval clamps to >= 1
+  PASS picker delay clamps to >= 0
+  PASS poll clamps to >= 20 ticks
+  PASS save throttle clamps to <= 3600
+  PASS default interval is 5 (Mike's term 1)
+TOTAL: 2847 passed, 0 failed
+GearSetsTest: 20 passed, 0 failed
+GearSetGrantTest: 79 passed, 0 failed
+GearSetAutoRegisterTest: 39 passed, 0 failed
+== bedrock-abilities Run A: no EliteMobs jar at runtime ==
+PASS number whole
+PASS number cost
+PASS number zero
+PASS number negative
+PASS number decimal
+PASS number null
+PASS prettify snake
+PASS prettify dotted slot tail
+PASS prettify plain
+PASS prettify null
+PASS prettify blank
+PASS label live name wins
+PASS label falls back to id
+PASS label both blank
+PASS failure line non-blank NONE
+PASS failure line non-blank WRONG_THREAD
+PASS failure line non-blank INVALID_PLAYER
+PASS failure line non-blank INVALID_LEVEL
+PASS failure line non-blank ABILITY_NOT_REGISTERED
+PASS failure line non-blank NO_VALID_TARGET
+PASS failure line non-blank NO_CORPSE
+PASS failure line non-blank PATH_BLOCKED
+PASS failure line non-blank UNSAFE_DESTINATION
+PASS failure line non-blank ENGINE_CLOSED
+PASS failure line non-blank NOT_MOVING
+PASS failure line non-blank NO_LOW_HEALTH_ALLY
+PASS failure line non-blank NO_WOUNDED_TARGET
+PASS failure line non-blank NO_ELITE_TARGET
+PASS failure line non-blank NO_LARGE_TARGET
+PASS failure line non-blank NO_BOSS_TARGET
+PASS failure line non-blank UNKNOWN
+PASS invalid player wording
+PASS no corpse wording
+PASS no valid target wording
+PASS null failure maps safe
+PASS noclass title
+PASS noclass content plain
+PASS noclass buttons
+PASS noclass close maps null
+PASS noclass out of range
+PASS noclass negative
+PASS null view behaves as noclass
+PASS full header line
+PASS full signature line
+PASS full unaffordable marked
+PASS full buttons
+PASS full map 0
+PASS full map 1
+PASS full map 2
+PASS full map close
+PASS empty slot stated plainly
+PASS empty slot gets no button
+PASS empty map 1
+PASS empty map close
+PASS noresource class named
+PASS noresource no null leak
+PASS noresource costless line
+PASS noresource buttons
+PASS noClass anyPresent false
+PASS noClass slot absent
+PASS full anyPresent true
+PASS full slot lookup
+PASS tap resolves signature
+PASS tap fire succeeded
+PASS tap fired once
+PASS tap fired signature
+PASS refusal carries reason
+PASS refusal line plain
+PASS stub not-ready gate
+PASS probe never throws
+PASS probe absent EM -> UNAVAILABLE
+----
+71 checks, 0 failures
+PASS gate console allowed
+PASS gate node-holder allowed
+PASS gate non-admin denied
+PASS admin node name
+PASS denial names the node
+PASS matcher status
+PASS matcher STATUS
+PASS matcher rejects stat
+PASS matcher rejects null
+PASS status line count
+PASS status line 1
+PASS status UP names EM version + READY
+PASS status geyser complete
+PASS status config line
+PASS status STANDING BY
+PASS status config ON follows input
+PASS status DOWN
+PASS status geyser incomplete warns
+PASS status unknown EM version
+PASS plugin.yml version v46 (pack)
+PASS plugin.yml admin node
+PASS plugin.yml admin default op
+PASS plugin.yml description names /abilities status surface
+PASS plugin.yml declares no abilities command (dynamic, permission-free)
+----
+24 checks, 0 failures
+== bedrock-abilities Run B: EliteMobs jar present ==
+PASS number whole
+PASS number cost
+PASS number zero
+PASS number negative
+PASS number decimal
+PASS number null
+PASS prettify snake
+PASS prettify dotted slot tail
+PASS prettify plain
+PASS prettify null
+PASS prettify blank
+PASS label live name wins
+PASS label falls back to id
+PASS label both blank
+PASS failure line non-blank NONE
+PASS failure line non-blank WRONG_THREAD
+PASS failure line non-blank INVALID_PLAYER
+PASS failure line non-blank INVALID_LEVEL
+PASS failure line non-blank ABILITY_NOT_REGISTERED
+PASS failure line non-blank NO_VALID_TARGET
+PASS failure line non-blank NO_CORPSE
+PASS failure line non-blank PATH_BLOCKED
+PASS failure line non-blank UNSAFE_DESTINATION
+PASS failure line non-blank ENGINE_CLOSED
+PASS failure line non-blank NOT_MOVING
+PASS failure line non-blank NO_LOW_HEALTH_ALLY
+PASS failure line non-blank NO_WOUNDED_TARGET
+PASS failure line non-blank NO_ELITE_TARGET
+PASS failure line non-blank NO_LARGE_TARGET
+PASS failure line non-blank NO_BOSS_TARGET
+PASS failure line non-blank UNKNOWN
+PASS invalid player wording
+PASS no corpse wording
+PASS no valid target wording
+PASS null failure maps safe
+PASS noclass title
+PASS noclass content plain
+PASS noclass buttons
+PASS noclass close maps null
+PASS noclass out of range
+PASS noclass negative
+PASS null view behaves as noclass
+PASS full header line
+PASS full signature line
+PASS full unaffordable marked
+PASS full buttons
+PASS full map 0
+PASS full map 1
+PASS full map 2
+PASS full map close
+PASS empty slot stated plainly
+PASS empty slot gets no button
+PASS empty map 1
+PASS empty map close
+PASS noresource class named
+PASS noresource no null leak
+PASS noresource costless line
+PASS noresource buttons
+PASS noClass anyPresent false
+PASS noClass slot absent
+PASS full anyPresent true
+PASS full slot lookup
+PASS tap resolves signature
+PASS tap fire succeeded
+PASS tap fired once
+PASS tap fired signature
+PASS refusal carries reason
+PASS refusal line plain
+PASS stub not-ready gate
+PASS probe never throws
+PASS probe with EM jar, no server -> not READY
+INFO probe with EM present but unbooted server: NOT_INITIALIZED
+----
+71 checks, 0 failures
+PASS EM failure reason count pinned (16)
+PASS mapReason NONE
+PASS mapReason WRONG_THREAD
+PASS mapReason INVALID_PLAYER
+PASS mapReason INVALID_LEVEL
+PASS mapReason ABILITY_NOT_REGISTERED
+PASS mapReason NO_VALID_TARGET
+PASS mapReason NO_CORPSE
+PASS mapReason PATH_BLOCKED
+PASS mapReason UNSAFE_DESTINATION
+PASS mapReason ENGINE_CLOSED
+PASS mapReason NOT_MOVING
+PASS mapReason NO_LOW_HEALTH_ALLY
+PASS mapReason NO_WOUNDED_TARGET
+PASS mapReason NO_ELITE_TARGET
+PASS mapReason NO_LARGE_TARGET
+PASS mapReason NO_BOSS_TARGET
+PASS mapReason null -> UNKNOWN
+PASS EM slot count pinned (3)
+PASS BridgeSlot count pinned (3)
+PASS toEmSlot MOBILITY
+PASS toEmSlot SIGNATURE
+PASS toEmSlot UTILITY
+PASS EM slot has bridge twin MOBILITY
+PASS EM slot has bridge twin SIGNATURE
+PASS EM slot has bridge twin UTILITY
+----
+26 checks, 0 failures
+PASS gate console allowed
+PASS gate node-holder allowed
+PASS gate non-admin denied
+PASS admin node name
+PASS denial names the node
+PASS matcher status
+PASS matcher STATUS
+PASS matcher rejects stat
+PASS matcher rejects null
+PASS status line count
+PASS status line 1
+PASS status UP names EM version + READY
+PASS status geyser complete
+PASS status config line
+PASS status STANDING BY
+PASS status config ON follows input
+PASS status DOWN
+PASS status geyser incomplete warns
+PASS status unknown EM version
+PASS plugin.yml version v46 (pack)
+PASS plugin.yml admin node
+PASS plugin.yml admin default op
+PASS plugin.yml description names /abilities status surface
+PASS plugin.yml declares no abilities command (dynamic, permission-free)
+----
+24 checks, 0 failures
