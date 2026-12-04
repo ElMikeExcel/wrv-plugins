@@ -1,0 +1,5 @@
+# ExcelAttunement 0.1.9 — dependency declaration fix (Dec 3, 2026)
+
+- plugin.yml only. No code changed.
+- Magic promoted from `softdepend` to hard `depend: [Magic]`; EliteMobs stays softdepend.
+- Why (option chosen over reflection re-architecture): the direct Magic linkage lives in exactly one class, MagicBridge.java (13 direct `com.elmakers` imports), and it is already isolated — instantiated only behind an `isPluginEnabled("Magic")` guard in ExcelAttunement.onEnable, with no Magic types in any other class's signatures. But without Magic the plugin's core is dead by its own log line: cast interception OFF, nothing can set caster stance, no cast can be blocked. Rewriting MagicBridge's event listeners (CastEvent/PreCastEvent/StartCastEvent/PreLoadEvent/WandPreActivateEvent) behind reflection proxies would be a large, high-risk change to buy graceful degradation for a configuration WRV never runs and a buyer should not run. The one-line hard depend is the honest, lower-risk fix (dependency-map REPORT.md §c item 3).
