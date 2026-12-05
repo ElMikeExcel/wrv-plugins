@@ -36,7 +36,17 @@ class_loot_templates:
   - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_tank_leggings_1169d97b.yml
   - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_tridents_113a13dd.yml
   - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_wands_4bdaf703.yml
-entry_count: 53
+entry_count: 56
+entry_counts:
+  relevel_original: 53
+  addendum_zapper_fix: 3
+addendum:
+  id: zapper-summon-fix
+  added: '2026-12-05'
+  added_by: Board Supervisor run 1589 desk lane (Supervisor decision logged in decision-log.md, run 1589 zapper entry)
+  defect: 'The 3 ray-tower power files powers/the_binder_of_worlds/<diff>/em_id_the_binder_of_worlds_ray_towers_p3_<diff>.yml each carry 4 SUMMON_REINFORCEMENT sValues naming binder_of_worlds_phase_3_zapper_reinforcement_<diff>.yml WITHOUT the em_id_ prefix the actual reinforcement files carry - 12 broken references, so the phase-3 zapper never spawns on any difficulty (in-fight evidence: 4x WARN "not a valid reinforcement", mirror log 2026-12-05 06:49:29 CT). Upstream pack defect: the identical unprefixed strings are in the Nov 30 2026 pack pull, predating any local edit; the re-level patch never touched powers/.'
+  entries_marked: 'the last 3 entries in the entries list, each carrying section: addendum-zapper-fix; the original 53 entries above them are unchanged'
+  source_record: ~/workspace/board-r1589-wave/GEAR-STAGING-RECORD.md (SS7) + ~/workspace/board-r1589-wave/ZAPPER-ADDENDUM-RECORD.md
 entries:
 - path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_melee_reinforcement.yml
   kind: boss
@@ -818,3 +828,51 @@ entries:
   patched_sha256: f734f2f5cb37e8aa275abb9dafe00df2fb9ac88adcbbc3bba1014657c857a285
   patched_size: 1206
   zip_note: zip carries only a 38 B dungeonVersion stub for this path; the operative descriptor is the live file (EM setup output)
+- path: powers/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_ray_towers_p3_normal.yml
+  kind: power
+  section: addendum-zapper-fix
+  changes:
+  - field: sValue (SUMMON_REINFORCEMENT reinforcement filename, one per ray tower)
+    from: binder_of_worlds_phase_3_zapper_reinforcement_normal.yml
+    to: em_id_binder_of_worlds_phase_3_zapper_reinforcement_normal.yml
+    anchor_from: '      sValue: binder_of_worlds_phase_3_zapper_reinforcement_normal.yml'
+    anchor_to: '      sValue: em_id_binder_of_worlds_phase_3_zapper_reinforcement_normal.yml'
+    occurrences: 4
+  upstream_sha256: 0d2ecf95e11716dd4cdbd3ff4f8c876ceb7268852ecf3589f506153763b27c00
+  upstream_size: 4158
+  patched_sha256: 2ee8b1162cd3265cabf84666bba7aa033b5f07d9c6a5f13ec957b089bc04229b
+  patched_size: 4182
+  pack_pull_sha256: ed8c9f46da007998efb37ce58d1c76920392613ad2dcd7c04aebb27ba0822a6c
+  pack_pull_note: Nov 30 2026 pack pull bytes (quoted sValue form); same 4 unprefixed references - provenance that the defect predates any local edit. Upstream hash keys on the LIVE bytes (EM re-serialization), like every other entry.
+- path: powers/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_ray_towers_p3_hard.yml
+  kind: power
+  section: addendum-zapper-fix
+  changes:
+  - field: sValue (SUMMON_REINFORCEMENT reinforcement filename, one per ray tower)
+    from: binder_of_worlds_phase_3_zapper_reinforcement_hard.yml
+    to: em_id_binder_of_worlds_phase_3_zapper_reinforcement_hard.yml
+    anchor_from: '      sValue: binder_of_worlds_phase_3_zapper_reinforcement_hard.yml'
+    anchor_to: '      sValue: em_id_binder_of_worlds_phase_3_zapper_reinforcement_hard.yml'
+    occurrences: 4
+  upstream_sha256: 493084a675489949538c673b99dc13a48f195dbac9477385c9200a80f31e0194
+  upstream_size: 4150
+  patched_sha256: 05ba18d44bfba7abda0a67ad0ebc0125d4a0a5df32c89573caaa226d1aff9fc7
+  patched_size: 4174
+  pack_pull_sha256: 54762465f396de899289e0439a56087ab99266a4255b015a29a497914f6c1799
+  pack_pull_note: Nov 30 2026 pack pull bytes (quoted sValue form); same 4 unprefixed references - provenance that the defect predates any local edit. Upstream hash keys on the LIVE bytes (EM re-serialization), like every other entry.
+- path: powers/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_ray_towers_p3_mythic.yml
+  kind: power
+  section: addendum-zapper-fix
+  changes:
+  - field: sValue (SUMMON_REINFORCEMENT reinforcement filename, one per ray tower)
+    from: binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml
+    to: em_id_binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml
+    anchor_from: '      sValue: binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml'
+    anchor_to: '      sValue: em_id_binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml'
+    occurrences: 4
+  upstream_sha256: d1fb02b969cfb571bc3a9cc182650966cbd8ee30fbb3a7dcbb099644a9ff787b
+  upstream_size: 4158
+  patched_sha256: fdd45b7cda7ed2775b4e046b5ef92d40ec9917688c3bcf46f9b92a096864657f
+  patched_size: 4182
+  pack_pull_sha256: 5824fb65ec09a28b762ba3ebcac882a6a10c34661d5fc59e8eb326b869827f51
+  pack_pull_note: Nov 30 2026 pack pull bytes (quoted sValue form); same 4 unprefixed references - provenance that the defect predates any local edit. Upstream hash keys on the LIVE bytes (EM re-serialization), like every other entry.

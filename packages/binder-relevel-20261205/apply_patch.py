@@ -2,6 +2,9 @@
 """Binder of Worlds re-level patch applier (P-BINDER-RELEVEL-20261205).
 
 Idempotent, hash-keyed applier for PATCH-MANIFEST.yml (design SS5b).
+Manifest carries 56 entries: the original 53 re-level entries plus
+the 3-entry zapper-summon addendum (run 1589, section
+addendum-zapper-fix in PATCH-MANIFEST.yml).
 
 Usage:
     python3 apply_patch.py <target-tree> [--patch-dir <dir>]
@@ -34,14 +37,18 @@ def sha256(data: bytes) -> str:
 
 
 def apply_changes(data: bytes, changes) -> bytes:
-    """Apply anchored single-line replacements. Each change names the
-    full line content (without line ending) to find and its
-    replacement; exactly one matching line is required."""
+    """Apply anchored line replacements. Each change names the full
+    line content (without line ending) to find and its replacement.
+    A change replaces exactly `occurrences` matching lines (default
+    1); any other hit count is a HALT. The zapper addendum entries
+    use occurrences: 4 - the same broken sValue line appears once
+    per ray tower in each power file."""
     text = data.decode("utf-8")
     lines = text.splitlines(keepends=True)
     for change in changes:
         anchor_from = change["anchor_from"]
         anchor_to = change["anchor_to"]
+        expected = int(change.get("occurrences", 1))
         hits = []
         for i, line in enumerate(lines):
             ending = ""
@@ -52,12 +59,13 @@ def apply_changes(data: bytes, changes) -> bytes:
                 body, ending = body[:-1], "\n"
             if body == anchor_from:
                 hits.append((i, ending))
-        if len(hits) != 1:
+        if len(hits) != expected:
             raise ValueError(
-                f"anchor {anchor_from!r} matched {len(hits)} lines, expected 1"
+                f"anchor {anchor_from!r} matched {len(hits)} lines, "
+                f"expected {expected}"
             )
-        i, ending = hits[0]
-        lines[i] = anchor_to + ending
+        for i, ending in hits:
+            lines[i] = anchor_to + ending
     return "".join(lines).encode("utf-8")
 
 
