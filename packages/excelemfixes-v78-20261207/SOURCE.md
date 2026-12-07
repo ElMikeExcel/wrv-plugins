@@ -1,10 +1,10 @@
-# excelemfixes-v78-20261207 — SOURCE record
+﻿# excelemfixes-v78-20261207 â€” SOURCE record
 
 ExcelEMFixes v78 (single-version increment on the v77
 lineage deposited in PR #369), deposited Dec 7, 2026.
 Author: Mike (Wink Reyes Valley).
 
-Provenance: build folder of record on the VM —
+Provenance: build folder of record on the VM â€”
 ~/workspace/sharedloot-votefix2-20261207/build (the
 cumulative v78 tree, copied fresh from the v77 tree).
 The deposited source/ tree is that tree, byte-copied
@@ -21,7 +21,7 @@ What v78 is:
 - v78 = SharedDungeonLoot partyLootTables fix
   (round 2). Root cause, proven from EliteMobs
   10.9.10 bytecode: SharedLootTable keeps TWO
-  registries — sharedLootTables (only registry with a
+  registries â€” sharedLootTables (only registry with a
   public getter) and partyLootTables (keyed by party
   id, no public getter). Catacombs boss loot entries
   are legacy-format (no difficultyid), so party kills
@@ -42,6 +42,4 @@ All parts are Mike's own work (ExcelEMFixes is a WRV
 plugin built against the EliteMobs API; no upstream
 source is included beyond API usage).
 
-Publication claim: PENDING (filled by amend after the
-draft PR is opened; duplicate check run via
-pr-exists.sh for excelemfixes-v78 before any push)
+Publication claim: wrv-plugins PR #370 (duplicate check run via pr-exists.sh for excelemfixes-v78, result NO MATCH)
