@@ -1,12 +1,12 @@
-# excelemfixes-v71-20261206 — SOURCE record
+﻿# excelemfixes-v71-20261206 â€” SOURCE record
 
-ExcelEMFixes v70–v71 (cumulative chain on the v69 lineage),
+ExcelEMFixes v70â€“v71 (cumulative chain on the v69 lineage),
 deposited Dec 6, 2026. Author: Mike (Wink Reyes Valley).
 Live jar is v71. Commission: the final endgame-band
 assertions (Dec 5, 2026) and the Goblin Kingdom band ruling
 (Mike, Dec 6, 2026).
 
-Provenance: build folders of record on the VM —
+Provenance: build folders of record on the VM â€”
 ~/workspace/board-r1584-wave/build-emfixes-v70-rebased
 (v70, copy of the v69-rebased tree) and
 ~/workspace/goblin-band-assert-20261206/build-emfixes-v71
@@ -15,7 +15,7 @@ tree is the cumulative v71 tree, byte-copied except
 README.md, which gains the v64/v65/v70/v71 Q&A sections
 (fold-in of README-QA-V64-V71.md, also deposited as-is)
 and one label correction: the farmable-grants Q&A was
-mislabelled "(v65)" in the v71 tree — that content is v66 —
+mislabelled "(v65)" in the v71 tree â€” that content is v66 â€”
 and now reads "(v66)". Built with the tree's own build.sh /
 run-tests.sh harness. Full v70 detail:
 V70-REBASE-RECORD.md in this package; v71 detail in
@@ -42,6 +42,6 @@ All parts are Mike's own work (ExcelEMFixes is a WRV
 plugin built against the EliteMobs API; no upstream
 source is included beyond API usage).
 
-Publication claim: wrv-plugins PR #___ (duplicate check
+Publication claim: wrv-plugins PR #368 (duplicate check
 run via pr-exists.sh for excelemfixes-v70/-v71,
 result NO MATCH x2)
