@@ -1,18 +1,18 @@
-# excelemfixes-v69-20261206 — SOURCE record
+﻿# excelemfixes-v69-20261206 â€” SOURCE record
 
-ExcelEMFixes v66–v69 (rebased cumulative chain), deposited
+ExcelEMFixes v66â€“v69 (rebased cumulative chain), deposited
 Dec 6, 2026. Author: Mike (Wink Reyes Valley). Commission:
 the Dec 4, 2026 GAP programme chain (GAP-2/GAP-3/GAP-5 +
 drops-index/tracker regeneration), installed live Dec 4,
 2026 in window wrv-install-failsafe-20261204-1528.
 
-Provenance: build folders of record on the VM —
+Provenance: build folders of record on the VM â€”
 ~/workspace/board-r1541-wave/build-emfixes-v66-rebased,
 -v67-rebased, -v68-rebased, -v69-rebased (cumulative
 re-base onto the live v65 lineage; full detail in
 REBASE-V66-V69-RECORD.md in this package). The deposited
 source/ tree is the cumulative v69 tree, byte-copied
-except README.md, which gains the v67–v69 Q&A sections
+except README.md, which gains the v67â€“v69 Q&A sections
 (fold-in of README-QA-V66-V69.md, also deposited as-is).
 Built with the tree's own build.sh / run-tests.sh harness.
 
@@ -25,12 +25,12 @@ What each version is:
   regeneration (EmDiscoveryScan; at every enable/reload).
 - v68 = GAP-3 expansions reconcile (Reconciler;
   discovered-packs register; known-unregistered config;
-  /excelexpansions reconcile — admin/console only).
+  /excelexpansions reconcile â€” admin/console only).
 - v69 = tracker dungeons runtime derivation (dungeons
   derived from live content_packages at tracker load).
 
 Jars deposited in this package (as installed; the jar is
-also hash-referenced below — only the final cumulative
+also hash-referenced below â€” only the final cumulative
 v69 jar ran live after the chain boot):
 - ExcelEMFixes-v66.jar 1,329,135 B /
   6648230ceb74da694299070580afd100fdd760b691f5b2d1a9900285356866e6
@@ -45,6 +45,6 @@ All parts are Mike's own work (ExcelEMFixes is a WRV
 plugin built against the EliteMobs API; no upstream
 source is included beyond API usage).
 
-Publication claim: wrv-plugins PR #___ (duplicate check
+Publication claim: wrv-plugins PR #367 (duplicate check
 run 2026-12-07T02:20Z via pr-exists.sh for
 excelemfixes-v66/-v67/-v68/-v69, result NO MATCH x4)
