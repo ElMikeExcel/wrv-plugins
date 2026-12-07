@@ -1,10 +1,10 @@
-# excelemfixes-v77-20261207 — SOURCE record
+﻿# excelemfixes-v77-20261207 â€” SOURCE record
 
-ExcelEMFixes v72–v77 (cumulative chain on the v71 lineage),
+ExcelEMFixes v72â€“v77 (cumulative chain on the v71 lineage),
 deposited Dec 7, 2026. Author: Mike (Wink Reyes Valley).
 Live jar is v77.
 
-Provenance: build folder of record on the VM —
+Provenance: build folder of record on the VM â€”
 ~/workspace/sharedloot-votefix-20261207/build (the cumulative
 v77 tree). The deposited source/ tree is that tree,
 byte-copied per the v63/v69/v71 package convention
@@ -24,7 +24,7 @@ What the head version is:
   tick, then every 10 ticks, 21 attempts, last at tick
   201), so a vote table that appears late is found and
   the shared-loot delivery proceeds.
-- v72–v76 = the intermediate cumulative builds in the
+- v72â€“v76 = the intermediate cumulative builds in the
   same tree on the way to v77 (including the v74/v75
   quest class-rewards fix); their jars are deposited
   below as built.
@@ -48,6 +48,4 @@ All parts are Mike's own work (ExcelEMFixes is a WRV
 plugin built against the EliteMobs API; no upstream
 source is included beyond API usage).
 
-Publication claim: PENDING (filled by amend after the
-draft PR is opened; duplicate check run via pr-exists.sh
-for excelemfixes-v77 before any push)
+Publication claim: wrv-plugins PR #369 (duplicate check run via pr-exists.sh for excelemfixes-v72 through excelemfixes-v77, result NO MATCH x6)
