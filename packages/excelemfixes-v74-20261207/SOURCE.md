@@ -1,10 +1,10 @@
-# excelemfixes-v74-20261207 — SOURCE record
+﻿# excelemfixes-v74-20261207 â€” SOURCE record
 
 ExcelEMFixes v74 (quest-class-rewards), deposited Dec 7,
 2026. Author: Mike (Wink Reyes Valley). Live jar at install
 was v74 (failsafe run 20261207-0007, Dec 7, 2026).
 
-Provenance: build folder of record on the VM —
+Provenance: build folder of record on the VM â€”
 ~/workspace/jester-mage-build-20261206/build (the cumulative
 tree in which the quest-class-rewards module was written
 and the v72 -> v73 -> v74 builds were produced). The v74
@@ -17,9 +17,9 @@ survives. Development continued cumulatively in the same
 tree after v74 shipped (v75 skill-book parity, then v76
 reward choice), so a v74-only source/ copy cannot be
 reconstructed without misrepresenting later code as v74.
-The cumulative source lineage — including the
+The cumulative source lineage â€” including the
 quest-class-rewards module as it stood at the head of the
-chain — is deposited in the v72-v77 chain package
+chain â€” is deposited in the v72-v77 chain package
 (packages/excelemfixes-v77-20261207, PR #369), whose jar
 set includes this exact v74 jar. This v74 package deposits
 what the chain package lacked for v74 specifically: the
@@ -35,6 +35,4 @@ All parts are Mike's own work (ExcelEMFixes is a WRV
 plugin built against the EliteMobs API; no upstream
 source is included beyond API usage).
 
-Publication claim: PENDING (filled by amend after the
-draft PR is opened; duplicate check run via pr-exists.sh
-for excelemfixes-v74 before any push)
+Publication claim: wrv-plugins PR #371 (duplicate check run via pr-exists.sh for excelemfixes-v74, result NO MATCH)
