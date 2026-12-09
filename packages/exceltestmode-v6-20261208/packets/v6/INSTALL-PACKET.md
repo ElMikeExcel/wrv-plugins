@@ -2,10 +2,16 @@
 Lint: 4835 B / max line 123 / non-ASCII 18 — Version-scheme: PASS
 
 ## PENDING — ExcelTestMode v6 (Dec 8, 2026)
-- **Candidate:** ExcelTestMode-v6.jar — 34,488 B / SHA-256 ba0606e91a149a29ef8b75b88ef2ae989f31faa220b4f5293d726969f9ccac78
-  plugin.yml version v6, main exceltestmode.ExcelTestMode; tests 157/157 pass
-  (includes 19 CombatModeTest checks); deterministic build, byte-identical
-  rebuild verified Dec 8, 2026 (build record:
+- **Candidate:** ExcelTestMode-v6.jar — 34,547 B / SHA-256 99cf7211878c91ac43e0839aba48ebc21a8445a1b860e462f34ba018663ab8c4
+  plugin.yml version v6, main exceltestmode.ExcelTestMode; tests 169/169 pass
+  (157 prior + 12 new PluginYmlParseTest checks: raw SnakeYAML parse +
+  Bukkit PluginDescriptionFile parse of plugin.yml — regression check for
+  the Dec 8, 2026 failsafe 20261208-2322 boot-verify failure, where the
+  unquoted multi-line description made SnakeYAML fail at line 17; the
+  description is now a YAML block scalar containing all three paragraphs
+  including the v6 Combat Mode paragraph formerly stranded after the
+  permissions block); deterministic build, byte-identical rebuild
+  verified Dec 8, 2026 (build record:
   ~/workspace/combat-mode-20261208/testmode-v6/, evidence file
   evidence-min-FO-DROP-1796793226025.md in the fleet dir).
 - **Live-jar gate (STOP on mismatch):** live file plugins/ExcelTestMode-v5.jar

@@ -47,18 +47,36 @@ Everything else on the server: no config values change except one added
 no player data, no other plugin, no gameplay rules. ExcelTestMode is an
 internal fleet testing tool, so there are no player-facing surfaces for
 this change: no What's New entry, no Guide knowledge, no in-game menus,
-no announcement (same treatment as v1–v5).
+no announcement (same treatment as v1–v5). See SURFACES.md.
 
-**Status at this record (Dec 8, 2026):**
-- Build verified: tests 157/157 pass (including 19 CombatModeTest checks);
-  deterministic rebuild byte-identical to the shipped jar.
-- Jar: ExcelTestMode-v6.jar — 34,488 B / SHA-256
-  ba0606e91a149a29ef8b75b88ef2ae989f31faa220b4f5293d726969f9ccac78
-- Install packet filed (PENDING in the install queue MANIFEST):
-  packets/v6/ in this package. The install itself is a separate
-  verified-empty window; this record is not an install.
-- Proof owed after install (separate ledger row, "Atom B"): a listed test
-  player is armed from the console, the ARMED marker + accuracy dial are
-  observed, combat-mode.log records the events, and disarm/delist/quit
-  each clear the session state; then the staging hit-rate-vs-dial proof
-  with the body, then the Binder clear re-run under Combat Mode.
+**Status at this record (updated Dec 8, 2026, after the plugin.yml fix):**
+- Combat Mode substance verified (Atom A, FO-DROP-1796793226025):
+  157/157 tests passed on the original v6 build; deterministic rebuild
+  byte-identical. Original jar: 34,488 B / SHA-256
+  ba0606e91a149a29ef8b75b88ef2ae989f31faa220b4f5293d726969f9ccac78.
+- Staging proof passed (Atom B, FO-DROP-1796793226026): IrisBody rebuilt
+  against v6; staging proof 7/7 legs PASS, including hit-rate vs the
+  accuracy dial (dial 100: 10/10 gated swings on a spawned ender dragon;
+  dial 50: landed ratio 0.54 over 50 gated swings) and disarm refusal.
+- PACKAGING DEFECT FOUND AND FIXED (FO-DROP-1796794291159): the original
+  v6 jar's plugin.yml carried the Combat Mode paragraph as an unquoted
+  multi-line plain scalar after the permissions block, so SnakeYAML /
+  Paper refused to load the plugin (InvalidDescriptionException) and the
+  first install attempt rolled back to v5. Fix: the description is now a
+  YAML block scalar (`description: |`) containing all paragraphs; no
+  other keys changed. A new PluginYmlParseTest (12 checks: raw SnakeYAML
+  parse + Bukkit PluginDescriptionFile parse, incl. description contains
+  "Combat Mode (v6") guards it. Tests now 169/169 pass.
+- CURRENT JAR (the one installed live): ExcelTestMode-v6.jar — 34,547 B /
+  SHA-256 99cf7211878c91ac43e0839aba48ebc21a8445a1b860e462f34ba018663ab8c4.
+  Rebuild deterministic (two consecutive builds byte-identical);
+  jar-internal plugin.yml parse-verified.
+- INSTALLED LIVE Dec 8, 2026 (install failsafe run 20261208-2337):
+  v5 jar renamed to ExcelTestMode-v5.jar.bak-20261208-prev6, combat-mode
+  config block appended only (live players list preserved), exactly one
+  ExcelTestMode jar in the census. Install packet: packets/v6/ in this
+  package (includes INSTALLED.txt).
+- This record package was first deposited as draft PR #374 with the
+  original (defective) jar and pre-install status; this update commit
+  corrects the package to the fixed jar, the 169-test record, and the
+  installed-live status.
