@@ -1,0 +1,75 @@
+{
+  "id": "CB3",
+  "title": "Crit (falling) hit and sprint-knockback hit sequence",
+  "task": "FO-DROP-1797007025614",
+  "score_now": "Missing",
+  "target": "Full",
+  "runs_required": 3,
+  "runs_found": 3,
+  "runs_passed": 3,
+  "verdict": "Full",
+  "passed": true,
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs, AND the detail_rule holds in every run.",
+  "runs": [
+    {
+      "run": 1,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1
+        }
+      ],
+      "events_in_window": 3
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1
+        }
+      ],
+      "events_in_window": 3
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1
+        }
+      ],
+      "events_in_window": 3
+    }
+  ]
+}

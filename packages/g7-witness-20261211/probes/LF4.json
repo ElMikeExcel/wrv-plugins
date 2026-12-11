@@ -1,0 +1,30 @@
+{
+  "id": "LF4",
+  "title": "Leave and rejoin cleanly",
+  "task": "FO-DROP-1796998384872",
+  "score_now": "Partial",
+  "target": "Full",
+  "runs_required": 3,
+  "time_limit_s": 120,
+  "player_path_only": true,
+  "no_op": true,
+  "mirror_only": true,
+  "setup": "Staging/setup may use admin tools BEFORE the run starts (snapshot first, body plays as MikeExcel, de-opped). No staging tool may perform any probe step.",
+  "body_steps": [
+    "disconnect",
+    "rejoin",
+    "verify no key held (witness sees no movement)"
+  ],
+  "expected_witness": [
+    {
+      "event": "QUIT",
+      "count": 1
+    },
+    {
+      "event": "JOIN",
+      "count": 1
+    }
+  ],
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "verdict_file": "verdicts/LF4.json"
+}
