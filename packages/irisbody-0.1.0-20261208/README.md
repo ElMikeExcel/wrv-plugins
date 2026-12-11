@@ -21,15 +21,63 @@ Two pieces that together give Iris a body in Minecraft:
   the last ~30 frames at ~10 fps; and structured state that is the real
   source of truth: position, health, hunger, XP, inventory, nearby
   entities, what the crosshair is pointing at, which screen/GUI is
-  open, and the recent chat lines.
+  open, and the recent chat lines. Inventory items in `get_state`
+  carry their lore lines and a section label (hotbar / main /
+  armor_feet / armor_legs / armor_chest / armor_head / offhand), and
+  the state carries an `armor` map (head/chest/legs/feet). The state
+  also carries vehicle fields — `is_passenger`, and when riding a
+  `vehicle` map (type, name, uuid, position) — and gliding fields:
+  `fall_flying`, `fall_fly_ticks`, and `elytra_equipped`.
 - **Move** — walk/sprint/jump/sneak as held keys or timed pulses, and a
   **reflex move**: "walk to (x, z)" runs inside the body at game-tick
   rate with a stop condition (arrive within a radius, or time out), so
   it keeps working between the controller's decisions.
 - **Act** — look (absolute or at a target), attack/use (once, hold,
   release), pick a hotbar slot, equip an item to the hand (including
-  swapping one out of the main inventory), send an allowlisted command,
-  disconnect.
+  swapping one out of the main inventory), swap the contents of any two
+  inventory slots (`swap_slots`, slots 0-40 including armor and the
+  offhand; no container may be open), drop one item or a whole stack
+  from an inventory slot (`drop_item`), mount and dismount vehicles
+  (`enter_vehicle` / `exit_vehicle`), glide on an elytra
+  (`glide_start` / `glide_stop`) and boost a glide with a firework
+  rocket (`rocket_boost`), send an allowlisted command, disconnect.
+
+## Vehicles and gliding (MV6/MV7, Dec 11, 2026)
+
+- **Mount a vehicle — `enter_vehicle`.** Mounts the nearest rideable
+  within range (default 6 blocks): boat, minecart, horse, donkey,
+  mule, pig, strider, camel, llama, or raft. An optional `name`
+  filters by type id or display-name substring, and a named match is
+  preferred over a nearer unnamed one. Mounting is server-confirmed:
+  check `is_passenger` / the `vehicle` map in `get_state` after a
+  tick. While riding, the normal move keys steer the vehicle.
+- **Dismount — `exit_vehicle`.** Leaves the current vehicle and
+  reports what was being ridden.
+- **Glide — `glide_start` / `glide_stop`.** `glide_start` equips an
+  elytra from the inventory into the chest slot if one is not already
+  worn, then starts fall flying. It refuses on the ground (a vanilla
+  rule) — jump or fall first. `glide_stop` ends the glide; landing
+  also ends it. Progress is visible in `get_state` as `fall_flying`,
+  `fall_fly_ticks`, and `elytra_equipped`.
+- **Rocket boost — `rocket_boost`.** Uses one firework rocket from
+  the inventory while gliding for a speed boost, and reports speed
+  before and after. It refuses unless the body is already fall
+  flying — call `glide_start` first.
+- **What does it cost / require?** Nothing extra: a rideable nearby
+  for mounting, and for gliding an elytra plus firework rockets in
+  the inventory if a boost is wanted. The items are the body's own
+  in-game items, used exactly as a player would use them.
+- **How do I turn it off?** `exit_vehicle` dismounts and
+  `glide_stop` ends a glide at any time; the dead-man's switch and
+  `disconnect` work the same while riding or gliding.
+- **What stays unchanged?** Riding and gliding are ordinary vanilla
+  mechanics driven through the same key/interact inputs as walking;
+  no server change is needed, and nothing about on-foot movement
+  changes.
+- **Proven?** The code is built and verified in the jar and sidecar
+  (see the MV6/MV7 evidence for FO-DROP-1796998384871); the in-game
+  staging proof (mount, glide, rocket boost with the body client)
+  is a separate session leg, still owed.
 
 ## What keeps it safe?
 
@@ -110,4 +158,6 @@ Two pieces that together give Iris a body in Minecraft:
 `take_control`, `release_control`, `heartbeat`, `get_state`,
 `get_frame`, `look_at`, `look`, `move_to`, `move`, `stop`, `attack`,
 `attack_entity`, `combat_start`, `combat_status`, `combat_cancel`,
-`use`, `select_hotbar`, `equip`, `send_command`, `disconnect`.
+`use`, `select_hotbar`, `equip`, `swap_slots`, `drop_item`,
+`enter_vehicle`, `exit_vehicle`, `glide_start`, `glide_stop`,
+`rocket_boost`, `send_command`, `disconnect`.

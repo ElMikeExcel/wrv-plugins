@@ -6,6 +6,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -92,6 +93,36 @@ public class BodyCore {
     private final Map<Long, Combat> combatHistory = new LinkedHashMap<>();
     private final java.util.Random combatRng = new java.util.Random();
 
+    // ---- G8 timed sequences (MV3/NPC2 sneak taps, CB3 crit, Dec 11, 2026) ----
+    // Tick-level sequences run in tickWork like reflex/combat, because tap
+    // timing (<300 ms pairs) and the crit falling-window cannot be timed
+    // reliably across MCP/controller turns. sneak_taps drives the real
+    // keyShift KeyMapping on/off with recorded on/off timestamps per tap;
+    // crit_attack jumps, waits until the player is airborne and FALLING
+    // (vy < 0, the vanilla crit condition window), re-aims every tick and
+    // swings through gameMode.attack exactly like attack_entity; its
+    // sprint mode instead holds sprint+forward and swings while sprinting
+    // (sprint-knockback). Crit/sprint swings require Combat Mode armed,
+    // same gate as attack_entity; sneak taps do not (not an attack).
+    private static final class Seq {
+        long id; String kind = ""; String status = "running"; String detail = "";
+        long startedMs; long deadlineMs;
+        // sneak_taps
+        int tapsTotal = 1, tapsDone = 0; long tapMs = 120, gapMs = 150, holdAfterMs = 0;
+        int phase = 0; long phaseUntilMs = 0; long curTapOnMs = -1;
+        final List<Object> tapEvents = new ArrayList<>();
+        // crit_attack
+        String match = ""; double maxDist = 8.0; boolean sprintMode = false;
+        boolean leftGround = false, jumped = false;
+        double vyAtSwing = 0, fallDistAtSwing = 0, chargeAtSwing = -1, bboxAtSwing = -1;
+        boolean fallingAtSwing = false, sprintingAtSwing = false, onGroundAtSwing = true;
+        String targetType = ""; String targetName = ""; double hpBefore = -1;
+        long swingAtMs = -1;
+    }
+    private Seq seq = null;
+    private long seqSeq = 0;
+    private final Map<Long, Seq> seqHistory = new LinkedHashMap<>();
+
     // ---- Combat Mode arming (ExcelTestMode v6, Dec 8, 2026 design) ----
     // Combat Mode is a Test Mode feature: the body NEVER arms itself.
     // ExcelTestMode sends the player a plain chat marker when an operator
@@ -104,6 +135,117 @@ public class BodyCore {
     private volatile double combatArmedAccuracy = 100.0;
     private String lastCombatMarker = "";
     private long lastChatScanMs = 0;
+
+    // ---- G5 event stream (LF2/VIS7 events, VIS6 sounds, Dec 11, 2026) ----
+    // Bounded ring of body-observed events, sampled in tickWork (health,
+    // death, screen, effects) plus a SoundEventListener for played sounds.
+    // Each event carries the frame-ring age at event time so a caller can
+    // fetch the near-event frame with get_frame(age_ms=frame_age_ms).
+    private static final class BodyEvent {
+        long seq; long atMs; String type; Map<String, Object> detail;
+    }
+    private static final int EVENT_RING = 120;
+    private final java.util.ArrayDeque<BodyEvent> events = new java.util.ArrayDeque<>();
+    private long eventSeq = 0;
+    private float evPrevHealth = -1; private boolean evPrevDead = false;
+    private String evPrevScreen = ""; private java.util.Set<String> evPrevEffects = new java.util.HashSet<>();
+    private boolean evWasInWorld = false; private boolean soundListenerRegistered = false;
+
+    private void recordEvent(String type, Map<String, Object> detail) {
+        BodyEvent e = new BodyEvent();
+        synchronized (events) {
+            e.seq = ++eventSeq; e.atMs = System.currentTimeMillis(); e.type = type;
+            Map<String, Object> d = new LinkedHashMap<>(detail);
+            d.put("frame_age_ms", lastCaptureAtMs > 0 ? e.atMs - lastCaptureAtMs : -1);
+            e.detail = d;
+            events.addLast(e);
+            while (events.size() > EVENT_RING) events.removeFirst();
+        }
+    }
+
+    private List<Object> eventsJson(long sinceSeq, int limit, boolean clear) {
+        List<Object> out = new ArrayList<>();
+        synchronized (events) {
+            for (BodyEvent e : events) {
+                if (e.seq <= sinceSeq) continue;
+                out.add(Json.map("seq", e.seq, "at_ms", e.atMs, "type", e.type, "detail", e.detail));
+            }
+            if (clear) events.clear();
+        }
+        if (limit > 0 && out.size() > limit) out = out.subList(out.size() - limit, out.size());
+        return out;
+    }
+
+    // G5 sampling (completed Dec 11, 2026 by the G8 lane — the G5 attempt
+    // left the dispatch + tick call wired but these two methods unwritten,
+    // which blocked every jar build): health damage/heal deltas, death and
+    // respawn transitions, screen changes, and effect-set diffs.
+    private void sampleEvents(Minecraft mc, LocalPlayer p) {
+        if (p == null) {
+            if (evWasInWorld) { evWasInWorld = false; evPrevDead = false; evPrevHealth = -1; evPrevEffects.clear(); }
+            return;
+        }
+        evWasInWorld = true;
+        // VIS6 sound events (G5, Dec 11, 2026): register the sound listener
+        // once; every played sound lands in the event ring as type "sound".
+        if (!soundListenerRegistered) {
+            try {
+                mc.getSoundManager().addListener((inst, ev, range) -> {
+                    try {
+                        if (inst.getVolume() <= 0f) return;
+                        recordEvent("sound", Json.map(
+                                "id", String.valueOf(inst.getIdentifier()),
+                                "source", String.valueOf(inst.getSource()),
+                                "volume", inst.getVolume(), "pitch", inst.getPitch(),
+                                "x", inst.getX(), "y", inst.getY(), "z", inst.getZ(),
+                                "looping", inst.isLooping()));
+                    } catch (Exception ignored) {}
+                });
+                soundListenerRegistered = true;
+            } catch (Exception ignored) {}
+        }
+        float hp = p.getHealth();
+        if (evPrevHealth >= 0) {
+            if (hp < evPrevHealth - 0.01f) recordEvent("damage", Json.map("health_before", evPrevHealth, "health_after", hp, "amount", evPrevHealth - hp));
+            else if (hp > evPrevHealth + 0.01f) recordEvent("heal", Json.map("health_before", evPrevHealth, "health_after", hp, "amount", hp - evPrevHealth));
+        }
+        evPrevHealth = hp;
+        boolean dead = p.isDeadOrDying();
+        if (dead && !evPrevDead) recordEvent("death", Json.map("health", hp));
+        if (!dead && evPrevDead) recordEvent("respawn", Json.map("health", hp));
+        evPrevDead = dead;
+        String screen = "";
+        try { if (mc.gui.screen() != null) screen = mc.gui.screen().getTitle() != null ? mc.gui.screen().getTitle().getString() : mc.gui.screen().getClass().getSimpleName(); } catch (Exception ignored) {}
+        if (!screen.equals(evPrevScreen)) {
+            recordEvent("screen", Json.map("from", evPrevScreen, "to", screen));
+            evPrevScreen = screen;
+        }
+        java.util.Set<String> eff = new java.util.HashSet<>();
+        try {
+            for (var inst : p.getActiveEffects()) {
+                String id = "?";
+                try { id = String.valueOf(net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getKey(inst.getEffect().value())); } catch (Exception ignored) {}
+                eff.add(id + ":" + inst.getAmplifier());
+            }
+        } catch (Exception ignored) {}
+        if (!eff.equals(evPrevEffects)) {
+            java.util.Set<String> added = new java.util.HashSet<>(eff); added.removeAll(evPrevEffects);
+            java.util.Set<String> removed = new java.util.HashSet<>(evPrevEffects); removed.removeAll(eff);
+            recordEvent("effects", Json.map("added", new ArrayList<>(added), "removed", new ArrayList<>(removed), "active", new ArrayList<>(eff)));
+            evPrevEffects = eff;
+        }
+    }
+
+    private Map<String, Object> respawnBody() {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer p = mc.player;
+        if (p == null) return Json.map("respawned", false, "reason", "not in world");
+        boolean deadScreen = mc.gui.screen() instanceof net.minecraft.client.gui.screens.DeathScreen;
+        if (!p.isDeadOrDying() && !deadScreen) return Json.map("respawned", false, "reason", "player is alive", "health", p.getHealth());
+        p.respawn();
+        recordEvent("respawn_requested", Json.map("was_dead_screen", deadScreen));
+        return Json.map("respawned", true, "was_dead_screen", deadScreen);
+    }
 
     // ---- vision ring buffer (raw ABGR pixels) ----
     private static final class Frame {
@@ -156,18 +298,7 @@ public class BodyCore {
                     }
                     return Json.map("closed", was);
                 }));
-                case "click_slot": return ok(onMain(() -> {
-                    Minecraft mc = Minecraft.getInstance();
-                    if (mc.player == null || mc.gameMode == null) throw new IllegalStateException("not in world");
-                    var menu = mc.player.containerMenu;
-                    if (menu == null || menu == mc.player.inventoryMenu) throw new IllegalStateException("no container open");
-                    int slot = (int) Json.num(params, "slot", -1);
-                    int button = (int) Json.num(params, "button", 0);
-                    if (slot < 0 || slot >= menu.slots.size()) throw new IllegalArgumentException("slot out of range: " + slot);
-                    mc.gameMode.handleContainerInput(menu.containerId, slot, button,
-                            net.minecraft.world.inventory.ContainerInput.PICKUP, mc.player);
-                    return Json.map("clicked", slot);
-                }));
+                case "click_slot": return ok(onMain(() -> clickSlot(params)));
                 case "press_button": return ok(onMain(() -> {
                     Minecraft mc = Minecraft.getInstance();
                     Screen scr = mc.gui.screen();
@@ -197,8 +328,23 @@ public class BodyCore {
                 case "attack": return ok(onMain(() -> clickAction(params, true)));
                 case "attack_entity": return ok(onMain(() -> attackEntity(params)));
                 case "use": return ok(onMain(() -> clickAction(params, false)));
+                case "enter_vehicle": return ok(onMain(() -> enterVehicle(params)));
+                case "exit_vehicle": return ok(onMain(() -> exitVehicle()));
+                case "glide_start": return ok(onMain(() -> glideStart(params)));
+                case "glide_stop": return ok(onMain(() -> glideStop()));
+                case "rocket_boost": return ok(onMain(() -> rocketBoost(params)));
                 case "select_hotbar": return ok(onMain(() -> selectHotbar(params)));
                 case "equip": return ok(onMain(() -> equip(params)));
+                case "swap_slots": return ok(onMain(() -> swapSlots(params)));
+                case "drop_item": return ok(onMain(() -> dropItem(params)));
+                case "swap_hands": return ok(onMain(() -> swapHands(params)));
+                case "pick_block": return ok(onMain(() -> pickBlock(params)));
+                case "place_block": return ok(onMain(() -> placeBlock(params)));
+                case "respawn": return ok(onMain(() -> respawnBody()));
+                case "get_events": return ok(onMain(() -> Json.map(
+                        "events", eventsJson((long) Json.num(params, "since_seq", 0),
+                                (int) Json.num(params, "limit", 50), Json.bool(params, "clear", false)),
+                        "latest_seq", eventSeq)));
                 case "send_command": return ok(onMain(() -> sendText(params, true)));
                 case "send_chat": return ok(onMain(() -> sendText(params, false)));
                 case "disconnect": return ok(onMain(() -> {
@@ -232,6 +378,20 @@ public class BodyCore {
                     if (combat != null && combat.status.equals("running")) {
                         combat.status = "cancelled"; combat.detail = "cancelled by controller";
                         combat = null; clearMoveKeys();
+                    }
+                    return Json.map("cancelled", true);
+                }));
+                case "sequence_start": return ok(onMain(() -> sequenceStart(params)));
+                case "sequence_status": {
+                    long id = (long) Json.num(params, "id", -1);
+                    Seq q = seqHistory.get(id);
+                    if (q == null) return err("unknown sequence id " + id);
+                    return ok(seqJson(q));
+                }
+                case "sequence_cancel": return ok(onMain(() -> {
+                    if (seq != null && seq.status.equals("running")) {
+                        seq.status = "cancelled"; seq.detail = "cancelled by controller";
+                        seq = null; clearMoveKeys();
                     }
                     return Json.map("cancelled", true);
                 }));
@@ -339,6 +499,7 @@ public class BodyCore {
         } catch (Throwable ignored) {}
 
         LocalPlayer player = mc.player;
+        try { sampleEvents(mc, player); } catch (Throwable ignored) {}
         if (player == null && combatArmed) {
             combatArmed = false;
             lastCombatMarker = "";
@@ -350,9 +511,10 @@ public class BodyCore {
         }
 
         // dead-man's switch: 1 s without a heartbeat while anything moves
-        boolean moving = kFwd || kBack || kLeft || kRight || kJump || kAttack || kUse
+        boolean moving = kFwd || kBack || kLeft || kRight || kJump || kSneak || kAttack || kUse
                 || (reflex != null && reflex.status.equals("running"))
-                || (combat != null && combat.status.equals("running"));
+                || (combat != null && combat.status.equals("running"))
+                || (seq != null && seq.status.equals("running"));
         if (moving && lockToken != null && System.currentTimeMillis() - lastHeartbeatMs > 1000) {
             IrisBodyMod.LOGGER.warn("[IrisBody] dead-man's switch fired — stopping all motion");
             if (reflex != null && reflex.status.equals("running")) {
@@ -363,6 +525,10 @@ public class BodyCore {
                 combat.status = "failed"; combat.detail = "dead-man's switch: controller heartbeat lost";
             }
             combat = null;
+            if (seq != null && seq.status.equals("running")) {
+                seq.status = "failed"; seq.detail = "dead-man's switch: controller heartbeat lost";
+            }
+            seq = null;
             stopAll("deadman");
         }
 
@@ -380,6 +546,8 @@ public class BodyCore {
         if (reflex != null && reflex.status.equals("running")) runReflex(mc, player);
 
         if (combat != null && combat.status.equals("running")) runCombat(mc, player);
+
+        if (seq != null && seq.status.equals("running")) runSeq(mc, player);
 
         applyKeys(mc);
         maybeCaptureFrame(mc);
@@ -420,6 +588,10 @@ public class BodyCore {
     private void stopAll(String why) {
         clearMoveKeys();
         kAttack = kUse = false;
+        if (seq != null && seq.status.equals("running")) {
+            seq.status = "cancelled"; seq.detail = "stopped: " + why;
+            seq = null;
+        }
         if (combat != null && combat.status.equals("running")) {
             combat.status = "cancelled"; combat.detail = "stopped: " + why;
             combat = null;
@@ -628,6 +800,279 @@ public class BodyCore {
             p.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         }
         return Json.map("acted", acted);
+    }
+
+    // ================= G8 timed sequences (MV3/NPC2/CB3, Dec 11, 2026) =================
+
+    private Map<String, Object> sequenceStart(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) throw new IllegalStateException("not in world");
+        String kind = Json.str(params, "kind", "");
+        Seq q = new Seq();
+        q.id = ++seqSeq;
+        q.kind = kind;
+        q.startedMs = System.currentTimeMillis();
+        if (kind.equals("sneak_taps")) {
+            q.tapsTotal = Math.max(1, Math.min(10, (int) Json.num(params, "taps", 1)));
+            // MV3 tap must stay under 300 ms; clamp into the provable band.
+            q.tapMs = Math.max(40, Math.min(290, (long) Json.num(params, "tap_ms", 120)));
+            q.gapMs = Math.max(40, Math.min(2000, (long) Json.num(params, "gap_ms", 150)));
+            q.holdAfterMs = Math.max(0, Math.min(30000, (long) Json.num(params, "hold_after_ms", 0)));
+            q.deadlineMs = q.startedMs + q.tapsTotal * (q.tapMs + q.gapMs) + q.holdAfterMs + 5000;
+        } else if (kind.equals("crit_attack")) {
+            requireCombatArmed();
+            q.match = Json.str(params, "name", "").toLowerCase();
+            q.maxDist = Json.num(params, "max_dist", 8.0);
+            q.sprintMode = Json.bool(params, "sprint", false);
+            long timeout = (long) Json.num(params, "timeout_ms", 6000);
+            q.deadlineMs = q.startedMs + Math.max(1000, Math.min(30000, timeout));
+        } else {
+            return Json.map("started", false, "reason", "unknown sequence kind: " + kind);
+        }
+        seq = q;
+        seqHistory.put(q.id, q);
+        if (seqHistory.size() > 32) seqHistory.remove(seqHistory.keySet().iterator().next());
+        return seqJson(q);
+    }
+
+    private Map<String, Object> seqJson(Seq q) {
+        Map<String, Object> out = Json.map("id", q.id, "kind", q.kind, "status", q.status,
+                "detail", q.detail, "elapsed_ms", System.currentTimeMillis() - q.startedMs);
+        if (q.kind.equals("sneak_taps")) {
+            out.put("taps_total", q.tapsTotal);
+            out.put("taps_done", q.tapsDone);
+            out.put("tap_ms", q.tapMs);
+            out.put("gap_ms", q.gapMs);
+            out.put("hold_after_ms", q.holdAfterMs);
+            out.put("tap_events", new ArrayList<>(q.tapEvents));
+        } else if (q.kind.equals("crit_attack")) {
+            out.put("mode", q.sprintMode ? "sprint_knockback" : "crit");
+            out.put("target_type", q.targetType);
+            out.put("target_name", q.targetName);
+            out.put("hp_before", q.hpBefore);
+            if (q.swingAtMs > 0) {
+                out.put("swing_at_ms", q.swingAtMs);
+                out.put("vy_at_swing", q.vyAtSwing);
+                out.put("fall_distance_at_swing", q.fallDistAtSwing);
+                out.put("attack_charge_at_swing", q.chargeAtSwing);
+                out.put("bbox_distance_at_swing", q.bboxAtSwing);
+                out.put("falling_at_swing", q.fallingAtSwing);
+                out.put("sprinting_at_swing", q.sprintingAtSwing);
+                out.put("on_ground_at_swing", q.onGroundAtSwing);
+            }
+        }
+        return out;
+    }
+
+    private void seqFinish(Seq q, String status, String detail) {
+        q.status = status; q.detail = detail;
+        if (seq == q) seq = null;
+        clearMoveKeys();
+    }
+
+    private void runSeq(Minecraft mc, LocalPlayer p) {
+        Seq q = seq;
+        long now = System.currentTimeMillis();
+        if (now > q.deadlineMs) { seqFinish(q, "failed", "sequence deadline exceeded"); return; }
+        if (q.kind.equals("sneak_taps")) runSneakTaps(q, now);
+        else if (q.kind.equals("crit_attack")) runCrit(mc, p, q, now);
+    }
+
+    private void runSneakTaps(Seq q, long now) {
+        switch (q.phase) {
+            case 0 -> { // tap on
+                kSneak = true; q.curTapOnMs = now;
+                q.phaseUntilMs = now + q.tapMs; q.phase = 1;
+            }
+            case 1 -> { // tap off
+                if (now >= q.phaseUntilMs) {
+                    kSneak = false; q.tapsDone++;
+                    q.tapEvents.add(Json.map("tap", q.tapsDone, "on_ms", q.curTapOnMs,
+                            "off_ms", now, "duration_ms", now - q.curTapOnMs));
+                    if (q.tapsDone >= q.tapsTotal) {
+                        if (q.holdAfterMs > 0) { kSneak = true; q.phaseUntilMs = now + q.holdAfterMs; q.phase = 3; }
+                        else seqFinish(q, "done", q.tapsDone + " sneak tap(s) at " + q.tapMs + " ms on / " + q.gapMs + " ms gap");
+                    } else { q.phaseUntilMs = now + q.gapMs; q.phase = 2; }
+                }
+            }
+            case 2 -> { if (now >= q.phaseUntilMs) q.phase = 0; } // gap -> next tap
+            case 3 -> { // final hold (ledge hold for MV3)
+                if (now >= q.phaseUntilMs) {
+                    kSneak = false;
+                    seqFinish(q, "done", q.tapsDone + " sneak tap(s) then hold " + q.holdAfterMs + " ms");
+                }
+            }
+            default -> seqFinish(q, "failed", "bad sneak phase " + q.phase);
+        }
+    }
+
+    private void runCrit(Minecraft mc, LocalPlayer p, Seq q, long now) {
+        if (mc.gameMode == null || mc.level == null) { seqFinish(q, "failed", "not in world"); return; }
+        LivingEntity target = pickTarget(p, q.match, q.maxDist);
+        if (target == null) { seqFinish(q, "failed", "no matching LivingEntity within max_dist"); return; }
+        q.targetType = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString();
+        try { q.targetName = target.getDisplayName().getString(); } catch (Exception ignored) {}
+        // re-aim every tick at the aim.js point (60% height)
+        lookAt(Json.map("x", target.getX(), "y", target.getY() + target.getBbHeight() * 0.6, "z", target.getZ()));
+        double bbox = bboxDistance(p.getEyePosition(), target.getBoundingBox());
+        if (q.sprintMode) {
+            kSprint = true; kFwd = true;
+            if (bbox <= 4.0 && p.isSprinting()) doSeqSwing(mc, p, q, target, bbox, now);
+            return;
+        }
+        // crit mode: one jump, then swing only while airborne and falling
+        if (!q.jumped) { kJump = true; q.jumped = true; return; }
+        kJump = false;
+        if (!p.onGround()) q.leftGround = true;
+        if (q.leftGround && p.onGround()) { seqFinish(q, "failed", "landed before the falling swing window opened"); return; }
+        double vy = p.getDeltaMovement().y;
+        if (q.leftGround && vy < 0 && bbox <= 4.0) doSeqSwing(mc, p, q, target, bbox, now);
+    }
+
+    private void doSeqSwing(Minecraft mc, LocalPlayer p, Seq q, LivingEntity target, double bbox, long now) {
+        q.swingAtMs = now;
+        q.vyAtSwing = p.getDeltaMovement().y;
+        try { q.fallDistAtSwing = p.fallDistance; } catch (Exception ignored) {}
+        try { q.chargeAtSwing = p.getAttackStrengthScale(0.5f); } catch (Exception ignored) {}
+        q.bboxAtSwing = bbox;
+        q.fallingAtSwing = !p.onGround() && q.vyAtSwing < 0;
+        q.sprintingAtSwing = p.isSprinting();
+        q.onGroundAtSwing = p.onGround();
+        q.hpBefore = target.getHealth();
+        mc.gameMode.attack(p, target);
+        p.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+        String mode = q.sprintMode ? "sprint-knockback" : "crit";
+        seqFinish(q, "done", mode + " swing on " + q.targetType
+                + " falling=" + q.fallingAtSwing + " vy=" + String.format("%.3f", q.vyAtSwing)
+                + " sprinting=" + q.sprintingAtSwing + " charge=" + String.format("%.2f", q.chargeAtSwing));
+    }
+
+    // ================= vehicles & gliding (MV6 / MV7, Dec 11, 2026) =================
+    // MV6: vehicle enter/exit. Enter picks the nearest rideable entity
+    // (name match preferred, same pool discipline as pickTarget), aims at
+    // it and interacts through the game mode exactly like a player's
+    // right-click — the server decides mounting. While riding, the normal
+    // set_keys/move keys steer (vanilla vehicles read the local player's
+    // key input), and get_state surfaces vehicle + is_passenger.
+    // MV7: elytra gliding. glide_start equips an elytra from the inventory
+    // into the chest slot when needed, then calls Player.tryToStartFallFlying
+    // (the same entry the vanilla client uses for the mid-air jump press);
+    // it refuses on the ground, where vanilla would refuse too.
+    // rocket_boost uses a firework rocket from the inventory while fall
+    // flying — vanilla applies the boost to the glider holding it.
+
+    private static boolean isRideableType(String typeId) {
+        return typeId.contains("boat") || typeId.contains("minecart")
+                || typeId.contains("horse") || typeId.contains("donkey")
+                || typeId.contains("mule") || typeId.contains("pig")
+                || typeId.contains("strider") || typeId.contains("camel")
+                || typeId.contains("llama") || typeId.contains("raft");
+    }
+
+    private Map<String, Object> vehicleJson(LocalPlayer p) {
+        Entity veh = p.getVehicle();
+        if (veh == null) return Json.map("is_passenger", false);
+        return Json.map("is_passenger", true,
+                "type", BuiltInRegistries.ENTITY_TYPE.getKey(veh.getType()).toString(),
+                "name", veh.getName().getString(),
+                "uuid", veh.getUUID().toString());
+    }
+
+    private Map<String, Object> enterVehicle(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.gameMode == null || mc.level == null) throw new IllegalStateException("not in world");
+        LocalPlayer p = mc.player;
+        if (p.isPassenger()) return Json.map("entered", true, "note", "already riding", "vehicle", vehicleJson(p));
+        String match = Json.str(params, "name", "").toLowerCase();
+        double maxDist = Json.num(params, "max_dist", 6.0);
+        AABB box = p.getBoundingBox().inflate(maxDist);
+        Vec3 eye = p.getEyePosition();
+        Entity bestNamed = null, bestRideable = null;
+        double bestNamedD = Double.MAX_VALUE, bestRideableD = Double.MAX_VALUE;
+        for (Entity e : mc.level.getEntities(p, box, e -> e != p && e.isAlive())) {
+            String type = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
+            if (!isRideableType(type.toLowerCase())) continue;
+            double d = bboxDistance(eye, e.getBoundingBox());
+            if (d < bestRideableD) { bestRideableD = d; bestRideable = e; }
+            if (nameMatches(e, match) && d < bestNamedD) { bestNamedD = d; bestNamed = e; }
+        }
+        Entity target = (!match.isEmpty()) ? bestNamed : bestRideable;
+        if (target == null) return Json.map("entered", false, "reason",
+                "no rideable vehicle within max_dist" + (match.isEmpty() ? "" : " matching '" + match + "'"));
+        // aim at the vehicle centre, then interact exactly like a right-click on it
+        lookAt(Json.map("x", target.getX(), "y", target.getY() + target.getBbHeight() * 0.5, "z", target.getZ()));
+        EntityHitResult ehr = new EntityHitResult(target, eye);
+        mc.gameMode.interact(p, target, ehr, InteractionHand.MAIN_HAND);
+        p.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+        return Json.map("entered", p.isPassenger(),
+                "interacted", BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString(),
+                "distance", bboxDistance(eye, target.getBoundingBox()),
+                "vehicle", vehicleJson(p),
+                "note", "mount is server-confirmed; if entered=false, re-check get_state (vehicle.is_passenger) after a tick");
+    }
+
+    private Map<String, Object> exitVehicle() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) throw new IllegalStateException("not in world");
+        LocalPlayer p = mc.player;
+        if (!p.isPassenger()) return Json.map("exited", false, "reason", "not riding anything");
+        Map<String, Object> was = vehicleJson(p);
+        p.stopRiding();
+        return Json.map("exited", !p.isPassenger(), "was", was);
+    }
+
+    private Map<String, Object> glideStart(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) throw new IllegalStateException("not in world");
+        LocalPlayer p = mc.player;
+        if (p.isFallFlying()) return Json.map("gliding", true, "note", "already fall flying", "fall_fly_ticks", p.getFallFlyingTicks());
+        // ensure an elytra is on the chest: scan inventory 0-35 + chest slot 38
+        ItemStack chest = p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+        boolean chestIsElytra = !chest.isEmpty()
+                && BuiltInRegistries.ITEM.getKey(chest.getItem()).toString().equals("minecraft:elytra");
+        String equipNote = "elytra already equipped";
+        if (!chestIsElytra) {
+            var inv = p.getInventory();
+            int found = -1;
+            for (int i = 0; i < 36; i++) {
+                ItemStack st = inv.getItem(i);
+                if (!st.isEmpty() && BuiltInRegistries.ITEM.getKey(st.getItem()).toString().equals("minecraft:elytra")) { found = i; break; }
+            }
+            if (found < 0) return Json.map("gliding", false, "reason", "no elytra equipped or in inventory");
+            swapSlots(Json.map("a", found, "b", 38));
+            equipNote = "elytra swapped from inventory slot " + found + " into chest slot";
+        }
+        if (p.onGround()) return Json.map("gliding", false, "reason",
+                "on the ground — vanilla only starts a glide mid-air; jump/fall first, then glide_start", "equip", equipNote);
+        boolean started = p.tryToStartFallFlying();
+        return Json.map("gliding", p.isFallFlying(), "started", started, "equip", equipNote,
+                "fall_fly_ticks", p.getFallFlyingTicks());
+    }
+
+    private Map<String, Object> glideStop() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) throw new IllegalStateException("not in world");
+        LocalPlayer p = mc.player;
+        if (!p.isFallFlying()) return Json.map("gliding", false, "note", "was not fall flying");
+        p.stopFallFlying();
+        return Json.map("gliding", p.isFallFlying(), "note", "stopFallFlying called; landing also ends a glide");
+    }
+
+    private Map<String, Object> rocketBoost(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.gameMode == null) throw new IllegalStateException("not in world");
+        LocalPlayer p = mc.player;
+        if (!p.isFallFlying()) return Json.map("boosted", false, "reason", "not fall flying — a rocket only boosts a glider (glide_start first)");
+        // put a firework rocket in hand (equip scans inventory, swaps if needed)
+        Map<String, Object> eq = equip(Json.map("item", "firework_rocket"));
+        if (!Boolean.TRUE.equals(eq.get("equipped"))) return Json.map("boosted", false, "reason", "no firework rocket in inventory", "equip", eq);
+        Vec3 v0 = p.getDeltaMovement();
+        double speedBefore = v0.length();
+        Map<String, Object> use = clickAction(Json.map("mode", "once"), false);
+        Vec3 v1 = p.getDeltaMovement();
+        return Json.map("boosted", true, "use", use,
+                "speed_before", speedBefore, "speed_after", v1.length(),
+                "note", "boost applies over the following ticks server-side; compare get_state velocity on the next read");
     }
 
     // Direct entity attack — the aim.js route (rebuilt Dec 8, 2026,
@@ -898,6 +1343,254 @@ public class BodyCore {
                 "item", itemJson(inv.getSelectedItem(), selected));
     }
 
+    // ---- G3 inventory manipulation (INV4/INV5) ----
+    // Player-inventory index -> InventoryMenu slot index.
+    // Inventory: 0-8 hotbar, 9-35 main, 36 feet, 37 legs, 38 chest, 39 head, 40 offhand.
+    // InventoryMenu: 0 craft result, 1-4 craft grid, 5 head, 6 chest, 7 legs, 8 feet,
+    // 9-35 main, 36-44 hotbar, 45 offhand.
+    private static int invToMenuSlot(int inv) {
+        if (inv >= 0 && inv <= 8) return 36 + inv;
+        if (inv >= 9 && inv <= 35) return inv;
+        if (inv >= 36 && inv <= 39) return 44 - inv; // 36 feet->8, 37 legs->7, 38 chest->6, 39 head->5
+        if (inv == 40) return 45;
+        throw new IllegalArgumentException("inventory slot must be 0-40: " + inv);
+    }
+
+    private void requireNoContainer(Minecraft mc, String op) {
+        if (mc.player == null || mc.gameMode == null) throw new IllegalStateException("not in world");
+        var menu = mc.player.containerMenu;
+        if (menu != null && menu != mc.player.inventoryMenu)
+            throw new IllegalStateException(op + " needs the player inventory; close the open container first (close_screen)");
+    }
+
+    /**
+     * GUI3: full container click types. click_type values (button semantics are
+     * vanilla ContainerInput): pickup (button 0=left, 1=right), shift (QUICK_MOVE),
+     * swap (button = hotbar index 0-8 or 40 for offhand), clone (middle, creative),
+     * throw (button 0=one item, 1=whole stack), double (PICKUP_ALL),
+     * drag (QUICK_CRAFT over "slots": drag_mode even|one|clone, encoded
+     * button = header | (type<<2), header 0=start/-999, 1=add/slot, 2=end/-999).
+     * Default (no click_type) preserves the original PICKUP behaviour.
+     */
+    private Map<String, Object> clickSlot(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.gameMode == null) throw new IllegalStateException("not in world");
+        var menu = mc.player.containerMenu;
+        if (menu == null || menu == mc.player.inventoryMenu) throw new IllegalStateException("no container open");
+        String type = Json.str(params, "click_type", "pickup").toLowerCase();
+        int button = (int) Json.num(params, "button", 0);
+        if (type.equals("drag")) {
+            Object raw = params.get("slots");
+            if (!(raw instanceof java.util.List<?> slots) || slots.isEmpty())
+                throw new IllegalArgumentException("drag needs a non-empty slots array");
+            String mode = Json.str(params, "drag_mode", "even").toLowerCase();
+            int dtype = switch (mode) { case "even" -> 0; case "one" -> 1; case "clone" -> 2;
+                default -> throw new IllegalArgumentException("drag_mode must be even|one|clone"); };
+            mc.gameMode.handleContainerInput(menu.containerId, -999, dtype << 2, ContainerInput.QUICK_CRAFT, mc.player);
+            for (Object o : slots) {
+                int s = ((Number) o).intValue();
+                if (s < 0 || s >= menu.slots.size()) throw new IllegalArgumentException("slot out of range: " + s);
+                mc.gameMode.handleContainerInput(menu.containerId, s, 1 | (dtype << 2), ContainerInput.QUICK_CRAFT, mc.player);
+            }
+            mc.gameMode.handleContainerInput(menu.containerId, -999, 2 | (dtype << 2), ContainerInput.QUICK_CRAFT, mc.player);
+            return Json.map("clicked", true, "click_type", "drag", "drag_mode", mode, "slots", slots.size());
+        }
+        int slot = (int) Json.num(params, "slot", -1);
+        if (slot < 0 || slot >= menu.slots.size()) throw new IllegalArgumentException("slot out of range: " + slot);
+        ContainerInput input = switch (type) {
+            case "pickup", "left" -> { button = 0; yield ContainerInput.PICKUP; }
+            case "right" -> { button = 1; yield ContainerInput.PICKUP; }
+            case "shift", "quick_move" -> ContainerInput.QUICK_MOVE;
+            case "swap" -> {
+                if (!((button >= 0 && button <= 8) || button == 40))
+                    throw new IllegalArgumentException("swap button must be a hotbar index 0-8 or 40 (offhand)");
+                yield ContainerInput.SWAP;
+            }
+            case "clone", "middle" -> { button = 2; yield ContainerInput.CLONE; }
+            case "throw", "throw_one" -> { button = 0; yield ContainerInput.THROW; }
+            case "throw_stack" -> { button = 1; yield ContainerInput.THROW; }
+            case "double", "pickup_all" -> { button = 0; yield ContainerInput.PICKUP_ALL; }
+            default -> throw new IllegalArgumentException("unknown click_type: " + type);
+        };
+        mc.gameMode.handleContainerInput(menu.containerId, slot, button, input, mc.player);
+        return Json.map("clicked", slot, "click_type", type, "input", input.name(), "button", button,
+                "carried", itemJson(menu.getCarried(), -1));
+    }
+
+    /** INV4: swap the contents of two player-inventory slots (indices 0-40, see invToMenuSlot). */
+    private Map<String, Object> swapSlots(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        requireNoContainer(mc, "swap_slots");
+        int a = (int) Json.num(params, "a", -1);
+        int b = (int) Json.num(params, "b", -1);
+        if (a == b) throw new IllegalArgumentException("swap_slots needs two different slots");
+        int ma = invToMenuSlot(a), mb = invToMenuSlot(b);
+        var menu = mc.player.inventoryMenu;
+        var inv = mc.player.getInventory();
+        // General swap via 3 PICKUP clicks on the inventory menu (works for any
+        // pair incl. armor/offhand, unlike ContainerInput.SWAP which only
+        // targets a hotbar button): pick up a, place onto b, place remainder on a.
+        mc.gameMode.handleContainerInput(menu.containerId, ma, 0, ContainerInput.PICKUP, mc.player);
+        mc.gameMode.handleContainerInput(menu.containerId, mb, 0, ContainerInput.PICKUP, mc.player);
+        mc.gameMode.handleContainerInput(menu.containerId, ma, 0, ContainerInput.PICKUP, mc.player);
+        return Json.map("swapped", true, "a", a, "b", b,
+                "a_item", itemJson(inv.getItem(a), a), "b_item", itemJson(inv.getItem(b), b));
+    }
+
+    /** INV5: drop items from a player-inventory slot (index 0-40). all=true drops the whole stack. */
+    private Map<String, Object> dropItem(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        requireNoContainer(mc, "drop_item");
+        int slot = (int) Json.num(params, "slot", -1);
+        int mslot = invToMenuSlot(slot);
+        boolean all = Json.bool(params, "all", false);
+        var inv = mc.player.getInventory();
+        ItemStack before = inv.getItem(slot);
+        if (before.isEmpty()) return Json.map("dropped", false, "reason", "slot empty", "slot", slot);
+        Map<String, Object> droppedItem = itemJson(before.copy(), slot);
+        var menu = mc.player.inventoryMenu;
+        mc.gameMode.handleContainerInput(menu.containerId, mslot, all ? 1 : 0, ContainerInput.THROW, mc.player);
+        return Json.map("dropped", true, "slot", slot, "all", all, "item", droppedItem,
+                "remaining", itemJson(inv.getItem(slot), slot));
+    }
+
+    // ---- G4 offhand + placement (CB6 / BK3 / BK2, Dec 11, 2026) ----
+
+    /** CB6: swap the main-hand (selected hotbar) stack with the offhand stack.
+     *  Uses the vanilla ContainerInput.SWAP with button 40 (offhand) on the
+     *  selected hotbar slot of the inventory menu — the same packet a player's
+     *  swap-hands key produces. No container may be open. */
+    private Map<String, Object> swapHands(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        requireNoContainer(mc, "swap_hands");
+        LocalPlayer p = mc.player;
+        var inv = p.getInventory();
+        int selected = inv.getSelectedSlot();
+        ItemStack mainBefore = inv.getSelectedItem().copy();
+        ItemStack offBefore = p.getOffhandItem().copy();
+        var menu = p.inventoryMenu;
+        mc.gameMode.handleContainerInput(menu.containerId, invToMenuSlot(selected), 40, ContainerInput.SWAP, p);
+        return Json.map("swapped", true, "selected_slot", selected,
+                "main_hand", itemJson(inv.getSelectedItem(), selected),
+                "offhand", itemJson(p.getOffhandItem(), 40),
+                "was_main", itemJson(mainBefore, selected),
+                "was_offhand", itemJson(offBefore, 40));
+    }
+
+    /** BK3: pick block. Resolves the target block (explicit x/y/z, else the
+     *  crosshair block), finds its item in the inventory and selects it:
+     *  hotbar items are selected, main-inventory items are swapped into the
+     *  selected hotbar slot (same route as equip). In creative, when the item
+     *  is not carried, vanilla pick behaviour is mirrored via addAndPickItem.
+     *  In survival an uncarried block returns picked:false (no item is created). */
+    private Map<String, Object> pickBlock(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || mc.gameMode == null) throw new IllegalStateException("not in world");
+        LocalPlayer p = mc.player;
+        BlockPos pos;
+        if (params.containsKey("x") && params.containsKey("y") && params.containsKey("z")) {
+            pos = new BlockPos((int) Json.num(params, "x", 0), (int) Json.num(params, "y", 0), (int) Json.num(params, "z", 0));
+        } else if (mc.hitResult instanceof BlockHitResult bhr) {
+            pos = bhr.getBlockPos();
+        } else {
+            return Json.map("picked", false, "reason", "no x/y/z given and crosshair is not on a block");
+        }
+        BlockState state = mc.level.getBlockState(pos);
+        if (state.isAir()) return Json.map("picked", false, "reason", "target is air", "pos", posJson(pos));
+        ItemStack template = new ItemStack(state.getBlock());
+        if (template.isEmpty()) return Json.map("picked", false, "reason", "block has no item form", "pos", posJson(pos),
+                "block", BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString());
+        var inv = p.getInventory();
+        int found = inv.findSlotMatchingItem(template);
+        String blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
+        if (found < 0) {
+            boolean creative = String.valueOf(mc.gameMode.getPlayerMode()).equalsIgnoreCase("CREATIVE");
+            if (!creative) return Json.map("picked", false, "reason", "block item not in inventory (survival)", "pos", posJson(pos), "block", blockId);
+            inv.addAndPickItem(template.copy());
+            return Json.map("picked", true, "mode", "creative_add", "pos", posJson(pos), "block", blockId,
+                    "slot", inv.getSelectedSlot(), "item", itemJson(inv.getSelectedItem(), inv.getSelectedSlot()));
+        }
+        if (found == inv.getSelectedSlot())
+            return Json.map("picked", true, "mode", "already_selected", "pos", posJson(pos), "block", blockId,
+                    "slot", found, "item", itemJson(inv.getSelectedItem(), found));
+        if (found < 9) {
+            inv.setSelectedSlot(found);
+            return Json.map("picked", true, "mode", "selected_hotbar", "pos", posJson(pos), "block", blockId,
+                    "slot", found, "item", itemJson(inv.getSelectedItem(), found));
+        }
+        if (found == 40) { // offhand: swap it into the main hand first
+            swapHands(Json.map());
+            return Json.map("picked", true, "mode", "offhand_swapped_to_main", "pos", posJson(pos), "block", blockId,
+                    "slot", inv.getSelectedSlot(), "item", itemJson(inv.getSelectedItem(), inv.getSelectedSlot()));
+        }
+        int selected = inv.getSelectedSlot();
+        mc.gameMode.handleContainerInput(p.inventoryMenu.containerId, found, selected, ContainerInput.SWAP, p);
+        return Json.map("picked", true, "mode", "swapped_into_hotbar", "pos", posJson(pos), "block", blockId,
+                "slot", found, "item", itemJson(inv.getSelectedItem(), selected));
+    }
+
+    private static Map<String, Object> posJson(BlockPos pos) {
+        return Json.map("x", pos.getX(), "y", pos.getY(), "z", pos.getZ());
+    }
+
+    /** BK2: place the held block with an explicit face + facing choice.
+     *  Target is a block position (explicit x/y/z, else the crosshair block);
+     *  face (up/down/north/south/east/west, default: crosshair face or up)
+     *  chooses which side of the target the held block is placed against;
+     *  facing (north/south/east/west) optionally turns the player first so
+     *  directional blocks (stairs, logs, furnaces...) orient that way.
+     *  hand: main (default) or offhand. Placement goes through the game mode's
+     *  useItemOn with a constructed BlockHitResult on the chosen face centre,
+     *  exactly the packet a player right-click on that face produces; the
+     *  server decides success (reach/protection rules are server-side). */
+    private Map<String, Object> placeBlock(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || mc.gameMode == null) throw new IllegalStateException("not in world");
+        LocalPlayer p = mc.player;
+        BlockPos pos; Direction face = null;
+        if (params.containsKey("x") && params.containsKey("y") && params.containsKey("z")) {
+            pos = new BlockPos((int) Json.num(params, "x", 0), (int) Json.num(params, "y", 0), (int) Json.num(params, "z", 0));
+        } else if (mc.hitResult instanceof BlockHitResult bhr) {
+            pos = bhr.getBlockPos(); face = bhr.getDirection();
+        } else {
+            return Json.map("placed", false, "reason", "no x/y/z given and crosshair is not on a block");
+        }
+        String faceName = Json.str(params, "face", "").toLowerCase();
+        if (!faceName.isEmpty()) {
+            face = Direction.byName(faceName);
+            if (face == null) throw new IllegalArgumentException("face must be up|down|north|south|east|west: " + faceName);
+        }
+        if (face == null) face = Direction.UP;
+        String facingName = Json.str(params, "facing", "").toLowerCase();
+        if (!facingName.isEmpty()) {
+            Direction facing = Direction.byName(facingName);
+            if (facing == null || facing.getAxis() == Direction.Axis.Y)
+                throw new IllegalArgumentException("facing must be north|south|east|west: " + facingName);
+            // turn the player to that yaw before placing so directional blocks orient
+            look(Json.map("yaw", (double) facing.toYRot(), "pitch", (double) p.getXRot()));
+        }
+        String handName = Json.str(params, "hand", "main").toLowerCase();
+        InteractionHand hand = handName.equals("offhand") || handName.equals("off_hand")
+                ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        ItemStack held = p.getItemInHand(hand);
+        if (held.isEmpty()) return Json.map("placed", false, "reason", "hand is empty", "hand", handName,
+                "pos", posJson(pos), "face", face.getName());
+        Vec3 hitVec = Vec3.atCenterOf(pos).add(face.getUnitVec3().scale(0.5));
+        double dist = p.getEyePosition().distanceTo(hitVec);
+        if (dist > 6.0) return Json.map("placed", false, "reason", "target face out of reach (>6 blocks)", "distance", dist,
+                "pos", posJson(pos), "face", face.getName());
+        BlockHitResult bhr = new BlockHitResult(hitVec, face, pos, false);
+        var result = mc.gameMode.useItemOn(p, hand, bhr);
+        p.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+        BlockPos placedPos = pos.relative(face);
+        return Json.map("placed", true, "result", String.valueOf(result),
+                "pos", posJson(pos), "face", face.getName(),
+                "placed_pos", posJson(placedPos),
+                "facing", facingName.isEmpty() ? null : facingName,
+                "hand", handName, "item", itemJson(held.copy(), -1),
+                "note", "placed=true means useItemOn was issued on the chosen face; verify the block at placed_pos via get_state crosshair/look or a re-read — server rules decide the final state");
+    }
+
     private Map<String, Object> sendText(Map<String, Object> params, boolean command) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) throw new IllegalStateException("not in world");
@@ -938,10 +1631,28 @@ public class BodyCore {
 
     private Map<String, Object> itemJson(ItemStack s, int slot) {
         if (s == null || s.isEmpty()) return Json.map("slot", slot, "empty", true);
+        // INV1 completion: lore lines (DataComponents.LORE), plain-text per line.
+        List<Object> lore = new ArrayList<>();
+        try {
+            var loreComp = s.get(net.minecraft.core.component.DataComponents.LORE);
+            if (loreComp != null) for (Component line : loreComp.lines()) lore.add(line.getString());
+        } catch (Exception ignored) {}
         return Json.map("slot", slot, "empty", false,
                 "id", BuiltInRegistries.ITEM.getKey(s.getItem()).toString(),
                 "count", s.getCount(),
-                "name", s.getHoverName().getString());
+                "name", s.getHoverName().getString(),
+                "lore", lore);
+    }
+
+    private static String invSection(int i) {
+        if (i >= 0 && i <= 8) return "hotbar";
+        if (i >= 9 && i <= 35) return "main";
+        return switch (i) {
+            case 36 -> "armor_feet"; case 37 -> "armor_legs";
+            case 38 -> "armor_chest"; case 39 -> "armor_head";
+            case 40 -> "offhand";
+            default -> "other";
+        };
     }
 
     private Map<String, Object> buildState(Map<String, Object> params) {
@@ -963,10 +1674,44 @@ public class BodyCore {
         out.put("absorption", p.getAbsorptionAmount());
         out.put("hunger", p.getFoodData().getFoodLevel());
         out.put("saturation", p.getFoodData().getSaturationLevel());
+        // ST2 status-effects read (G5, Dec 11, 2026): every active effect
+        // with amplifier and remaining duration, on every get_state.
+        try {
+            List<Object> effs = new ArrayList<>();
+            for (var inst : p.getActiveEffects()) {
+                String id = "?";
+                try { id = String.valueOf(BuiltInRegistries.MOB_EFFECT.getKey(inst.getEffect().value())); } catch (Exception ignored) {}
+                effs.add(Json.map("id", id, "amplifier", inst.getAmplifier(), "level", inst.getAmplifier() + 1,
+                        "duration_ticks", inst.getDuration(), "infinite", inst.isInfiniteDuration(),
+                        "visible", inst.isVisible()));
+            }
+            out.put("effects", effs);
+        } catch (Exception ignored) { out.put("effects", new ArrayList<>()); }
         out.put("xp_level", p.experienceLevel);
         out.put("xp_progress", p.experienceProgress);
         out.put("on_ground", p.onGround());
         out.put("sprinting", p.isSprinting());
+        // G8 state (Dec 11, 2026): sneak + fall readback for tap/crit proofs.
+        try { out.put("sneaking", p.isShiftKeyDown()); } catch (Exception ignored) {}
+        try { out.put("fall_distance", p.fallDistance); } catch (Exception ignored) {}
+        try { out.put("velocity", Json.map("x", p.getDeltaMovement().x, "y", p.getDeltaMovement().y, "z", p.getDeltaMovement().z)); } catch (Exception ignored) {}
+        // MV6/MV7 state (Dec 11, 2026): vehicle + gliding surfaced every read.
+        out.put("is_passenger", p.isPassenger());
+        out.put("fall_flying", p.isFallFlying());
+        out.put("fall_fly_ticks", p.getFallFlyingTicks());
+        try {
+            Entity veh = p.getVehicle();
+            out.put("vehicle", veh == null ? null : Json.map(
+                    "type", BuiltInRegistries.ENTITY_TYPE.getKey(veh.getType()).toString(),
+                    "name", veh.getName().getString(),
+                    "uuid", veh.getUUID().toString(),
+                    "pos", Json.map("x", veh.getX(), "y", veh.getY(), "z", veh.getZ())));
+        } catch (Exception ignored) { out.put("vehicle", null); }
+        try {
+            ItemStack chest = p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+            out.put("elytra_equipped", !chest.isEmpty()
+                    && BuiltInRegistries.ITEM.getKey(chest.getItem()).toString().equals("minecraft:elytra"));
+        } catch (Exception ignored) {}
         try { out.put("gamemode", String.valueOf(mc.gameMode.getPlayerMode())); } catch (Exception ignored) {}
         try { out.put("dimension", mc.level.dimension().identifier().toString()); } catch (Exception e) { out.put("dimension", String.valueOf(mc.level.dimension())); }
         out.put("day_time", mc.level.getDefaultClockTime());
@@ -977,9 +1722,21 @@ public class BodyCore {
         List<Object> items = new ArrayList<>();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack s = inv.getItem(i);
-            if (!s.isEmpty()) items.add(itemJson(s, i));
+            if (!s.isEmpty()) {
+                Map<String, Object> ij = itemJson(s, i);
+                ij.put("section", invSection(i));
+                items.add(ij);
+            }
         }
         out.put("inventory", items);
+        // INV1 completion: armor slots enumerated separately by piece.
+        try {
+            out.put("armor", Json.map(
+                    "head", itemJson(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD), 39),
+                    "chest", itemJson(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST), 38),
+                    "legs", itemJson(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS), 37),
+                    "feet", itemJson(p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET), 36)));
+        } catch (Exception ignored) {}
         try {
             var menu = p.containerMenu;
             if (menu != null && menu != p.inventoryMenu) {
@@ -1017,6 +1774,8 @@ public class BodyCore {
         // crosshair target
         out.put("target", targetJson(mc));
         out.put("chat_tail", chatTail((int) Json.num(params, "chat_lines", 20)));
+        // G2 HUD text reads (VIS3/VIS4/VIS5): boss bars, titles, scoreboard, tab list.
+        out.put("hud", hudTextJson(mc));
         return out;
     }
 
@@ -1066,6 +1825,167 @@ public class BodyCore {
             out.add("<chat unavailable: " + e.getClass().getSimpleName() + ">");
         }
         return out;
+    }
+
+    // ================= HUD text reads (G2: VIS3 boss bars, VIS4 titles/action bar, VIS5 scoreboard/tab) =================
+
+    private static Object reflectField(Object target, String name) throws Exception {
+        Class<?> c = target.getClass();
+        while (c != null) {
+            try {
+                Field f = c.getDeclaredField(name);
+                f.setAccessible(true);
+                return f.get(target);
+            } catch (NoSuchFieldException e) {
+                c = c.getSuperclass();
+            }
+        }
+        throw new NoSuchFieldException(name);
+    }
+
+    private static String compStr(Component c) {
+        return c == null ? null : c.getString();
+    }
+
+    /**
+     * HUD text state, read the way a player sees it: active boss bars (from the
+     * boss overlay's live event map), the current title/subtitle and action-bar
+     * (overlay) message with their remaining display ticks, every scoreboard
+     * display slot that carries an objective (sidebar included) with its top
+     * entries in display order, and the tab list (header/footer + listed
+     * players with latency/game mode/team). Each section degrades to an
+     * "unavailable" note instead of failing the whole state read.
+     */
+    private Map<String, Object> hudTextJson(Minecraft mc) {
+        Map<String, Object> hud = new LinkedHashMap<>();
+        Object hudObj = null;
+        try { hudObj = mc.gui.hud; } catch (Exception ignored) {}
+        if (hudObj == null) {
+            hud.put("unavailable", "no hud");
+            return hud;
+        }
+
+        // VIS3: boss bars
+        try {
+            Object overlay = reflectField(hudObj, "bossOverlay");
+            @SuppressWarnings("unchecked")
+            Map<UUID, ?> events = (Map<UUID, ?>) reflectField(overlay, "events");
+            List<Object> bars = new ArrayList<>();
+            if (events != null) {
+                for (Object ev : events.values()) {
+                    net.minecraft.world.BossEvent be = (net.minecraft.world.BossEvent) ev;
+                    bars.add(Json.map(
+                            "id", be.getId().toString(),
+                            "name", be.getName().getString(),
+                            "progress", be.getProgress(),
+                            "color", String.valueOf(be.getColor()),
+                            "overlay", String.valueOf(be.getOverlay()),
+                            "darken_screen", be.shouldDarkenScreen(),
+                            "boss_music", be.shouldPlayBossMusic(),
+                            "world_fog", be.shouldCreateWorldFog()));
+                }
+            }
+            hud.put("boss_bars", bars);
+        } catch (Exception e) {
+            hud.put("boss_bars_unavailable", e.getClass().getSimpleName());
+        }
+
+        // VIS4: title / subtitle / action bar
+        try {
+            Component title = (Component) reflectField(hudObj, "title");
+            Component subtitle = (Component) reflectField(hudObj, "subtitle");
+            int titleTime = ((Number) reflectField(hudObj, "titleTime")).intValue();
+            Component actionBar = (Component) reflectField(hudObj, "overlayMessageString");
+            int actionBarTime = ((Number) reflectField(hudObj, "overlayMessageTime")).intValue();
+            hud.put("titles", Json.map(
+                    "title", compStr(title),
+                    "subtitle", compStr(subtitle),
+                    "title_time_ticks", titleTime,
+                    "action_bar", compStr(actionBar),
+                    "action_bar_time_ticks", actionBarTime));
+        } catch (Exception e) {
+            hud.put("titles_unavailable", e.getClass().getSimpleName());
+        }
+
+        // VIS5a: scoreboard display slots (sidebar / list / below_name / team sidebars)
+        try {
+            var scoreboard = mc.level.getScoreboard();
+            Map<String, Object> slots = new LinkedHashMap<>();
+            for (net.minecraft.world.scores.DisplaySlot slot
+                    : net.minecraft.world.scores.DisplaySlot.values()) {
+                var objective = scoreboard.getDisplayObjective(slot);
+                if (objective == null) continue;
+                List<net.minecraft.world.scores.PlayerScoreEntry> entries =
+                        new ArrayList<>(scoreboard.listPlayerScores(objective));
+                entries.removeIf(net.minecraft.world.scores.PlayerScoreEntry::isHidden);
+                entries.sort((a, b) -> Integer.compare(b.value(), a.value()));
+                int total = entries.size();
+                if (entries.size() > 15) entries = entries.subList(0, 15); // vanilla sidebar shows top 15
+                List<Object> rows = new ArrayList<>();
+                for (var e : entries) {
+                    String display = null;
+                    try {
+                        Component d = e.display() != null ? e.display()
+                                : e.formatValue(objective.numberFormatOrDefault(
+                                        net.minecraft.network.chat.numbers.BlankFormat.INSTANCE));
+                        display = compStr(d);
+                    } catch (Exception ignored) {}
+                    rows.add(Json.map("owner", e.owner(), "value", e.value(), "display", display));
+                }
+                slots.put(slot.getSerializedName(), Json.map(
+                        "objective", objective.getName(),
+                        "display_name", objective.getDisplayName().getString(),
+                        "render_type", String.valueOf(objective.getRenderType()),
+                        "entry_count", total,
+                        "entries", rows));
+            }
+            hud.put("scoreboard", slots);
+        } catch (Exception e) {
+            hud.put("scoreboard_unavailable", e.getClass().getSimpleName());
+        }
+
+        // VIS5b: tab list (header/footer + listed players)
+        try {
+            Object tabList = reflectField(hudObj, "tabList");
+            Map<String, Object> tab = new LinkedHashMap<>();
+            tab.put("header", compStr((Component) reflectField(tabList, "header")));
+            tab.put("footer", compStr((Component) reflectField(tabList, "footer")));
+            List<Object> players = new ArrayList<>();
+            Object conn = mc.player == null ? null : mc.player.connection;
+            if (conn != null) {
+                @SuppressWarnings("unchecked")
+                java.util.Set<?> listed = (java.util.Set<?>) reflectField(conn, "listedPlayers");
+                List<net.minecraft.client.multiplayer.PlayerInfo> infos = new ArrayList<>();
+                if (listed != null) {
+                    for (Object o : listed) {
+                        if (o instanceof net.minecraft.client.multiplayer.PlayerInfo pi) infos.add(pi);
+                    }
+                }
+                infos.sort((a, b) -> {
+                    int c = Integer.compare(a.getTabListOrder(), b.getTabListOrder());
+                    return c != 0 ? c : a.getProfile().name().compareToIgnoreCase(b.getProfile().name());
+                });
+                for (var pi : infos) {
+                    String team = null;
+                    try {
+                        var t = pi.getTeam();
+                        if (t != null) team = t.getName();
+                    } catch (Exception ignored) {}
+                    players.add(Json.map(
+                            "name", pi.getProfile().name(),
+                            "uuid", pi.getProfile().id().toString(),
+                            "display_name", compStr(pi.getTabListDisplayName()),
+                            "latency_ms", pi.getLatency(),
+                            "gamemode", String.valueOf(pi.getGameMode()),
+                            "team", team));
+                }
+            }
+            tab.put("players", players);
+            hud.put("tab_list", tab);
+        } catch (Exception e) {
+            hud.put("tab_list_unavailable", e.getClass().getSimpleName());
+        }
+        return hud;
     }
 
     // ================= vision =================
