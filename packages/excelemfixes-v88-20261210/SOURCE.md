@@ -31,6 +31,8 @@ All parts are Mike's own work (ExcelEMFixes is a WRV plugin built
 against the EliteMobs API; no upstream source is included beyond
 API usage).
 
-Publication claim: PENDING (filled by amend after the draft PR is
-opened; duplicate check run via gh pr list search for
-excelemfixes-v88 before any push)
+Publication claim: DEPOSITED Dec 10, 2026 â€” branch
+record/excelemfixes-v88-20261210, draft PR #377:
+https://github.com/ElMikeExcel/wrv-plugins/pull/377
+(duplicate check run via gh pr list search for excelemfixes-v88
+before any push: no prior v88 PR existed)
