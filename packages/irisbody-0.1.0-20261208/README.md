@@ -37,7 +37,13 @@ Two pieces that together give Iris a body in Minecraft:
   swapping one out of the main inventory), swap the contents of any two
   inventory slots (`swap_slots`, slots 0-40 including armor and the
   offhand; no container may be open), drop one item or a whole stack
-  from an inventory slot (`drop_item`), mount and dismount vehicles
+  from an inventory slot (`drop_item`), click slots inside an open
+  container menu (`click_slot` — see the GUI section below), press a
+  labelled button on an open GUI/dialog screen (`press_button`), close
+  an open GUI screen (`close_screen`), swap the main-hand and offhand
+  stacks (`swap_hands`), pick the item for a target block into the
+  hand (`pick_block`), place the held block against a chosen face
+  with a chosen facing (`place_block`), mount and dismount vehicles
   (`enter_vehicle` / `exit_vehicle`), glide on an elytra
   (`glide_start` / `glide_stop`) and boost a glide with a firework
   rocket (`rocket_boost`), send an allowlisted command, disconnect.
@@ -78,6 +84,184 @@ Two pieces that together give Iris a body in Minecraft:
   (see the MV6/MV7 evidence for FO-DROP-1796998384871); the in-game
   staging proof (mount, glide, rocket boost with the body client)
   is a separate session leg, still owed.
+
+## Respawn, status effects, and the event stream (G5, Dec 11, 2026)
+
+- **Respawn — `respawn` (LF3).** Respawns the body, but only when it
+  is actually dead or the death screen is open. If the body is alive
+  or not in a world it does nothing and returns `respawned: false`
+  with a reason (`player is alive` / `not in world`). A successful
+  call records a `respawn_requested` event (with `was_dead_screen`)
+  in the event stream, and the body's return to life is itself
+  recorded as a `respawn` event.
+- **Status effects in `get_state` (ST2).** Every `get_state` now
+  carries an `effects` list: one entry per active status effect
+  with `id`, `amplifier`, `level` (= amplifier + 1),
+  `duration_ticks` (remaining), `infinite`, and `visible`. No
+  effects active = an empty list. This is a read only — it never
+  adds, removes, or changes an effect.
+- **Event stream — `get_events` (LF2/VIS7).** The body keeps a
+  bounded ring of the last 120 things it observed, sampled each
+  tick: `damage` and `heal` (health before/after and amount),
+  `death`, `respawn`, `respawn_requested`, `screen` (a menu/GUI
+  opening, closing, or changing, with `from`/`to`), and `effects`
+  diffs (`added` / `removed` / `active`, keyed as `id:amplifier`).
+  Call `get_events` with `since_seq` to poll only new events,
+  `limit` to cap the batch (default 50, newest kept), and
+  `clear: true` to drain the ring; the reply also carries
+  `latest_seq`. Every event carries `seq`, `at_ms`, and
+  `detail.frame_age_ms`, so `get_frame(age_ms=frame_age_ms)`
+  fetches the frame from near when the event happened.
+- **Sound events (VIS6).** Played sounds are recorded in the same
+  ring as `sound` events — `id`, `source`, `volume`, `pitch`,
+  position (`x`/`y`/`z`), and `looping` — via a sound listener the
+  body registers once with the game's sound manager. Silent sounds
+  (volume 0) are skipped.
+- **What does it cost / require?** Nothing extra: no items, no
+  server change, no new permissions. The ring is in memory only
+  (120 events, oldest dropped first) and sounds/effects are read
+  from the client the body is already running in.
+- **How do I turn it off?** There is no separate switch: the event
+  ring and effects read are passive observation inside the body,
+  and they stop when the body stops (`disconnect`, or removing the
+  mod — see "How do I turn it off?" below). `respawn` only acts
+  when called while the body is dead.
+- **What stays unchanged?** Respawning is the ordinary vanilla
+  respawn a player triggers from the death screen; observation
+  changes no game state, and nothing about movement, combat, or
+  the server changes.
+- **Proven?** Yes — both ways. The code is built and verified in
+  the jar and sidecar (G5 build jar sha256
+  `63b08c0b35274a327ac1a4f6fc243a75f9f288ea6d9fe29e3706589cd0aee18d`,
+  build/ copy byte-identical to the client/mods/ copy at
+  verification; compiled-class string audit confirms the respawn,
+  effects, and event-stream surface — see the G5 evidence for
+  FO-DROP-1797000592184). And the live session proof has now run
+  (FO-DROP-1797006667711-1, Dec 11, 2026): **all 6 legs PASS** on
+  that same jar `63b08c0b…` — ST2 effects read (speed amplifier 1 /
+  level 2 / 1140 ticks after a console effect give), damage event
+  (fall, health 20 → 0), death event, screen event (to
+  "You Died!"), the respawn tool (`respawned: true`,
+  `was_dead_screen: true`, health 20 after, with
+  `respawn_requested` + `respawn` events), and a sound event
+  (`minecraft:entity.player.levelup`, source MASTER). Full record:
+  the G5 live-proof evidence write-up for FO-DROP-1797008446457.
+  Two staging facts the proof established:
+  - **Sound events need `ALSOFT_DRIVERS=null` at client launch on
+    this headless VM.** The default launch fails to open an OpenAL
+    device ("Error starting SoundSystem. Turning off sounds &
+    music"), no sounds play, and the VIS6 listener never fires.
+    With `ALSOFT_DRIVERS=null`, OpenAL initialises on "No Output",
+    the sound engine starts, and sound events are recorded.
+  - **BodyProof staging state is CREATIVE / invulnerable**, so a
+    damage proof needs a temporary gamemode switch to survival
+    for the damage leg, with creative restored afterwards.
+
+## Offhand and block placement (G4, Dec 11, 2026)
+
+- **Swap hands — `swap_hands` (CB6).** Swaps the selected hotbar
+  (main-hand) stack with the offhand stack — the vanilla swap-hands
+  action. No container may be open. It runs through the container
+  SWAP route against offhand slot 40 (the same route `swap_slots`
+  already uses), not a raw swap packet, and returns both hands
+  before and after (`was_main` / `was_offhand`, plus the new
+  `main_hand` / `offhand`).
+- **Pick block — `pick_block` (BK3).** Selects the item for a target
+  block: pass `x`/`y`/`z`, or omit them to use the block the
+  crosshair is on. A hotbar item is selected; a main-inventory item
+  is swapped into the selected hotbar slot; an offhand item is
+  swapped into the main hand first. In creative, an item the body
+  is not carrying is added and picked, mirroring vanilla pick
+  block; in survival an uncarried block returns `picked: false` —
+  no item is created. Air, or a block with no item form, also
+  returns `picked: false` with a reason.
+- **Place block — `place_block` (BK2).** Places the held block
+  against a chosen side of a target block: pass `x`/`y`/`z`, or
+  omit them to use the crosshair block. `face`
+  (`up`/`down`/`north`/`south`/`east`/`west`) chooses which side
+  of the target the block is placed against (default: the
+  crosshair face, or `up`); `facing` (`north`/`south`/`east`/`west`)
+  turns the body first so directional blocks (stairs, logs,
+  furnaces) orient that way; `hand` is `main` (default) or
+  `offhand`. It refuses when the chosen hand is empty or the target
+  face is more than 6 blocks from the eyes, and returns
+  `placed_pos` — read the block back there to verify, because
+  server rules decide the final state.
+- **What does it cost / require?** Nothing extra: the body's own
+  in-game items, used exactly as a player would use them. No
+  server change and no new permissions.
+- **How do I turn it off?** There is no separate switch: these are
+  ordinary called actions, and they stop with the body
+  (`disconnect`, or removing the mod — see "How do I turn it off?"
+  below).
+- **What stays unchanged?** Swap-hands, pick block, and block
+  placement are ordinary vanilla mechanics; nothing about
+  movement, combat, containers, or the server changes.
+  `swap_hands` still refuses while a container is open, exactly
+  like `swap_slots`.
+- **Proven?** The code is built and verified in the jar and
+  sidecar, and a Duet-route verdict (FO-DROP-1797005993526,
+  Dec 11, 2026) read the three implementations line by line and
+  ruled the substance FINISH — do not rework (verdict jar sha256
+  `073f24f803dceaed65a6b44eb3d38ee145c0ae84f353b6578142ee974ef249fe`;
+  the two route deviations above — container SWAP for CB6 and
+  inventory selection for BK3 — were judged functionally
+  equivalent to the original plan). The in-game staging proof
+  (swap-hands, pick-block, and place-block with face/facing on
+  staging/mirror with the body client) is a separate session leg,
+  still owed.
+
+## GUI and container interaction (G1, Dec 11, 2026)
+
+- **Click a container slot — `click_slot`.** Clicks a slot in the open
+  container menu by menu slot index (read the slots from `get_state`'s
+  `container` field first) and returns the carried stack after the
+  click. `click_type` selects the vanilla click kind:
+  - `pickup` — left-click pickup/place (button 0; button 1 = right
+    click, also available directly as `right`).
+  - `right` — right-click: pick up half a stack, or place one item.
+  - `shift` — shift-click quick-move between the container and the
+    player inventory.
+  - `swap` — swap the slot with a hotbar slot (`button` 0-8) or the
+    offhand (`button` 40).
+  - `clone` — middle-click clone of the slot's stack (creative only).
+  - `throw` — throw one item out of the slot.
+  - `throw_stack` — throw the slot's whole stack.
+  - `double` — double-click pickup-all: gathers matching stacks onto
+    the carried stack. Vanilla precondition: the clicked slot must be
+    empty or not pickable — pick a matching stack up first, then
+    double-click the emptied slot; double-clicking an occupied
+    matching slot is a vanilla no-op.
+  - `drag` — QUICK_CRAFT drag: pass a `slots` array plus `drag_mode`
+    (`even` split evenly, `one` one per slot, `clone` creative full
+    stacks); the body runs the full start / per-slot / end drag
+    sequence.
+- **Press a GUI button — `press_button`.** Presses a button on the
+  open GUI/dialog screen whose label contains the `match` text
+  (case-insensitive). Returns the pressed label, or all available
+  labels when nothing matches.
+- **Close a screen — `close_screen`.** Closes any open GUI screen
+  (menu, container) so the body can move and act in the world again;
+  also the required step before `swap_slots` / `drop_item`, which
+  refuse while a container is open.
+- **What does it cost / require?** Nothing extra: an open container
+  menu or GUI screen and the body's own in-game items, clicked exactly
+  as a player would click them.
+- **How do I turn it off?** `close_screen` closes the menu at any
+  time; the controller lock, dead-man's switch, and `disconnect` work
+  the same with a menu open.
+- **What stays unchanged?** Every click is an ordinary vanilla
+  container click sent through the open menu; no server change is
+  needed, and inventory tools that require a closed container still
+  refuse while one is open.
+- **Proven?** Yes, on staging only: all 11 G1 legs passed on jar
+  sha256 `63b08c0b35274a327ac1a4f6fc243a75f9f288ea6d9fe29e3706589cd0aee18d`
+  — open_container, pickup, right, shift, swap (hotbar and offhand),
+  clone, throw, throw_stack, double (pickup-all, after the
+  empty-slot precondition above), and drag (even over 3 slots →
+  21/21/21, carried 1) — each verified by reading the container,
+  carried stack, and inventory back. Full record: the G1 evidence
+  write-up for FO-DROP-1797004426284, deposited with this README.
 
 ## What keeps it safe?
 
@@ -159,5 +343,9 @@ Two pieces that together give Iris a body in Minecraft:
 `get_frame`, `look_at`, `look`, `move_to`, `move`, `stop`, `attack`,
 `attack_entity`, `combat_start`, `combat_status`, `combat_cancel`,
 `use`, `select_hotbar`, `equip`, `swap_slots`, `drop_item`,
+`swap_hands`, `pick_block`, `place_block`,
 `enter_vehicle`, `exit_vehicle`, `glide_start`, `glide_stop`,
-`rocket_boost`, `send_command`, `disconnect`.
+`rocket_boost`, `respawn`, `get_events`, `click_slot` (click types:
+`pickup`, `right`, `shift`, `swap`, `clone`, `throw`, `throw_stack`,
+`double`, `drag`), `press_button`, `close_screen`, `send_command`,
+`disconnect`.
