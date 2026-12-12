@@ -1,0 +1,251 @@
+{
+  "probe_id": "CB3",
+  "plan_for": "CB3",
+  "player": "MikeExcel",
+  "proof_result": "FAIL_OTHER",
+  "runner_overall_on_valid_runs": "PASS",
+  "valid_runs": 3,
+  "runs_required": 3,
+  "runs": [
+    {
+      "run": 1,
+      "result": "FAIL_OTHER",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          153,
+          160
+        ],
+        "evidence_sha256": "c4ae00410bb2a49f0e03b25b93b8b21550b96465a485682bcea27be31d78cee1"
+      },
+      "checks": [
+        {
+          "id": "K1",
+          "status": "PASS",
+          "detail": "DAMAGE seen 2 time(s), need exactly 2",
+          "seen": 2,
+          "class": "aim",
+          "desc": "Exactly two hits landed (a miss is an aim problem, not timing)"
+        },
+        {
+          "id": "K1t",
+          "status": "PASS",
+          "detail": "target=HUSK (need husk|G8Target)",
+          "line": 156,
+          "class": "aim",
+          "desc": "Hit 1 landed on the husk (only checked if the DAMAGE line names its target)"
+        },
+        {
+          "id": "K5",
+          "status": "PASS",
+          "detail": "off at line 156 (no toggle in the run); need off",
+          "class": "setup",
+          "desc": "Not sprinting at hit 1 (a sprinting hit can never be critical)"
+        },
+        {
+          "id": "K6a",
+          "status": "FAIL",
+          "detail": "attack_cooldown=0.04 (need at least 0.9)",
+          "line": 156,
+          "class": "charge",
+          "desc": "Hit 1 at 90 percent charge or more (only checked if the DAMAGE line carries the charge)"
+        },
+        {
+          "id": "K2",
+          "status": "PASS",
+          "detail": "crit=true (need true)",
+          "line": 156,
+          "class": "timing",
+          "desc": "Hit 1 was a critical hit: the attack landed inside the falling window"
+        },
+        {
+          "id": "K6b",
+          "status": "FAIL",
+          "detail": "attack_cooldown=0.04 (need at least 0.9)",
+          "line": 158,
+          "class": "charge",
+          "desc": "Hit 2 at 90 percent charge or more (only checked if the DAMAGE line carries the charge)"
+        },
+        {
+          "id": "K3",
+          "status": "PASS",
+          "detail": "crit=false (need false)",
+          "line": 158,
+          "class": "setup",
+          "desc": "Hit 2 was a ground hit, not a critical"
+        },
+        {
+          "id": "K4",
+          "status": "PASS",
+          "detail": "on at line 158 (last toggle line 157 SPRINT_ON); need on",
+          "class": "timing",
+          "desc": "The server had the body sprinting at hit 2 (the sprint state that earns the knockback bonus)"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "result": "FAIL_OTHER",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          162,
+          167
+        ],
+        "evidence_sha256": "210ecb8182b8a045700634283a0ffae969cf88f617f19e9756d917f84c1585f5"
+      },
+      "checks": [
+        {
+          "id": "K1",
+          "status": "PASS",
+          "detail": "DAMAGE seen 2 time(s), need exactly 2",
+          "seen": 2,
+          "class": "aim",
+          "desc": "Exactly two hits landed (a miss is an aim problem, not timing)"
+        },
+        {
+          "id": "K1t",
+          "status": "PASS",
+          "detail": "target=HUSK (need husk|G8Target)",
+          "line": 163,
+          "class": "aim",
+          "desc": "Hit 1 landed on the husk (only checked if the DAMAGE line names its target)"
+        },
+        {
+          "id": "K5",
+          "status": "PASS",
+          "detail": "off at line 163 (no toggle in the run); need off",
+          "class": "setup",
+          "desc": "Not sprinting at hit 1 (a sprinting hit can never be critical)"
+        },
+        {
+          "id": "K6a",
+          "status": "FAIL",
+          "detail": "attack_cooldown=0.04 (need at least 0.9)",
+          "line": 163,
+          "class": "charge",
+          "desc": "Hit 1 at 90 percent charge or more (only checked if the DAMAGE line carries the charge)"
+        },
+        {
+          "id": "K2",
+          "status": "PASS",
+          "detail": "crit=true (need true)",
+          "line": 163,
+          "class": "timing",
+          "desc": "Hit 1 was a critical hit: the attack landed inside the falling window"
+        },
+        {
+          "id": "K6b",
+          "status": "FAIL",
+          "detail": "attack_cooldown=0.04 (need at least 0.9)",
+          "line": 165,
+          "class": "charge",
+          "desc": "Hit 2 at 90 percent charge or more (only checked if the DAMAGE line carries the charge)"
+        },
+        {
+          "id": "K3",
+          "status": "PASS",
+          "detail": "crit=false (need false)",
+          "line": 165,
+          "class": "setup",
+          "desc": "Hit 2 was a ground hit, not a critical"
+        },
+        {
+          "id": "K4",
+          "status": "PASS",
+          "detail": "on at line 165 (last toggle line 164 SPRINT_ON); need on",
+          "class": "timing",
+          "desc": "The server had the body sprinting at hit 2 (the sprint state that earns the knockback bonus)"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "result": "FAIL_OTHER",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          169,
+          174
+        ],
+        "evidence_sha256": "844f3bdfb4f207be3a7d9b8ad0e9746ea8cacc194ed3c8c5dabd2f45faafe2f9"
+      },
+      "checks": [
+        {
+          "id": "K1",
+          "status": "PASS",
+          "detail": "DAMAGE seen 2 time(s), need exactly 2",
+          "seen": 2,
+          "class": "aim",
+          "desc": "Exactly two hits landed (a miss is an aim problem, not timing)"
+        },
+        {
+          "id": "K1t",
+          "status": "PASS",
+          "detail": "target=HUSK (need husk|G8Target)",
+          "line": 170,
+          "class": "aim",
+          "desc": "Hit 1 landed on the husk (only checked if the DAMAGE line names its target)"
+        },
+        {
+          "id": "K5",
+          "status": "PASS",
+          "detail": "off at line 170 (no toggle in the run); need off",
+          "class": "setup",
+          "desc": "Not sprinting at hit 1 (a sprinting hit can never be critical)"
+        },
+        {
+          "id": "K6a",
+          "status": "FAIL",
+          "detail": "attack_cooldown=0.04 (need at least 0.9)",
+          "line": 170,
+          "class": "charge",
+          "desc": "Hit 1 at 90 percent charge or more (only checked if the DAMAGE line carries the charge)"
+        },
+        {
+          "id": "K2",
+          "status": "PASS",
+          "detail": "crit=true (need true)",
+          "line": 170,
+          "class": "timing",
+          "desc": "Hit 1 was a critical hit: the attack landed inside the falling window"
+        },
+        {
+          "id": "K6b",
+          "status": "FAIL",
+          "detail": "attack_cooldown=0.04 (need at least 0.9)",
+          "line": 172,
+          "class": "charge",
+          "desc": "Hit 2 at 90 percent charge or more (only checked if the DAMAGE line carries the charge)"
+        },
+        {
+          "id": "K3",
+          "status": "PASS",
+          "detail": "crit=false (need false)",
+          "line": 172,
+          "class": "setup",
+          "desc": "Hit 2 was a ground hit, not a critical"
+        },
+        {
+          "id": "K4",
+          "status": "PASS",
+          "detail": "on at line 172 (last toggle line 171 SPRINT_ON); need on",
+          "class": "timing",
+          "desc": "The server had the body sprinting at hit 2 (the sprint state that earns the knockback bonus)"
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    "The knockback itself. The witness vocabulary has no knockback or target-position line. K4 proves the server saw a sprinting hit, which is what vanilla's knockback bonus keys on (with a full charge). A direct proof needs a knockback field on DAMAGE or a target position snap, and a target with AI on (a NoAI mob may not move when knocked back)."
+  ],
+  "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797031125567/witness-fresh.log",
+  "checker_version": "1.0.0",
+  "judged_at_utc": "2026-12-11T23:33:28Z"
+}

@@ -1,0 +1,21 @@
+{'controlled': True, 'generation': 5, 'controller': 'g8-canonical'}
+body state: True {'x': 0.1718248921124716, 'y': 65, 'z': -1.048181738615533} health 2.3333334922790527
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Removed every effect from MikeExcel
+reset: tp MikeExcel 2 101 2.5 180 0 -> Teleported MikeExcel to 2.500000, 101.000000, 2.500000
+NPC2 run 1 driver rc=0
+sent 8 commands; worst lateness 1.3 ms
+
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Target has no effects to remove
+reset: tp MikeExcel 2 101 2.5 180 0 -> Teleported MikeExcel to 2.500000, 101.000000, 2.500000
+NPC2 run 2 driver rc=0
+sent 8 commands; worst lateness 2.1 ms
+
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Removed every effect from MikeExcel
+reset: tp MikeExcel 2 101 2.5 180 0 -> Teleported MikeExcel to 2.500000, 101.000000, 2.500000
+NPC2 run 3 driver rc=0
+sent 8 commands; worst lateness 28.3 ms
+
+RUN_G8 DONE NPC2

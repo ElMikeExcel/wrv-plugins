@@ -1,0 +1,41 @@
+{'controlled': True, 'generation': 9, 'controller': 'g8-canonical'}
+body state: True {'x': 2.3100588921512437, 'y': 65, 'z': 2.244352520540771} health 2
+setup: fill -3 101 -6 3 105 3 minecraft:air -> Successfully filled 3 block(s)
+setup: fill -3 100 -6 3 100 3 minecraft:stone -> Successfully filled 23 block(s)
+reset: kill @e[tag=g8target] -> No entity was found
+reset: summon minecraft:husk 0.5 101 -1.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["g8target"],CustomName:"G8Target",Health:100f,attributes:[{id:"minecraft:max_health",base:100.0}]} -> Summoned new G8Target
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Target has no effects to remove
+reset: effect give MikeExcel minecraft:saturation 1 10 true -> Applied effect Saturation to MikeExcel
+reset: effect give MikeExcel minecraft:instant_health 1 5 true -> Applied effect Instant Health to MikeExcel
+reset: clear MikeExcel -> Removed 82 item(s) from player MikeExcel
+reset: item replace entity MikeExcel hotbar.0 with minecraft:diamond_sword -> Replaced 1 slot(s) on MikeExcel with [Diamond Sword]
+reset: tp MikeExcel 0.5 101 1 180 0 -> Teleported MikeExcel to 0.500000, 101.000000, 1.500000
+CB3 run 1 driver rc=0
+sent 8 commands; worst lateness 294.3 ms
+
+reset: kill @e[tag=g8target] -> Killed G8Target
+reset: summon minecraft:husk 0.5 101 -1.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["g8target"],CustomName:"G8Target",Health:100f,attributes:[{id:"minecraft:max_health",base:100.0}]} -> Summoned new G8Target
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Target has no effects to remove
+reset: effect give MikeExcel minecraft:saturation 1 10 true -> Applied effect Saturation to MikeExcel
+reset: effect give MikeExcel minecraft:instant_health 1 5 true -> Applied effect Instant Health to MikeExcel
+reset: clear MikeExcel -> Removed 2 item(s) from player MikeExcel
+reset: item replace entity MikeExcel hotbar.0 with minecraft:diamond_sword -> Replaced 1 slot(s) on MikeExcel with [Diamond Sword]
+reset: tp MikeExcel 0.5 101 1 180 0 -> Teleported MikeExcel to 0.500000, 101.000000, 1.500000
+CB3 run 2 driver rc=0
+sent 8 commands; worst lateness 250.1 ms
+
+reset: kill @e[tag=g8target] -> Killed G8Target
+reset: summon minecraft:husk 0.5 101 -1.5 {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["g8target"],CustomName:"G8Target",Health:100f,attributes:[{id:"minecraft:max_health",base:100.0}]} -> Summoned new G8Target
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Target has no effects to remove
+reset: effect give MikeExcel minecraft:saturation 1 10 true -> Applied effect Saturation to MikeExcel
+reset: effect give MikeExcel minecraft:instant_health 1 5 true -> Applied effect Instant Health to MikeExcel
+reset: clear MikeExcel -> Removed 3 item(s) from player MikeExcel
+reset: item replace entity MikeExcel hotbar.0 with minecraft:diamond_sword -> Replaced 1 slot(s) on MikeExcel with [Diamond Sword]
+reset: tp MikeExcel 0.5 101 1 180 0 -> Teleported MikeExcel to 0.500000, 101.000000, 1.500000
+CB3 run 3 driver rc=0
+sent 8 commands; worst lateness 49.0 ms
+
+RUN_G8 DONE CB3
