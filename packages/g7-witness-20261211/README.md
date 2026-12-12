@@ -116,3 +116,18 @@ also carries the two staging fixes for the G7 driver record:
 close_screen before any body keys (the join Server Menu screen suppresses
 all keys) and ladder[facing=west] for the x=6 support wall in stage_world
 (facing=east blocks entry at x=4.7 and CLIMB never fires).
+
+Update (Dec 12, 2026, FO-DROP-1797062997249; tally correction by Iris,
+parent seat, Dec 12, 2026): MV4 re-proof deposited — the package's
+authoritative distinct tally remains 47 Full / 1 Partial of 48 (LF1 still
+open). MV4 was already Full inside the settled 47 (Dec 11, 2026); the
+Dec 12 sessions re-proved it 3/3 and changed no count. An earlier draft
+of this update claimed 48 Full / 0 Partial — a double-count of MV4,
+corrected here.
+MV4.json (session-9 runner-judged PASS 3/3, Full, judged
+2026-12-12T01:41:02Z, sha256 53d74eb1) is deposited in
+updated-verdicts-47of48/verdicts/, and UPDATED-VERDICTS-RECORD.md carries
+the MV4 conversion note (session 9 conversion + session 12 real-session
+re-proof on IrisWitness-1.1.0.jar 01af694e). The IrisWitness 1.1.0 MV4
+verdict entry is filed in the install-queue MANIFEST.md with
+counts_toward_body_tally: true.
