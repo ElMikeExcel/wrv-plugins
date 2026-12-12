@@ -102,8 +102,16 @@ public class BodyCore {
     // (vy < 0, the vanilla crit condition window), re-aims every tick and
     // swings through gameMode.attack exactly like attack_entity; its
     // sprint mode instead holds sprint+forward and swings while sprinting
-    // (sprint-knockback). Crit/sprint swings require Combat Mode armed,
-    // same gate as attack_entity; sneak taps do not (not an attack).
+    // (sprint-knockback). Crit/sprint sequence swings do NOT require Combat
+    // Mode (ungated Dec 11, 2026, FO-DROP-1797017200000 — same treatment as
+    // sneak_taps): crit_attack is a single tick-timed proof swing, not
+    // sustained combat; the mirror's ExcelTestMode is v5 with no combat
+    // subcommand, so the gate made CB3 unprovable there. attack_entity and
+    // combat_start remain Combat-Mode gated. The crit swing additionally
+    // waits for the vanilla crit window proper: falling (vy<0) AND
+    // fallDistance>=0.15 AND attack charge>=0.9 — swinging on the first
+    // vy<0 tick lands with fallDistance~0 / low charge and the server
+    // records crit=false (the CB3 0/3 detail_rule failure).
     private static final class Seq {
         long id; String kind = ""; String status = "running"; String detail = "";
         long startedMs; long deadlineMs;
@@ -113,7 +121,13 @@ public class BodyCore {
         final List<Object> tapEvents = new ArrayList<>();
         // crit_attack
         String match = ""; double maxDist = 8.0; boolean sprintMode = false;
+        // CB3 gates (FO-DROP-1797017232977): the vanilla crit window proper —
+        // charge >= minCharge AND (crit) falling with fallDistance >= minFall.
+        double minFall = 0.15, minCharge = 0.9, swingDist = 3.4;
         boolean leftGround = false, jumped = false;
+        // cb3_sequence: leg 0 = sprint-knockback, leg 1 = recover/approach, leg 2 = crit
+        int leg = 0;
+        final List<Object> swings = new ArrayList<>();
         double vyAtSwing = 0, fallDistAtSwing = 0, chargeAtSwing = -1, bboxAtSwing = -1;
         boolean fallingAtSwing = false, sprintingAtSwing = false, onGroundAtSwing = true;
         String targetType = ""; String targetName = ""; double hpBefore = -1;
@@ -820,12 +834,32 @@ public class BodyCore {
             q.holdAfterMs = Math.max(0, Math.min(30000, (long) Json.num(params, "hold_after_ms", 0)));
             q.deadlineMs = q.startedMs + q.tapsTotal * (q.tapMs + q.gapMs) + q.holdAfterMs + 5000;
         } else if (kind.equals("crit_attack")) {
-            requireCombatArmed();
+            // No Combat Mode gate (FO-DROP-1797017200000): single proof
+            // swing, ungated like sneak_taps. See G8 header comment.
             q.match = Json.str(params, "name", "").toLowerCase();
             q.maxDist = Json.num(params, "max_dist", 8.0);
             q.sprintMode = Json.bool(params, "sprint", false);
+            q.minFall = Math.max(0.0, Math.min(2.0, Json.num(params, "min_fall", 0.15)));
+            q.minCharge = Math.max(0.5, Math.min(1.0, Json.num(params, "min_charge", 0.9)));
+            q.swingDist = Math.max(1.0, Math.min(4.5, Json.num(params, "swing_dist", 3.4)));
             long timeout = (long) Json.num(params, "timeout_ms", 6000);
             q.deadlineMs = q.startedMs + Math.max(1000, Math.min(30000, timeout));
+        } else if (kind.equals("cb3_sequence")) {
+            // CB3 two-leg sequence (FO-DROP-1797017232977): ONE tick-driven
+            // sequence producing BOTH CB3 witness DAMAGE lines in order —
+            // leg 1 sprint-knockback (SPRINT_ON, then a full-charge swing
+            // while sprinting), leg 2 falling crit (charge recovered,
+            // re-approach, jump, swing only in the gated falling window).
+            // Ungated like crit_attack (single proof sequence, mirror
+            // ExcelTestMode v5 has no combat arm — FO-DROP-1797017200000).
+            q.match = Json.str(params, "name", "").toLowerCase();
+            q.maxDist = Json.num(params, "max_dist", 8.0);
+            q.minFall = Math.max(0.0, Math.min(2.0, Json.num(params, "min_fall", 0.15)));
+            q.minCharge = Math.max(0.5, Math.min(1.0, Json.num(params, "min_charge", 0.9)));
+            q.swingDist = Math.max(1.0, Math.min(4.5, Json.num(params, "swing_dist", 3.4)));
+            q.leg = 0;
+            long timeout = (long) Json.num(params, "timeout_ms", 25000);
+            q.deadlineMs = q.startedMs + Math.max(5000, Math.min(60000, timeout));
         } else {
             return Json.map("started", false, "reason", "unknown sequence kind: " + kind);
         }
@@ -860,6 +894,11 @@ public class BodyCore {
                 out.put("sprinting_at_swing", q.sprintingAtSwing);
                 out.put("on_ground_at_swing", q.onGroundAtSwing);
             }
+        } else if (q.kind.equals("cb3_sequence")) {
+            out.put("leg", q.leg);
+            out.put("target_type", q.targetType);
+            out.put("target_name", q.targetName);
+            out.put("swings", new ArrayList<>(q.swings));
         }
         return out;
     }
@@ -876,6 +915,7 @@ public class BodyCore {
         if (now > q.deadlineMs) { seqFinish(q, "failed", "sequence deadline exceeded"); return; }
         if (q.kind.equals("sneak_taps")) runSneakTaps(q, now);
         else if (q.kind.equals("crit_attack")) runCrit(mc, p, q, now);
+        else if (q.kind.equals("cb3_sequence")) runCb3(mc, p, q, now);
     }
 
     private void runSneakTaps(Seq q, long now) {
@@ -906,6 +946,76 @@ public class BodyCore {
         }
     }
 
+    // CB3 combined sequence (FO-DROP-1797017219363-FO-DROP-1797013505247-2 /
+    // FO-DROP-1797017232977): ONE tick-driven sequence producing BOTH CB3
+    // witness DAMAGE lines in order. Leg 0 sprint-knockback: hold sprint+
+    // forward, swing only while actually sprinting AND charge>=minCharge
+    // AND bbox<=swingDist. Leg 1 recover/approach: sprint off, walk back
+    // into reach, wait until attack charge recovers to >=minCharge. Leg 2
+    // falling crit: jump, swing only in the gated vanilla crit window
+    // (airborne, vy<0, fallDistance>=minFall, charge>=minCharge,
+    // bbox<=swingDist). Every swing is recorded in q.swings with its
+    // telemetry; landing before the leg-2 window opens fails honestly.
+    private void runCb3(Minecraft mc, LocalPlayer p, Seq q, long now) {
+        if (mc.gameMode == null || mc.level == null) { seqFinish(q, "failed", "not in world"); return; }
+        LivingEntity target = pickTarget(p, q.match, q.maxDist);
+        if (target == null) { seqFinish(q, "failed", "no matching LivingEntity within max_dist"); return; }
+        q.targetType = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString();
+        try { q.targetName = target.getDisplayName().getString(); } catch (Exception ignored) {}
+        lookAt(Json.map("x", target.getX(), "y", target.getY() + target.getBbHeight() * 0.6, "z", target.getZ()));
+        double bbox = bboxDistance(p.getEyePosition(), target.getBoundingBox());
+        double charge = -1;
+        try { charge = p.getAttackStrengthScale(0.5f); } catch (Exception ignored) {}
+        switch (q.leg) {
+            case 0 -> { // sprint-knockback
+                kSprint = true; kFwd = true;
+                if (bbox <= q.swingDist && p.isSprinting() && charge >= q.minCharge) {
+                    doCb3Swing(mc, p, q, target, bbox, now, "sprint-knockback");
+                    q.leg = 1; kSprint = false; kFwd = false;
+                }
+            }
+            case 1 -> { // recover charge + re-approach (no sprint: a sprint swing here would corrupt leg order)
+                kSprint = false; kFwd = bbox > 2.0;
+                if (charge >= q.minCharge && bbox <= q.swingDist + 0.6) {
+                    kFwd = false; q.leg = 2; q.jumped = false; q.leftGround = false;
+                }
+            }
+            case 2 -> { // falling crit, same gates as runCrit crit mode
+                if (!q.jumped) { kJump = true; q.jumped = true; return; }
+                kJump = false;
+                if (!p.onGround()) q.leftGround = true;
+                if (q.leftGround && p.onGround()) { seqFinish(q, "failed", "cb3 leg2 landed before the falling swing window opened"); return; }
+                double vy = p.getDeltaMovement().y;
+                double fallDist = 0;
+                try { fallDist = p.fallDistance; } catch (Exception ignored) {}
+                if (q.leftGround && vy < 0 && fallDist >= q.minFall && charge >= q.minCharge && bbox <= q.swingDist) {
+                    doCb3Swing(mc, p, q, target, bbox, now, "crit");
+                    seqFinish(q, "done", "cb3_sequence: sprint-knockback then falling crit on " + q.targetType + " swings=" + q.swings.size());
+                }
+            }
+            default -> seqFinish(q, "failed", "bad cb3 leg " + q.leg);
+        }
+    }
+
+    private void doCb3Swing(Minecraft mc, LocalPlayer p, Seq q, LivingEntity target, double bbox, long now, String mode) {
+        q.swingAtMs = now;
+        q.vyAtSwing = p.getDeltaMovement().y;
+        try { q.fallDistAtSwing = p.fallDistance; } catch (Exception ignored) {}
+        try { q.chargeAtSwing = p.getAttackStrengthScale(0.5f); } catch (Exception ignored) {}
+        q.bboxAtSwing = bbox;
+        q.fallingAtSwing = !p.onGround() && q.vyAtSwing < 0;
+        q.sprintingAtSwing = p.isSprinting();
+        q.onGroundAtSwing = p.onGround();
+        q.hpBefore = target.getHealth();
+        mc.gameMode.attack(p, target);
+        p.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+        q.swings.add(Json.map("mode", mode, "at_ms", now, "vy", q.vyAtSwing,
+                "fall_distance", q.fallDistAtSwing, "charge", q.chargeAtSwing,
+                "bbox_distance", bbox, "falling", q.fallingAtSwing,
+                "sprinting", q.sprintingAtSwing, "on_ground", q.onGroundAtSwing,
+                "target_hp_before", q.hpBefore));
+    }
+
     private void runCrit(Minecraft mc, LocalPlayer p, Seq q, long now) {
         if (mc.gameMode == null || mc.level == null) { seqFinish(q, "failed", "not in world"); return; }
         LivingEntity target = pickTarget(p, q.match, q.maxDist);
@@ -917,7 +1027,13 @@ public class BodyCore {
         double bbox = bboxDistance(p.getEyePosition(), target.getBoundingBox());
         if (q.sprintMode) {
             kSprint = true; kFwd = true;
-            if (bbox <= 4.0 && p.isSprinting()) doSeqSwing(mc, p, q, target, bbox, now);
+            // Sprint-knockback gate (FO-DROP-1797017219363-...-2, Dec 11, 2026):
+            // swing only while actually sprinting AND attack charge >= 0.9 —
+            // an uncharged spam swing (witness saw attack_cooldown=0.04)
+            // lands as a weak non-knockback hit.
+            double sprintCharge = -1;
+            try { sprintCharge = p.getAttackStrengthScale(0.5f); } catch (Exception ignored) {}
+            if (bbox <= q.swingDist && p.isSprinting() && sprintCharge >= q.minCharge) doSeqSwing(mc, p, q, target, bbox, now);
             return;
         }
         // crit mode: one jump, then swing only while airborne and falling
@@ -926,7 +1042,16 @@ public class BodyCore {
         if (!p.onGround()) q.leftGround = true;
         if (q.leftGround && p.onGround()) { seqFinish(q, "failed", "landed before the falling swing window opened"); return; }
         double vy = p.getDeltaMovement().y;
-        if (q.leftGround && vy < 0 && bbox <= 4.0) doSeqSwing(mc, p, q, target, bbox, now);
+        // Vanilla crit window proper (FO-DROP-1797017219363-...-2): falling
+        // (vy<0) AND fallDistance>=0.15 AND attack charge>=0.9. Swinging on
+        // the first vy<0 tick lands with fallDistance~0 / low charge and the
+        // server records crit=false (the CB3 0/3 detail_rule failure). If the
+        // gates never open before landing, the landed-check above fails the
+        // sequence honestly instead of producing a false crit claim.
+        double critCharge = -1; double fallDist = 0;
+        try { critCharge = p.getAttackStrengthScale(0.5f); } catch (Exception ignored) {}
+        try { fallDist = p.fallDistance; } catch (Exception ignored) {}
+        if (q.leftGround && vy < 0 && fallDist >= q.minFall && critCharge >= q.minCharge && bbox <= q.swingDist) doSeqSwing(mc, p, q, target, bbox, now);
     }
 
     private void doSeqSwing(Minecraft mc, LocalPlayer p, Seq q, LivingEntity target, double bbox, long now) {
@@ -944,6 +1069,7 @@ public class BodyCore {
         String mode = q.sprintMode ? "sprint-knockback" : "crit";
         seqFinish(q, "done", mode + " swing on " + q.targetType
                 + " falling=" + q.fallingAtSwing + " vy=" + String.format("%.3f", q.vyAtSwing)
+                + " fallDist=" + String.format("%.3f", q.fallDistAtSwing)
                 + " sprinting=" + q.sprintingAtSwing + " charge=" + String.format("%.2f", q.chargeAtSwing));
     }
 

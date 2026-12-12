@@ -337,6 +337,53 @@ Two pieces that together give Iris a body in Minecraft:
   by default; nothing about normal (non-test) play changes, and the
   live server was not touched by the pairing proof.
 
+## CB3 crit / sprint-knockback primitives (Dec 11, 2026)
+
+- **What are they?** Two tick-timed attack sequences that run inside
+  the body, for the CB3 combat proof (which needs one sprint-knockback
+  DAMAGE line and one falling-crit DAMAGE line, in order):
+  - **`crit_attack`** — a single gated swing. Default (crit) mode:
+    jumps, waits until airborne and FALLING, and swings only when
+    `fallDistance >= min_fall` AND attack charge `>= min_charge` AND
+    the target is within `swing_dist`. With `sprint=true`: holds
+    sprint + forward and swings while sprinting and charged
+    (sprint-knockback).
+  - **`cb3_sequence`** — ONE tick-driven sequence producing both CB3
+    DAMAGE lines in order: leg 0 sprint-knockback (sprinting +
+    full-charge swing), leg 1 charge recovery + re-approach (sprint
+    off), leg 2 falling crit (same gates as `crit_attack` crit mode).
+    Per-swing telemetry (vy / fall_distance / attack_charge / falling
+    flags at the swing) comes back in `swings[]`.
+- **Gate parameters** (both tools, same names): `min_fall`
+  (default 0.15), `min_charge` (default 0.9), `swing_dist`
+  (default 3.4), plus `name`, `max_dist` (default 8.0) and
+  `timeout_ms` (`crit_attack` 6000, `cb3_sequence` 25000). The gates
+  are read from these parameters in the body — not hardcoded — so a
+  proof can tighten or loosen them without a rebuild.
+- **Ungated:** neither tool needs Combat Mode (same as `sneak_taps`);
+  an earlier sidecar description that said "Requires Combat Mode" was
+  stale and is corrected.
+- **Honest failure:** if the body lands before the crit window opens,
+  the sequence fails honestly instead of swinging ungated — that is
+  what makes a `crit=false` result in a proof meaningful.
+- **Build of record:** IrisBody-0.1.0.jar sha256
+  `2f461bba0b5b51bd6124f08b483640f1a139cff37b54b3f3cb42bf158694a7d9`
+  (build/ and client/mods/ copies identical; bytecode-verified:
+  `runCb3` present with `isSprinting` / fallDistance /
+  `getAttackStrengthScale` gate reads, `runCrit` reads the
+  parameterized gates).
+- **Proven?** Yes — mirror re-proof PASSED (FO-DROP-1797024807030-CB3PROOF,
+  Dec 11, 2026): jar `2f461bba…` installed on the staging mirror,
+  `cb3_sequence` ran 3/3 with 2 swings per run, `run_probe.py`
+  standard rule PASS 3/3 on witness-seg-round3.log, and the CB3
+  detail_rule verified PASS 3/3 (every run: DAMAGE#1 sprinting at
+  impact, crit=false; DAMAGE#2 crit=true, amount 10.33). CB3 scored
+  Full (cumulative 45/48 Full at that point). One diagnosis from the
+  proof: the sequence's one-tick jump pulse can be lost on the
+  low-FPS client, so round 3 used raised-lane geometry for the
+  leg1→leg2 transition; a jar jump-pulse fix is filed separately.
+  Full record: `proof-cb3/EVIDENCE-CB3-PRIMITIVES.md` in this tree.
+
 ## Tool surface (sidecar)
 
 `take_control`, `release_control`, `heartbeat`, `get_state`,
@@ -345,7 +392,11 @@ Two pieces that together give Iris a body in Minecraft:
 `use`, `select_hotbar`, `equip`, `swap_slots`, `drop_item`,
 `swap_hands`, `pick_block`, `place_block`,
 `enter_vehicle`, `exit_vehicle`, `glide_start`, `glide_stop`,
-`rocket_boost`, `respawn`, `get_events`, `click_slot` (click types:
+`rocket_boost`, `respawn`, `get_events`, `sneak_taps`,
+`crit_attack` (gate params `min_fall` / `min_charge` / `swing_dist`,
+`sprint` for sprint-knockback), `cb3_sequence` (combined
+sprint-knockback + falling-crit sequence, same gate params),
+`sequence_status`, `sequence_cancel`, `click_slot` (click types:
 `pickup`, `right`, `shift`, `swap`, `clone`, `throw`, `throw_stack`,
 `double`, `drag`), `press_button`, `close_screen`, `send_command`,
 `disconnect`.

@@ -268,7 +268,24 @@ def t_crit_attack(args):
     r = authed("sequence_start", {
         "kind": "crit_attack", "name": args.get("name", ""),
         "max_dist": args.get("max_dist", 8.0),
+        "min_fall": args.get("min_fall", 0.15),
+        "min_charge": args.get("min_charge", 0.9),
+        "swing_dist": args.get("swing_dist", 3.4),
         "sprint": args.get("sprint", False), "timeout_ms": timeout_ms})
+    if r.get("started") is False:
+        return text_result(r)
+    return _poll_sequence(r["id"], timeout_ms)
+
+
+def t_cb3_sequence(args):
+    timeout_ms = int(args.get("timeout_ms", 25000))
+    r = authed("sequence_start", {
+        "kind": "cb3_sequence", "name": args.get("name", ""),
+        "max_dist": args.get("max_dist", 8.0),
+        "min_fall": args.get("min_fall", 0.15),
+        "min_charge": args.get("min_charge", 0.9),
+        "swing_dist": args.get("swing_dist", 3.4),
+        "timeout_ms": timeout_ms})
     if r.get("started") is False:
         return text_result(r)
     return _poll_sequence(r["id"], timeout_ms)
@@ -378,8 +395,10 @@ TOOLS = [
     ("combat_cancel", "Cancel the running combat tracker.", {"type": "object", "properties": {}}, t_combat_cancel),
     ("sneak_tap", "G8 sneak-tap sequence (MV3/NPC2): timed sneak on/off tap pairs executed at tick rate inside the body — tap_ms is clamped to 40-290 ms (an MV3 tap must stay under 300 ms), gap_ms between taps, optional hold_after_ms keeps sneak held after the last tap (ledge hold). Blocks until done and returns per-tap on/off timestamps with measured durations. No Combat Mode needed. Dialog/NPC2 use: repeated taps advance dialog at a provable cadence; get_state reports sneaking for readback.",
      {"type": "object", "properties": {"taps": {"type": "integer", "default": 1, "minimum": 1, "maximum": 10}, "tap_ms": {"type": "integer", "default": 120}, "gap_ms": {"type": "integer", "default": 150}, "hold_after_ms": {"type": "integer", "default": 0}}}, t_sneak_tap),
-    ("crit_attack", "G8 crit / sprint-knockback attack (CB3): single tick-timed swing executed inside the body. Default crit mode: jumps, waits until airborne and FALLING (vy<0, the vanilla crit window), re-aims every tick and swings — returns vy/fall_distance/attack_charge/falling flags measured at the swing. sprint=true: holds sprint+forward and swings while sprinting (sprint-knockback). Requires Combat Mode armed (same gate as attack_entity). Blocks until the swing lands or timeout.",
-     {"type": "object", "properties": {"name": {"type": "string"}, "max_dist": {"type": "number", "default": 8.0}, "sprint": {"type": "boolean", "default": False}, "timeout_ms": {"type": "integer", "default": 6000}}, "required": ["name"]}, t_crit_attack),
+    ("crit_attack", "G8 crit / sprint-knockback attack (CB3): single tick-timed swing executed inside the body. Default crit mode: jumps, waits until airborne and FALLING (vy<0, the vanilla crit window), re-aims every tick and swings — returns vy/fall_distance/attack_charge/falling flags measured at the swing. sprint=true: holds sprint+forward and swings while sprinting (sprint-knockback). Ungated (no Combat Mode needed, like sneak_taps). Crit swing waits for fallDistance>=min_fall (default 0.15) AND attack charge>=min_charge (default 0.9); sprint swing waits for sprinting AND charge>=min_charge. Blocks until the swing lands or timeout.",
+     {"type": "object", "properties": {"name": {"type": "string"}, "max_dist": {"type": "number", "default": 8.0}, "sprint": {"type": "boolean", "default": False}, "min_fall": {"type": "number", "default": 0.15}, "min_charge": {"type": "number", "default": 0.9}, "swing_dist": {"type": "number", "default": 3.4}, "timeout_ms": {"type": "integer", "default": 6000}}, "required": ["name"]}, t_crit_attack),
+    ("cb3_sequence", "CB3 combined sequence: ONE tick-driven sequence producing both CB3 DAMAGE lines in order — leg 0 sprint-knockback (full-charge swing while sprinting), leg 1 charge recovery + re-approach, leg 2 falling crit (swing only with fallDistance>=min_fall and charge>=min_charge). Returns per-swing telemetry in swings[]. Ungated. Blocks until both swings land or timeout.",
+     {"type": "object", "properties": {"name": {"type": "string"}, "max_dist": {"type": "number", "default": 8.0}, "min_fall": {"type": "number", "default": 0.15}, "min_charge": {"type": "number", "default": 0.9}, "swing_dist": {"type": "number", "default": 3.4}, "timeout_ms": {"type": "integer", "default": 25000}}, "required": ["name"]}, t_cb3_sequence),
     ("sequence_status", "Status of a G8 sequence (sneak_taps/crit_attack) by id, including tap_events or swing measurements.", {"type": "object", "properties": {"id": {"type": "integer"}}, "required": ["id"]}, t_sequence_status),
     ("sequence_cancel", "Cancel the running G8 sequence.", {"type": "object", "properties": {}}, t_sequence_cancel),
     ("use", "Use/interact: mode once (one click at the crosshair target), hold, or release.",
