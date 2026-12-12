@@ -15,7 +15,7 @@
   package on draft PR #374 is a different package; see CHANGELOG.md.)
 - Approval: Mike, Dec 9, 2026, 1:06 AM CT
   (~/workspace/irisbody-records-20261208/MIKE-APPROVAL-DEPOSIT.md).
-- Publication claim: PENDING — filled by the post-push amend once the
+- Publication claim: Draft PR #381 - https://github.com/ElMikeExcel/wrv-plugins/pull/381 (branch record/irisbody-records-20261208, package packages/irisbody-records-20261208/)
   draft PR number is known.
 
 - G3 refresh (Dec 11, 2026, FO-DROP-1796999489708): staging refreshed from the records package; see CHANGELOG.md addendum and REFRESH-20261211-G3.md.
