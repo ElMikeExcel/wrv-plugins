@@ -1,0 +1,181 @@
+{
+  "probe_id": "MV5",
+  "title": "Swim and surface",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 9,
+        "tick": 11386
+      },
+      "end_mark": {
+        "line": 15,
+        "tick": 11531
+      },
+      "evidence_lines": [
+        9,
+        15
+      ],
+      "evidence_sha256": "8c58e29d7533c719b505213956834bc3fb0e883e6de070d6e10ca00978bd697c",
+      "window_ticks": 145,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "lines": [
+            12
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            13
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        14
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 23,
+        "tick": 11946
+      },
+      "end_mark": {
+        "line": 29,
+        "tick": 12082
+      },
+      "evidence_lines": [
+        23,
+        29
+      ],
+      "evidence_sha256": "b6ffd344140910769fbbac3a2e6bab97e59c8456ac7f15cc9cea52f7787a10aa",
+      "window_ticks": 136,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "lines": [
+            26
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            27
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        28
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 37,
+        "tick": 12508
+      },
+      "end_mark": {
+        "line": 43,
+        "tick": 12652
+      },
+      "evidence_lines": [
+        37,
+        43
+      ],
+      "evidence_sha256": "8c0f9bc1375575c13379590fd141245dc11010b6d5bcd92253262b472bb1a136",
+      "window_ticks": 144,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "lines": [
+            40
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            41
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        42
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797024473074/witness-seg-r11.log",
+    "line_ranges": [
+      [
+        9,
+        15
+      ],
+      [
+        23,
+        29
+      ],
+      [
+        37,
+        43
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T22:20:21Z"
+}

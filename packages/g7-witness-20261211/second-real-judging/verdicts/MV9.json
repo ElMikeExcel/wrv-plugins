@@ -1,0 +1,181 @@
+{
+  "probe_id": "MV9",
+  "title": "Change world by portal / dungeon teleporter",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 4,
+        "tick": 9432
+      },
+      "end_mark": {
+        "line": 10,
+        "tick": 9606
+      },
+      "evidence_lines": [
+        4,
+        10
+      ],
+      "evidence_sha256": "48f6e342b49eb86fb0b93825ba9e5ed9c1bec3203671f835f37dbd85be779e20",
+      "window_ticks": 174,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            5
+          ]
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "lines": [
+            7
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        9
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 12,
+        "tick": 9717
+      },
+      "end_mark": {
+        "line": 18,
+        "tick": 9890
+      },
+      "evidence_lines": [
+        12,
+        18
+      ],
+      "evidence_sha256": "cfdc622d2ac806babba037915bc980890afa160f4b2bfdf08a98787e5230ffc8",
+      "window_ticks": 173,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            13
+          ]
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "lines": [
+            15
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        17
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 20,
+        "tick": 10004
+      },
+      "end_mark": {
+        "line": 26,
+        "tick": 10174
+      },
+      "evidence_lines": [
+        20,
+        26
+      ],
+      "evidence_sha256": "0aefba0eeb7f209561a7a687e5cfc27679b6b163826b46ffdd47e1ebaf1b846d",
+      "window_ticks": 170,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            21
+          ]
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "lines": [
+            23
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        25
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797024473073/witness-seg-r2.log",
+    "line_ranges": [
+      [
+        4,
+        10
+      ],
+      [
+        12,
+        18
+      ],
+      [
+        20,
+        26
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T22:00:40Z"
+}

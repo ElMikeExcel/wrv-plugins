@@ -15,3 +15,49 @@ How to use: install the witness jar on the MIRROR only (session leg, separate fo
 Requirements/costs: Paper 1.21 mirror/staging only; observe-only plugin; no live-server install, no cost.
 What happens to items / how to turn off: observe-only logging, no item changes; remove the jar from the mirror plugins folder to disable.
 What stays unchanged: live server untouched by this package; Stages 1-2 artifacts are accepted as-is.
+
+Update (Dec 11, 2026, FO-DROP-1797017219364-FO-DROP-1797013505247-3): the REAL-log
+judging is now deposited alongside the dry-run records — real-verdicts/ (48 files),
+real-log/witness.log + real-log/real-judge-output.txt. Result: 14 Full / 34 Partial.
+These SUPERSEDE the simulated dry-run verdicts in verdicts/. See REAL-VERDICTS-RECORD.md.
+
+Update (Dec 11, 2026, FO-DROP-1797021053481): the SESSION-2 fresh-log judging is now
+deposited — fresh-verdicts/ (48 files) and session2/ (evidence record, witness-fresh.log,
+judge outputs, drivers driver.py-driver4.py + rejoin.py, and run logs). Result:
+26 of 34 re-run probes converted to Full — cumulative 40 Full / 8 Partial.
+These SUPERSEDE real-verdicts/ for the re-run probes. See SESSION2-VERDICTS-RECORD.md.
+
+Update (Dec 11, 2026, FO-DROP-1797023102790-FO-DROP-1797017232976-2): the SECOND
+real-log judging is now deposited — second-real-judging/ (48 verdict files,
+witness-session.log, evidence-record.md, judge-output.txt). Result: 31 Full / 17
+Partial of 48 (17 of the 34 remaining Partial probes converted), judged with the new
+runner in judge mode. These SUPERSEDE the first real-log verdicts in real-verdicts/
+(14 Full / 34 Partial). See SECOND-REAL-JUDGING-RECORD.md.
+
+Update (Dec 11, 2026, NX-FO-DROP-1797017232976-DESK-...-DROP-1797023102790): the
+UPDATED verdict set is now deposited — updated-verdicts-47of48/ (converting sessions'
+evidence records + matching verdict JSONs). Result: 47 Full / 1 Partial of 48
+(only MV4 remains, blocked on the IrisWitness JUMP-handler build, already owned by
+Waiting rows). These SUPERSEDE the second-real-judging state (31 Full / 17 Partial)
+as the current tally. See UPDATED-VERDICTS-RECORD.md.
+
+Update (Dec 11, 2026, FO-DROP-1797024473075): the SESSION-3 conversion-round
+records are now deposited — session3-43of48/ (verdicts US2/MV2/MV8 Full + MV4
+Partial as judged in that session, drivers driver5/5b/7/8, witness segments
+r5-r8 + full witness logs, evidence record). Result at that session's close:
+43 Full / 5 Partial of 48. This is a historical-state deposit; the package's
+current tally remains per UPDATED-VERDICTS-RECORD.md. See
+SESSION3-43OF48-RECORD.md.
+
+Update (Dec 11, 2026, FO-DROP-1797027662673): the SESSION-4 final conversion-round
+records are now deposited — session4-44of48/ (verdict MV5 Full as judged in that
+session, drivers driver9/10/11/13/14, witness segments r9-r14 + full witness logs,
+evidence record). Result at that session's close: 44 Full / 4 Partial of 48
+(MV5 converted round 11; CB3 stayed Partial — its origin verdict file was
+overwritten by later lanes before this deposit, documented honestly in the
+record). This is a historical-state deposit; the package's current tally remains
+per UPDATED-VERDICTS-RECORD.md. See SESSION4-44OF48-RECORD.md.
+
+Update (Dec 11, 2026, NX-FO-DROP-1797024473073-FOLLOWON-DROP-RECORDS-DEPOSIT-LF2-MV9-...-45-4): the SESSION-5 mirror config-window records are now deposited — session5-45of48/ (verdicts LF2/MV9 Full as judged in that session, drivers driver9/9b, witness segments r1-r2 + full witness logs, evidence record). Result at that session's close: 45 Full / 3 Partial of 48 (LF2 + MV9 converted in one mirror config window; Downed/DeathProtection disabled, TestMode floor off, 4x5 portal). This is a historical-state deposit; the package's current tally remains per UPDATED-VERDICTS-RECORD.md. See SESSION5-45OF48-RECORD.md.
+
+Update (Dec 11, 2026, FO-DROP-1797028447242): the SESSION-6 CB3 conversion records are now deposited — session6-cb3-45of48/ (verdict CB3 PASS/Full with detail_rule_check, deciding driver driver_cb3b.py + driver_cb3.py, diag1-4.py, run logs round1-3, witness segments round2-3 + full logs, evidence record). Result at that session's close: 45 Full / 3 Partial of 48 (CB3 converted via cb3_sequence on jar 2f461bba, raised-lane geometry routing around the one-tick jump-pulse loss; jar fix filed separately). This is a historical-state deposit; the package's current tally remains per UPDATED-VERDICTS-RECORD.md. See SESSION6-CB3-45OF48-RECORD.md.

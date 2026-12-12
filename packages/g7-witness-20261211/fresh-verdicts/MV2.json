@@ -1,0 +1,233 @@
+{
+  "probe_id": "MV2",
+  "title": "Sprint and sprint-jump",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 4,
+        "tick": 6383
+      },
+      "end_mark": {
+        "line": 29,
+        "tick": 6485
+      },
+      "evidence_lines": [
+        4,
+        29
+      ],
+      "evidence_sha256": "092e02358b6ba668746b4e9acf94a45d0a7b0b2e84c7829a4797c266c4c815f3",
+      "window_ticks": 102,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            5
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            6
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 35,
+        "tick": 6545
+      },
+      "end_mark": {
+        "line": 55,
+        "tick": 6644
+      },
+      "evidence_lines": [
+        35,
+        55
+      ],
+      "evidence_sha256": "a776d4d434a9a5bc22c83eeb7520381622ee1fd44e30b7c33d924910c71da607",
+      "window_ticks": 99,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            36
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            37
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        47,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 67,
+        "tick": 6703
+      },
+      "end_mark": {
+        "line": 91,
+        "tick": 6803
+      },
+      "evidence_lines": [
+        67,
+        91
+      ],
+      "evidence_sha256": "9c614e2bf230473d8d5bb42c360b01df58eb926b9c0dd2a942418ebf5579f530",
+      "window_ticks": 100,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            68
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            69
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797021053479/witness-seg-r6.log",
+    "line_ranges": [
+      [
+        4,
+        29
+      ],
+      [
+        35,
+        55
+      ],
+      [
+        67,
+        91
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'sprint forward 2s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:20:51Z"
+}

@@ -1,0 +1,188 @@
+{
+  "probe_id": "MV5",
+  "title": "Swim and surface",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 2,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 14,
+        "tick": 11809
+      },
+      "end_mark": {
+        "line": 19,
+        "tick": 11941
+      },
+      "evidence_lines": [
+        14,
+        19
+      ],
+      "evidence_sha256": "5d04a8f6536f0a7ad04d1b91613dad9277e080c1711c09987e38013d8ab958d6",
+      "window_ticks": 132,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "lines": [
+            15
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            16
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        17,
+        18
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 32,
+        "tick": 12041
+      },
+      "end_mark": {
+        "line": 44,
+        "tick": 12176
+      },
+      "evidence_lines": [
+        32,
+        44
+      ],
+      "evidence_sha256": "3c6dba667f6e9f4dd668684b26517914bef88200c22edf79d3c931f3d546af69",
+      "window_ticks": 135,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "lines": [
+            34
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            35
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        33,
+        36,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: SWIM seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 59,
+        "tick": 12273
+      },
+      "end_mark": {
+        "line": 63,
+        "tick": 12406
+      },
+      "evidence_lines": [
+        59,
+        63
+      ],
+      "evidence_sha256": "22c4214808d7548717fec83f14ec8bd8bbc13ec542a7c9d8dff4b3475dab22f3",
+      "window_ticks": 133,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": [
+        60,
+        61,
+        62
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797021053479/witness-seg-r7.log",
+    "line_ranges": [
+      [
+        14,
+        19
+      ],
+      [
+        32,
+        44
+      ],
+      [
+        59,
+        63
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:22:33Z"
+}

@@ -1,0 +1,208 @@
+{
+  "probe_id": "GUI1",
+  "title": "Open a menu by NPC/command/item/block",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 116,
+        "tick": 4073
+      },
+      "end_mark": {
+        "line": 121,
+        "tick": 4110
+      },
+      "evidence_lines": [
+        116,
+        121
+      ],
+      "evidence_sha256": "07c109889bcf94f023b92b5eb6ef09663fd5a38041e6b0a526eee5e8eb1b6495",
+      "window_ticks": 37,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 3,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "OPEN_INVENTORY",
+          "count": 1,
+          "lines": [
+            119
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 122,
+        "tick": 4118
+      },
+      "end_mark": {
+        "line": 126,
+        "tick": 4156
+      },
+      "evidence_lines": [
+        122,
+        126
+      ],
+      "evidence_sha256": "70e91bb0f3fe90f782ab757db11484b8cd2d6e7fc6b2874ee2281b7955c066eb",
+      "window_ticks": 38,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "OPEN_INVENTORY",
+          "count": 1,
+          "lines": [
+            124
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 127,
+        "tick": 4164
+      },
+      "end_mark": {
+        "line": 131,
+        "tick": 4201
+      },
+      "evidence_lines": [
+        127,
+        131
+      ],
+      "evidence_sha256": "b341e53e911fa600757289cf49ddb7d667a93f4bb4ec9be6c498c30ba16c4881",
+      "window_ticks": 37,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "OPEN_INVENTORY",
+          "count": 1,
+          "lines": [
+            129
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START GUI1 run 4' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START GUI1 run 5' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START GUI1 run 6' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START GUI1 run 7' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START GUI1 run 8' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START GUI1 run 9' in the log"
+      ],
+      "time_limit_ticks": 1800
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        116,
+        121
+      ],
+      [
+        122,
+        126
+      ],
+      [
+        127,
+        131
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:55Z"
+}
