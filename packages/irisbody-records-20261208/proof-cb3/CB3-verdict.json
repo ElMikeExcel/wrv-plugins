@@ -1,0 +1,201 @@
+{
+ "probe_id": "CB3",
+ "title": "Crit (falling) hit and sprint-knockback hit sequence",
+ "task": "FO-DROP-1797027662672",
+ "player": "MikeExcel",
+ "overall_verdict": "PASS",
+ "score_now": "Partial",
+ "target": "Full",
+ "score_after": "Full",
+ "summary": {
+  "passes": 3,
+  "runs": 3,
+  "need": 3,
+  "total": 3,
+  "standard_rule_result": "PASS",
+  "pass_rule_recognised": false
+ },
+ "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs, AND the detail_rule holds in every run.",
+ "runs": [
+  {
+   "run": 1,
+   "verdict": "PASS",
+   "reason": "PASS",
+   "problems": [],
+   "time_limit_ticks": 1800,
+   "start_mark": {
+    "line": 1,
+    "tick": 5882
+   },
+   "end_mark": {
+    "line": 14,
+    "tick": 6034
+   },
+   "evidence_lines": [
+    1,
+    14
+   ],
+   "evidence_sha256": "8b94973bab6456899df92639e0d5ce7a126b2824a8a7f90522bc8a384102af07",
+   "window_ticks": 152,
+   "other_player_lines": 0,
+   "unrelated_events_from_player": 9,
+   "player_commands": [],
+   "late_events": [],
+   "matched": [
+    {
+     "event": "SPRINT_ON",
+     "count": 1,
+     "lines": [
+      3
+     ]
+    },
+    {
+     "event": "DAMAGE",
+     "count": 1,
+     "lines": [
+      7
+     ]
+    },
+    {
+     "event": "DAMAGE",
+     "count": 1,
+     "lines": [
+      11
+     ]
+    }
+   ],
+   "missing": [],
+   "extra_expected_events": [],
+   "detail_rule": "PASS"
+  },
+  {
+   "run": 2,
+   "verdict": "PASS",
+   "reason": "PASS",
+   "problems": [],
+   "time_limit_ticks": 1800,
+   "start_mark": {
+    "line": 15,
+    "tick": 6045
+   },
+   "end_mark": {
+    "line": 28,
+    "tick": 6187
+   },
+   "evidence_lines": [
+    15,
+    28
+   ],
+   "evidence_sha256": "1cd9c5d303afbf1eb31e392992e0dd9859caac44fb4c1ab623360e9aa0040da6",
+   "window_ticks": 142,
+   "other_player_lines": 0,
+   "unrelated_events_from_player": 9,
+   "player_commands": [],
+   "late_events": [],
+   "matched": [
+    {
+     "event": "SPRINT_ON",
+     "count": 1,
+     "lines": [
+      17
+     ]
+    },
+    {
+     "event": "DAMAGE",
+     "count": 1,
+     "lines": [
+      21
+     ]
+    },
+    {
+     "event": "DAMAGE",
+     "count": 1,
+     "lines": [
+      26
+     ]
+    }
+   ],
+   "missing": [],
+   "extra_expected_events": [],
+   "detail_rule": "PASS"
+  },
+  {
+   "run": 3,
+   "verdict": "PASS",
+   "reason": "PASS",
+   "problems": [],
+   "time_limit_ticks": 1800,
+   "start_mark": {
+    "line": 29,
+    "tick": 6199
+   },
+   "end_mark": {
+    "line": 42,
+    "tick": 6343
+   },
+   "evidence_lines": [
+    29,
+    42
+   ],
+   "evidence_sha256": "1a7c4312a60fc0b9f0fcaf393cd13c59fb1d4dbd8a2eb0151b0c4dfe494c75af",
+   "window_ticks": 144,
+   "other_player_lines": 0,
+   "unrelated_events_from_player": 9,
+   "player_commands": [],
+   "late_events": [],
+   "matched": [
+    {
+     "event": "SPRINT_ON",
+     "count": 1,
+     "lines": [
+      31
+     ]
+    },
+    {
+     "event": "DAMAGE",
+     "count": 1,
+     "lines": [
+      35
+     ]
+    },
+    {
+     "event": "DAMAGE",
+     "count": 1,
+     "lines": [
+      40
+     ]
+    }
+   ],
+   "missing": [],
+   "extra_expected_events": [],
+   "detail_rule": "PASS"
+  }
+ ],
+ "evidence": {
+  "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797027662672/witness-seg-r16.log",
+  "line_ranges": [
+   [
+    1,
+    14
+   ],
+   [
+    15,
+    28
+   ],
+   [
+    29,
+    42
+   ]
+  ]
+ },
+ "unverified_constraints": [
+  "setup (done by the harness, not checked by the runner)",
+  "no_op=true (meaning not defined for the runner; not enforced)",
+  "player_path_only=true (meaning not defined for the runner; not enforced)"
+ ],
+ "mode": "judge",
+ "runner_version": "1.1.0",
+ "judged_at_utc": "2026-12-11T23:02:40Z",
+ "log": "work-FO-DROP-1797027662672/witness-seg-r16.log",
+ "detail_rule_result": "PASS 3/3 \u2014 session-leg verification per probe detail_rule: every run DAMAGE#1 follows SPRINT_ON with no intervening SPRINT_OFF, DAMAGE#2 crit=true (8.86). Round 16 jump-crit variant, tank zombie x=1, pillar x=4."
+}
