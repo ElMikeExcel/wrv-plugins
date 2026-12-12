@@ -102,3 +102,17 @@ unchanged. Two tool rules are recorded in SESSION10-CB3-RERUN-RECORD.md:
 the entity type-id (name="zombie"), never a custom/display name
 (name="Target" resolves to the raw CustomName JSON and never matches).
 See SESSION10-CB3-RERUN-RECORD.md.
+
+Update (Dec 12, 2026, FO-DROP-1797061003076): the SESSION-12 MV4 real
+session records are now deposited — session12-mv4-real/ (origin
+FO-DROP-1797060041086: drivers mv4_session.py-mv4_session4.py, run logs
+session.log-session4.log, client-launch.log/client-launch2.log,
+witness-seg-mv4-real.log = witness.log lines 9735-9780, ticks
+310806-311272, evidence record). Result: MV4 REAL SESSION 3/3 PASS on
+IrisWitness-1.1.0.jar 01af694e, JUMP->CLIMB deltas 5/7/11 ticks — an
+independent real-session re-proof, distinct from session 9's
+runner-judged conversion. The full write-up in SESSION12-MV4-REAL-RECORD.md
+also carries the two staging fixes for the G7 driver record:
+close_screen before any body keys (the join Server Menu screen suppresses
+all keys) and ladder[facing=west] for the x=6 support wall in stage_world
+(facing=east blocks entry at x=4.7 and CLIMB never fires).
