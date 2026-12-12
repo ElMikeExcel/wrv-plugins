@@ -125,6 +125,15 @@ public class BodyCore {
         // charge >= minCharge AND (crit) falling with fallDistance >= minFall.
         double minFall = 0.15, minCharge = 0.9, swingDist = 3.4;
         boolean leftGround = false, jumped = false;
+        // jump-pulse fix (FO-DROP-1797028447241, Dec 11, 2026): tickWork is
+        // posted every 50 ms via mc.execute and drains in bursts on the
+        // low-FPS body client, so a one-tick kJump pulse is lost before the
+        // game ever samples it (proven FO-DROP-1797024807030-CB3PROOF:
+        // crit_attack never left the ground in 5 s of fast sampling; a held
+        // jump works). The jump is therefore a timed HOLD phase, sneak-tap
+        // style: kJump stays down until leftGround is observed or
+        // jumpHoldUntilMs (>=150 ms after the jump starts) elapses.
+        long jumpHoldUntilMs = 0;
         // cb3_sequence: leg 0 = sprint-knockback, leg 1 = recover/approach, leg 2 = crit
         int leg = 0;
         final List<Object> swings = new ArrayList<>();
@@ -136,6 +145,14 @@ public class BodyCore {
     private Seq seq = null;
     private long seqSeq = 0;
     private final Map<Long, Seq> seqHistory = new LinkedHashMap<>();
+
+    // ---- G8 canonical Sequence tool (kit body/INTEGRATION.md, Dec 11, 2026) ----
+    // Generic timed step list (Sequence.java) run at START_CLIENT_TICK, before
+    // the game reads keys. Coexists with the bespoke Seq kinds above; its ids
+    // start at 900001 so sequence_status can tell the two apart.
+    private Sequence gseq = null;
+    private int nextSequenceId = 900001;
+    private final Sequence.Body seqBody = new SeqBody();
 
     // ---- Combat Mode arming (ExcelTestMode v6, Dec 8, 2026 design) ----
     // Combat Mode is a Test Mode feature: the body NEVER arms itself.
@@ -297,6 +314,19 @@ public class BodyCore {
             // everything below needs the lock
             requireLock(params);
             lastHeartbeatMs = System.currentTimeMillis();
+            // busy guard (kit INTEGRATION.md §2): while a canonical Sequence
+            // runs, driving tools refuse unless preempt is set
+            {
+                java.util.Set<String> drives = java.util.Set.of("set_keys", "look", "look_at", "attack", "attack_entity",
+                        "use", "select_hotbar", "equip", "reflex_start", "combat_start", "run_sequence");
+                if (drives.contains(method)) {
+                    boolean busy = onMain(() -> gseq != null && gseq.running());
+                    if (busy) {
+                        if (!Json.bool(params, "preempt", false)) return err("sequence_running");
+                        onMain(() -> { if (gseq != null) gseq.cancel(seqBody, "preempted by " + method); return null; });
+                    }
+                }
+            }
             switch (method) {
                 case "get_state": return ok(onMain(() -> buildState(params)));
                 case "get_frame": return ok(getFrame(params));
@@ -395,14 +425,23 @@ public class BodyCore {
                     }
                     return Json.map("cancelled", true);
                 }));
+                case "run_sequence": return ok(onMain(() -> startSequence(params)));
                 case "sequence_start": return ok(onMain(() -> sequenceStart(params)));
                 case "sequence_status": {
                     long id = (long) Json.num(params, "id", -1);
+                    if (id >= 900000) {
+                        if (gseq == null || gseq.id != (int) id) return err("unknown sequence id " + id);
+                        return ok(onMain(() -> gseq.report()));
+                    }
                     Seq q = seqHistory.get(id);
                     if (q == null) return err("unknown sequence id " + id);
                     return ok(seqJson(q));
                 }
                 case "sequence_cancel": return ok(onMain(() -> {
+                    if (gseq != null && gseq.running()) {
+                        gseq.cancel(seqBody, "cancelled by controller");
+                        return gseq.report();
+                    }
                     if (seq != null && seq.status.equals("running")) {
                         seq.status = "cancelled"; seq.detail = "cancelled by controller";
                         seq = null; clearMoveKeys();
@@ -528,7 +567,8 @@ public class BodyCore {
         boolean moving = kFwd || kBack || kLeft || kRight || kJump || kSneak || kAttack || kUse
                 || (reflex != null && reflex.status.equals("running"))
                 || (combat != null && combat.status.equals("running"))
-                || (seq != null && seq.status.equals("running"));
+                || (seq != null && seq.status.equals("running"))
+                || (gseq != null && gseq.running());
         if (moving && lockToken != null && System.currentTimeMillis() - lastHeartbeatMs > 1000) {
             IrisBodyMod.LOGGER.warn("[IrisBody] dead-man's switch fired — stopping all motion");
             if (reflex != null && reflex.status.equals("running")) {
@@ -543,6 +583,7 @@ public class BodyCore {
                 seq.status = "failed"; seq.detail = "dead-man's switch: controller heartbeat lost";
             }
             seq = null;
+            if (gseq != null && gseq.running()) gseq.cancel(seqBody, "dead-man's switch: controller heartbeat lost");
             stopAll("deadman");
         }
 
@@ -600,6 +641,7 @@ public class BodyCore {
     }
 
     private void stopAll(String why) {
+        if (gseq != null) gseq.cancel(seqBody, "stopped: " + why);
         clearMoveKeys();
         kAttack = kUse = false;
         if (seq != null && seq.status.equals("running")) {
@@ -816,6 +858,55 @@ public class BodyCore {
         return Json.map("acted", acted);
     }
 
+    // ================= G8 canonical Sequence tool (kit INTEGRATION.md) =================
+
+    /** Tick entry, called by the START_CLIENT_TICK hook in IrisBodyMod. */
+    public void onClientTickStart(Minecraft mc) {
+        if (gseq != null && gseq.running()) gseq.tick(seqBody);
+    }
+
+    private Map<String, Object> startSequence(Map<String, Object> params) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null) throw new IllegalStateException("not in world");
+        if ((reflex != null && reflex.status.equals("running"))
+                || (combat != null && combat.status.equals("running"))
+                || (seq != null && seq.status.equals("running")))
+            throw new IllegalStateException("reflex, combat or a bespoke sequence is running; cancel it first");
+        Sequence s = Sequence.parse(nextSequenceId++, params);   // throws with the reason
+        clearMoveKeys();               // also sets keysExpireAtMs = 0
+        kAttack = kUse = false;
+        applyKeys(mc);
+        gseq = s;
+        return s.report();             // status "running"
+    }
+
+    private final class SeqBody implements Sequence.Body {
+        public boolean inWorld() { Minecraft mc = Minecraft.getInstance(); return mc.player != null && mc.level != null; }
+        public boolean screenOpen() { return Minecraft.getInstance().gui.screen() != null; }
+        public void setKey(String k, boolean d) {
+            switch (k) {
+                case "forward": kFwd = d; break;  case "back": kBack = d; break;
+                case "left": kLeft = d; break;    case "right": kRight = d; break;
+                case "jump": kJump = d; break;    case "sneak": kSneak = d; break;
+                case "sprint": kSprint = d; break; case "attack": kAttack = d; break;
+                case "use": kUse = d; break;
+            }
+            applyKeys(Minecraft.getInstance());
+        }
+        public void releaseAllKeys() { clearMoveKeys(); kAttack = kUse = false; applyKeys(Minecraft.getInstance()); }
+        public String attack() { return String.valueOf(clickAction(Json.map("mode", "once"), true)); }
+        public String use() { return String.valueOf(clickAction(Json.map("mode", "once"), false)); }
+        public void look(float yaw, float pitch) { BodyCore.this.look(Json.map("yaw", yaw, "pitch", pitch)); }
+        public void lookAt(double x, double y, double z) { BodyCore.this.lookAt(Json.map("x", x, "y", y, "z", z)); }
+        public void hotbar(int slot) { selectHotbar(Json.map("slot", slot)); }
+        public boolean onGround() { return Minecraft.getInstance().player.onGround(); }
+        public boolean falling() { LocalPlayer p = Minecraft.getInstance().player;
+            return !p.onGround() && p.getDeltaMovement().y < 0 && p.fallDistance > 0; }
+        public boolean sprinting() { return Minecraft.getInstance().player.isSprinting(); }
+        public double charge() { return Minecraft.getInstance().player.getAttackStrengthScale(0.5f); }
+        public long gameTime() { return Minecraft.getInstance().level.getGameTime(); }
+    }
+
     // ================= G8 timed sequences (MV3/NPC2/CB3, Dec 11, 2026) =================
 
     private Map<String, Object> sequenceStart(Map<String, Object> params) {
@@ -946,6 +1037,25 @@ public class BodyCore {
         }
     }
 
+    // Jump hold phase (FO-DROP-1797028447241): returns true while the jump
+    // key must stay held this tick. First call arms the jump and starts the
+    // >=150 ms hold window; the hold ends as soon as the player is observed
+    // airborne (leftGround) or the window elapses, whichever comes first.
+    // Callers return while this is true and fall through to their airborne
+    // gates once it turns false.
+    private boolean holdJump(Seq q, LocalPlayer p, long now) {
+        if (!q.jumped) {
+            kJump = true; q.jumped = true;
+            q.jumpHoldUntilMs = now + 150;
+            return true;
+        }
+        if (!p.onGround()) q.leftGround = true;
+        if (q.leftGround) { kJump = false; return false; }
+        if (now < q.jumpHoldUntilMs) { kJump = true; return true; }
+        kJump = false;
+        return false;
+    }
+
     // CB3 combined sequence (FO-DROP-1797017219363-FO-DROP-1797013505247-2 /
     // FO-DROP-1797017232977): ONE tick-driven sequence producing BOTH CB3
     // witness DAMAGE lines in order. Leg 0 sprint-knockback: hold sprint+
@@ -977,12 +1087,11 @@ public class BodyCore {
             case 1 -> { // recover charge + re-approach (no sprint: a sprint swing here would corrupt leg order)
                 kSprint = false; kFwd = bbox > 2.0;
                 if (charge >= q.minCharge && bbox <= q.swingDist + 0.6) {
-                    kFwd = false; q.leg = 2; q.jumped = false; q.leftGround = false;
+                    kFwd = false; q.leg = 2; q.jumped = false; q.leftGround = false; q.jumpHoldUntilMs = 0;
                 }
             }
             case 2 -> { // falling crit, same gates as runCrit crit mode
-                if (!q.jumped) { kJump = true; q.jumped = true; return; }
-                kJump = false;
+                if (holdJump(q, p, now)) return;
                 if (!p.onGround()) q.leftGround = true;
                 if (q.leftGround && p.onGround()) { seqFinish(q, "failed", "cb3 leg2 landed before the falling swing window opened"); return; }
                 double vy = p.getDeltaMovement().y;
@@ -1036,9 +1145,9 @@ public class BodyCore {
             if (bbox <= q.swingDist && p.isSprinting() && sprintCharge >= q.minCharge) doSeqSwing(mc, p, q, target, bbox, now);
             return;
         }
-        // crit mode: one jump, then swing only while airborne and falling
-        if (!q.jumped) { kJump = true; q.jumped = true; return; }
-        kJump = false;
+        // crit mode: one jump (held, not pulsed — see holdJump), then swing
+        // only while airborne and falling
+        if (holdJump(q, p, now)) return;
         if (!p.onGround()) q.leftGround = true;
         if (q.leftGround && p.onGround()) { seqFinish(q, "failed", "landed before the falling swing window opened"); return; }
         double vy = p.getDeltaMovement().y;

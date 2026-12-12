@@ -400,3 +400,10 @@ sprint-knockback + falling-crit sequence, same gate params),
 `pickup`, `right`, `shift`, `swap`, `clone`, `throw`, `throw_stack`,
 `double`, `drag`), `press_button`, `close_screen`, `send_command`,
 `disconnect`.
+
+## Jump-pulse holdJump fix (Dec 11, 2026)
+
+- **What changed?** In BodyCore `runCrit` and `runCb3` leg 2, the one-tick `kJump` pulse could be lost on the low-FPS client before the game saw it. The fix holds `kJump` via the new `holdJump` helper until the body leaves the ground or 150 ms elapse (`Seq.jumpHoldUntilMs`).
+- **Build of record:** jar sha256 `95b4e41738b4f17135408478f9d38ab2cc51bf65cc48089e85ad63eb31c94c10` was built from the patched source (BodyCore.java `4cb49d5a`); its class bytes are identical to `7e38c3b9` (hash delta is jar container metadata only). The 95b4 binary was superseded in place by later rebuilds of the same source; the jar deposited here is `e490f65835213c285a2c8f2721baeff8e4ff5a7b7424a32e5964eb8060869c19`, holdJump-verified.
+- **Full record:** `JUMP-PULSE-FIX-EVIDENCE.md` and `REFRESH-20261211-JUMPFIX-95B4.md` in this package.
+- **Note on this deposit:** this package's sidecar and the CB3 README section above are the newer CB3 versions already deposited in commit 929ce35; they were kept rather than replaced by the older copies in the staged refresh package, so no CB3 record content is reverted by this deposit.
