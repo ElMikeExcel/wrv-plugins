@@ -1,0 +1,210 @@
+{
+  "probe_id": "MV8",
+  "title": "Walk a path through doors and terrain",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 9,
+        "tick": 8177
+      },
+      "end_mark": {
+        "line": 28,
+        "tick": 8331
+      },
+      "evidence_lines": [
+        9,
+        28
+      ],
+      "evidence_sha256": "c08671454cc2925502bc25e7002adcb43595d4903e616fc15ab0e138b8e787fc",
+      "window_ticks": 154,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            10
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            11
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 29,
+        "tick": 8374
+      },
+      "end_mark": {
+        "line": 33,
+        "tick": 8530
+      },
+      "evidence_lines": [
+        29,
+        33
+      ],
+      "evidence_sha256": "c805232ff6de942171589b0b1dc281994b195475541e028254da27edeae64380",
+      "window_ticks": 156,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            30
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            31
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        32
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 34,
+        "tick": 8574
+      },
+      "end_mark": {
+        "line": 54,
+        "tick": 8729
+      },
+      "evidence_lines": [
+        34,
+        54
+      ],
+      "evidence_sha256": "716e73b1b3c4555c166c93ac10cbc18c0a49a41e8b07d2b5e9a19a5f4c9c0d87",
+      "window_ticks": 155,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            35
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            36
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797041332033/witness-phaseC.log",
+    "line_ranges": [
+      [
+        9,
+        28
+      ],
+      [
+        29,
+        33
+      ],
+      [
+        34,
+        54
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-12T02:41:10Z"
+}

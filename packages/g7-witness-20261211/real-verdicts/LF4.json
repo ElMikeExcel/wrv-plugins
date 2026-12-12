@@ -1,0 +1,233 @@
+{
+  "probe_id": "LF4",
+  "title": "Leave and rejoin cleanly",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF4 run 1' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF4 run 2' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF4 run 3' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 4,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 676,
+        "tick": 12606
+      },
+      "end_mark": {
+        "line": 685,
+        "tick": 14763
+      },
+      "evidence_lines": [
+        676,
+        685
+      ],
+      "evidence_sha256": "5e923b1b04fdbf4962d44adedd2f15408854cb76fdab52820c975692deff7b2f",
+      "window_ticks": 2157,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [
+        682
+      ],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "QUIT",
+          "count": 1,
+          "lines": [
+            677
+          ]
+        },
+        {
+          "event": "JOIN",
+          "count": 1,
+          "lines": [
+            678
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 5,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 698,
+        "tick": 17007
+      },
+      "end_mark": {
+        "line": 703,
+        "tick": 18512
+      },
+      "evidence_lines": [
+        698,
+        703
+      ],
+      "evidence_sha256": "e0067e8eca58dc3b4e949e10310b817170ef0783a0d34e8745df1a45f865cc0d",
+      "window_ticks": 1505,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "QUIT",
+          "count": 1,
+          "lines": [
+            700
+          ]
+        },
+        {
+          "event": "JOIN",
+          "count": 1,
+          "lines": [
+            701
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 6,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 709,
+        "tick": 18599
+      },
+      "end_mark": {
+        "line": 719,
+        "tick": 20493
+      },
+      "evidence_lines": [
+        709,
+        719
+      ],
+      "evidence_sha256": "f7f638b7a5fbf40b1a801b8346e0ef6a0b1f4e13551a999dbba86bc6ebabcd8d",
+      "window_ticks": 1894,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 7,
+      "player_commands": [
+        714
+      ],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "QUIT",
+          "count": 1,
+          "lines": [
+            711
+          ]
+        },
+        {
+          "event": "JOIN",
+          "count": 1,
+          "lines": [
+            712
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF4 run 7' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF4 run 8' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF4 run 9' in the log"
+      ],
+      "time_limit_ticks": 2400
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        676,
+        685
+      ],
+      [
+        698,
+        703
+      ],
+      [
+        709,
+        719
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:57Z"
+}

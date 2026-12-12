@@ -1,0 +1,63 @@
+{
+  "id": "TM2",
+  "title": "Press several inputs in the same tick",
+  "task": "FO-DROP-1796998384872",
+  "score_now": "Partial",
+  "target": "Full",
+  "runs_required": 3,
+  "runs_found": 3,
+  "runs_passed": 3,
+  "verdict": "Full",
+  "passed": true,
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "SNEAK_ON",
+          "count": 1
+        },
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1
+        }
+      ],
+      "events_in_window": 4
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "SNEAK_ON",
+          "count": 1
+        },
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1
+        }
+      ],
+      "events_in_window": 4
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "SNEAK_ON",
+          "count": 1
+        },
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1
+        }
+      ],
+      "events_in_window": 4
+    }
+  ]
+}

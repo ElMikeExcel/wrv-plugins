@@ -1,0 +1,404 @@
+{
+  "probe_id": "TM3",
+  "title": "Keep acting between model turns (reflex/combat layer)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 511,
+        "tick": 8431
+      },
+      "end_mark": {
+        "line": 513,
+        "tick": 8458
+      },
+      "evidence_lines": [
+        511,
+        513
+      ],
+      "evidence_sha256": "fb0facf35e5c2b39003c0428d50df888fae8466ab7ee35d16c7de11c08925217",
+      "window_ticks": 27,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 514,
+        "tick": 8468
+      },
+      "end_mark": {
+        "line": 515,
+        "tick": 8494
+      },
+      "evidence_lines": [
+        514,
+        515
+      ],
+      "evidence_sha256": "ba3d09ba72ec0b940857c40c1b2346c8722bb3ff6a094c5e408ea2440e6f049e",
+      "window_ticks": 26,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 516,
+        "tick": 8506
+      },
+      "end_mark": {
+        "line": 517,
+        "tick": 8532
+      },
+      "evidence_lines": [
+        516,
+        517
+      ],
+      "evidence_sha256": "6ef28246029b1707a62db52b71f7933eb94755fb654ed2c23cb53ca86da671bc",
+      "window_ticks": 26,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 664,
+        "tick": 11895
+      },
+      "end_mark": {
+        "line": 665,
+        "tick": 11937
+      },
+      "evidence_lines": [
+        664,
+        665
+      ],
+      "evidence_sha256": "5204d1cec622f8f7a0ac89973fe3bb02ec3f89a6bdad284f23530572f579bc3d",
+      "window_ticks": 42,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 666,
+        "tick": 11945
+      },
+      "end_mark": {
+        "line": 667,
+        "tick": 11988
+      },
+      "evidence_lines": [
+        666,
+        667
+      ],
+      "evidence_sha256": "051a01c4a838ada443dff24024ef069c5e39752f5e6657c40096d465d70f1301",
+      "window_ticks": 43,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 668,
+        "tick": 11996
+      },
+      "end_mark": {
+        "line": 669,
+        "tick": 12038
+      },
+      "evidence_lines": [
+        668,
+        669
+      ],
+      "evidence_sha256": "6d0d71f654586f7d93edcbdfb91996baf6095ec54f320b93a82633b321558eae",
+      "window_ticks": 42,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 748,
+        "tick": 26740
+      },
+      "end_mark": {
+        "line": 749,
+        "tick": 26788
+      },
+      "evidence_lines": [
+        748,
+        749
+      ],
+      "evidence_sha256": "2bbc336b96b053e6b8cd63fd4e4836fe17038e1cb860b5c3cfa5a8175d24570d",
+      "window_ticks": 48,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 750,
+        "tick": 26795
+      },
+      "end_mark": {
+        "line": 751,
+        "tick": 26842
+      },
+      "evidence_lines": [
+        750,
+        751
+      ],
+      "evidence_sha256": "286e54bbd4ea21435e4f3eaf102c3a97892e8eb5cc68b8086cf907ad176adc6f",
+      "window_ticks": 47,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 752,
+        "tick": 26849
+      },
+      "end_mark": {
+        "line": 753,
+        "tick": 26896
+      },
+      "evidence_lines": [
+        752,
+        753
+      ],
+      "evidence_sha256": "23384cc415e106fdcdc0467ace33986eaaa3a329fa8e6dc95f19df330527a9bf",
+      "window_ticks": 47,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        511,
+        513
+      ],
+      [
+        514,
+        515
+      ],
+      [
+        516,
+        517
+      ],
+      [
+        664,
+        665
+      ],
+      [
+        666,
+        667
+      ],
+      [
+        668,
+        669
+      ],
+      [
+        748,
+        749
+      ],
+      [
+        750,
+        751
+      ],
+      [
+        752,
+        753
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[1] timing 'no model calls for 5s; witness records hits' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:58Z"
+}

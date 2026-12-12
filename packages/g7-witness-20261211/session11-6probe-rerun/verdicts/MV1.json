@@ -1,0 +1,191 @@
+{
+  "probe_id": "MV1",
+  "title": "Walk, strafe and back up for a set time",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 63,
+        "tick": 2676
+      },
+      "end_mark": {
+        "line": 87,
+        "tick": 2899
+      },
+      "evidence_lines": [
+        63,
+        87
+      ],
+      "evidence_sha256": "8c83fedac6b75697ef34565ccd56ad76d3fe5d340f6a981618af5d89072cb7bf",
+      "window_ticks": 223,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 10,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            64
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        65,
+        66,
+        68,
+        70,
+        72,
+        73,
+        74,
+        76,
+        78,
+        80,
+        82,
+        85
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 88,
+        "tick": 2937
+      },
+      "end_mark": {
+        "line": 112,
+        "tick": 3157
+      },
+      "evidence_lines": [
+        88,
+        112
+      ],
+      "evidence_sha256": "430c505b7bdf880d0b4394bc94e3d52c81f12cb61d85575ebf2ddfeaf3dd5ce6",
+      "window_ticks": 220,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 11,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            90
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        102,
+        104,
+        105,
+        106,
+        109
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 116,
+        "tick": 3197
+      },
+      "end_mark": {
+        "line": 131,
+        "tick": 3396
+      },
+      "evidence_lines": [
+        116,
+        131
+      ],
+      "evidence_sha256": "7911a766f3954db0047216c3e16423daaeba015ea1b4b0a9f5ddac66d56a4bb2",
+      "window_ticks": 199,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            119
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        126,
+        128
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797041332033/witness-phaseB.log",
+    "line_ranges": [
+      [
+        63,
+        87
+      ],
+      [
+        88,
+        112
+      ],
+      [
+        116,
+        131
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'move forward 2s' (not in expected_witness; not checked)",
+    "body_steps[1] timing 'strafe left 1s' (not in expected_witness; not checked)",
+    "body_steps[2] timing 'strafe right 1s' (not in expected_witness; not checked)",
+    "body_steps[3] timing 'back up 1s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-12T02:40:03Z"
+}

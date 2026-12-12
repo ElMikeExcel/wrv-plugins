@@ -1,0 +1,208 @@
+{
+  "probe_id": "NPC3",
+  "title": "Click a dialog button (GUI path; chat-component path is G-gap, excluded)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 483,
+        "tick": 8101
+      },
+      "end_mark": {
+        "line": 486,
+        "tick": 8155
+      },
+      "evidence_lines": [
+        483,
+        486
+      ],
+      "evidence_sha256": "7f1efeaaf5ede6d4efdeabfbd00f0e8f46b406fbb1ce125559d3f5da241b5d1f",
+      "window_ticks": 54,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DIALOG_BUTTON",
+          "count": 1,
+          "lines": [
+            485
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 487,
+        "tick": 8163
+      },
+      "end_mark": {
+        "line": 490,
+        "tick": 8215
+      },
+      "evidence_lines": [
+        487,
+        490
+      ],
+      "evidence_sha256": "911fef08620c126416c2891eba62f3525e13bab7612f26c81619a8084864975b",
+      "window_ticks": 52,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DIALOG_BUTTON",
+          "count": 1,
+          "lines": [
+            489
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 491,
+        "tick": 8223
+      },
+      "end_mark": {
+        "line": 494,
+        "tick": 8277
+      },
+      "evidence_lines": [
+        491,
+        494
+      ],
+      "evidence_sha256": "bde8267cf00afe0f09e837aad2a1e8951ab921db527dfe1267860cbeac02855a",
+      "window_ticks": 54,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DIALOG_BUTTON",
+          "count": 1,
+          "lines": [
+            493
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START NPC3 run 4' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START NPC3 run 5' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START NPC3 run 6' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START NPC3 run 7' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START NPC3 run 8' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START NPC3 run 9' in the log"
+      ],
+      "time_limit_ticks": 1800
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        483,
+        486
+      ],
+      [
+        487,
+        490
+      ],
+      [
+        491,
+        494
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:58Z"
+}

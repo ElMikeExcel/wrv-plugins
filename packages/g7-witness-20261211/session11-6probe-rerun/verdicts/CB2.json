@@ -1,0 +1,284 @@
+{
+  "probe_id": "CB2",
+  "title": "Hit at full charge every time",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 253,
+        "tick": 5200
+      },
+      "end_mark": {
+        "line": 278,
+        "tick": 5753
+      },
+      "evidence_lines": [
+        253,
+        278
+      ],
+      "evidence_sha256": "e733dd2400457f1c7bb7ebf56c39a50dd6cf6302d8103e7eb9e761087c08e517",
+      "window_ticks": 553,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            258
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            259
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            260
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            261
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            262
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 279,
+        "tick": 5763
+      },
+      "end_mark": {
+        "line": 301,
+        "tick": 6332
+      },
+      "evidence_lines": [
+        279,
+        301
+      ],
+      "evidence_sha256": "9db19972c1fecb434c7a9ce60e15cf57bf1898c52af0e1f6a43349a850ecadd5",
+      "window_ticks": 569,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            281
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            282
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            283
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            284
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            285
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 302,
+        "tick": 6343
+      },
+      "end_mark": {
+        "line": 321,
+        "tick": 6883
+      },
+      "evidence_lines": [
+        302,
+        321
+      ],
+      "evidence_sha256": "a5c7efb78179b8fdce570b4306da4a5fff67a6479c5ef48f8accee52cb4d2818",
+      "window_ticks": 540,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            303
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            304
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            305
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            306
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            307
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797041332033/witness-phaseB.log",
+    "line_ranges": [
+      [
+        253,
+        278
+      ],
+      [
+        279,
+        301
+      ],
+      [
+        302,
+        321
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-12T02:40:03Z"
+}

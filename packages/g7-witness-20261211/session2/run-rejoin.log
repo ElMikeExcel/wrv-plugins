@@ -1,0 +1,22 @@
+kill_client remaining: 
+LF1 1 left: True
+launched client pid 14410
+LF1 1 joined: True
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017219361-FO-DROP-1797013505247-1/rejoin.py", line 71, in <module>
+    mark(pid, "END", n)
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017219361-FO-DROP-1797013505247-1/driver.py", line 51, in mark
+    rc(f"witness mark {kind} {pid} run {n}")
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017219361-FO-DROP-1797013505247-1/driver.py", line 48, in rc
+    out = rcon.cmd(c)
+          ^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017219361-FO-DROP-1797013505247-1/driver.py", line 44, in cmd
+    _, out = self._read()
+             ^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017219361-FO-DROP-1797013505247-1/driver.py", line 38, in _read
+    (ln,) = struct.unpack("<i", recvn(4))
+                                ^^^^^^^^
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017219361-FO-DROP-1797013505247-1/driver.py", line 35, in recvn
+    if not c: raise ConnectionError("rcon eof")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionError: rcon eof
