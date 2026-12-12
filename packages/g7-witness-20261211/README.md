@@ -65,3 +65,13 @@ Update (Dec 11, 2026, FO-DROP-1797028447242): the SESSION-6 CB3 conversion recor
 Update (Dec 11, 2026, FO-DROP-1797030231267): the SESSION-7 CB3 conversion records are now deposited — session7-cb3-45of48/ (verdict CB3 PASS/Full round 16 jump-crit, drivers driver15/driver16, witness segments r15-r16 + full witness logs, evidence record). Result at that session's close: 45 Full / 3 Partial of 48 (CB3 converted on IrisWitness d51e672a: reach fixed by zombie-at-x=1 geometry in round 15, repeatable crit via the jump arc in round 16). This is a historical-state deposit; the package's current tally remains per UPDATED-VERDICTS-RECORD.md. See SESSION7-CB3-45OF48-RECORD.md.
 
 Update (Dec 11, 2026, FO-DROP-1797032823719): the SESSION-8 G8 canonical-kit checklist + Sequence build records are now deposited — session8-g8-sequence/ (run_g8.py, sendlogs CB3/MV3/NPC2, witness segments witness-fresh.log / witness-seq3.log / witness-seq7.log + full witness-r7.log, all 13 verdicts/G8-*.json, run logs, sequence-build/ with SEQUENCE-BUILD-RECORD.md + diff + patched/build-backup sources, evidence record). Result: chain mode MV3 GAP / NPC2 GAP / CB3 FAIL_OTHER (K6 witness-field semantics only) -> decide BUILD; Sequence tool built (IrisBody jar 64cff3fc), acceptance 3 PASS; sequence-mode reruns MV3 PASS 3/3 (round 7) and NPC2 PASS 3/3 (round 3). This is a G8-series deposit; the package's G7 tally remains per UPDATED-VERDICTS-RECORD.md (47 Full / 1 Partial of 48). See SESSION8-G8-SEQUENCE-RECORD.md.
+
+Update (Dec 11, 2026, FO-DROP-1797034980670): the IrisWitness 1.1.0 fix is now
+deposited — witness-plugin/ source carries BLOCK_CHANGE for in-place block
+transforms (via=transform, US3) and DAMAGE for player-shot projectiles
+(via=projectile), plus the Dec 11 JUMP handler; build/IrisWitness-1.1.0.jar
+(12,382 B, sha256 01af694e9588874d0693adc91ef4fc5e30866115ac19219f7ea2e9fc27de2e06)
+supersedes the 1.0.0 jar for mirror use (1.0.0 retained as historical).
+witness-plugin/README.md refreshed; full write-up in
+BLOCK-CHANGE-PROJECTILE-FIX-RECORD.md. Mirror install of 1.1.0 is a separate
+filed follow-on, not part of this deposit.

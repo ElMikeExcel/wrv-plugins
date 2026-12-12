@@ -1,10 +1,15 @@
 package com.excelmc.iriswitness;
 
+import com.destroystokyo.paper.event.player.PlayerJumpEvent;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -87,6 +92,14 @@ public final class WitnessListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
+    public void onJump(PlayerJumpEvent e) {
+        // Paper's dedicated jump event (fires once per real jump, incl. the
+        // 1-block ledge step MV4 probes). Added Dec 11, 2026 (G7 attempt 3):
+        // MV4's expected JUMP event had no emitter in attempts 1-2.
+        plugin.log("JUMP", e.getPlayer().getName(), "");
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onSneak(PlayerToggleSneakEvent e) {
         plugin.log(e.isSneaking() ? "SNEAK_ON" : "SNEAK_OFF", e.getPlayer().getName(), "");
     }
@@ -151,6 +164,17 @@ public final class WitnessListener implements Listener {
                     + " amount=" + IrisWitness.fmt(e.getFinalDamage())
                     + " attack_cooldown=" + IrisWitness.fmt(p.getAttackCooldown())
                     + " crit=" + crit + " cause=" + e.getCause());
+        } else if (e.getDamager() instanceof Projectile) {
+            // Ranged hits: the damager is the projectile, not the player.
+            // Attribute the hit to the player who shot it (FO-DROP-1797028168654).
+            Projectile proj = (Projectile) e.getDamager();
+            if (proj.getShooter() instanceof Player) {
+                Player p = (Player) proj.getShooter();
+                plugin.log("DAMAGE", p.getName(), "target=" + e.getEntity().getType()
+                        + " amount=" + IrisWitness.fmt(e.getFinalDamage())
+                        + " via=projectile projectile=" + proj.getType()
+                        + " cause=" + e.getCause());
+            }
         }
     }
 
@@ -240,6 +264,55 @@ public final class WitnessListener implements Listener {
     public void onPlace(BlockPlaceEvent e) {
         plugin.log("BLOCK_CHANGE", e.getPlayer().getName(), "block=" + e.getBlock().getType()
                 + " face=" + e.getBlockAgainst().getType());
+    }
+
+    /** True when using {@code tool} on {@code block} can transform the block
+     *  in place (hoe tilling, shovel pathing, axe stripping) rather than
+     *  placing a new block. Bukkit has no generic block-transform event and
+     *  these actions never fire BlockPlaceEvent, so BLOCK_CHANGE for them
+     *  must be detected by comparing the block before/after the use
+     *  (FO-DROP-1797028168654; audit FO-DROP-1797021398858, probe US3). */
+    private static boolean isTransformUse(Material tool, Material block) {
+        String t = tool.name();
+        String b = block.name();
+        if (t.endsWith("_HOE")) {
+            return block == Material.DIRT || block == Material.GRASS_BLOCK
+                    || block == Material.COARSE_DIRT || block == Material.ROOTED_DIRT
+                    || block == Material.DIRT_PATH;
+        }
+        if (t.endsWith("_SHOVEL")) {
+            return block == Material.GRASS_BLOCK || block == Material.DIRT
+                    || block == Material.COARSE_DIRT || block == Material.ROOTED_DIRT
+                    || block == Material.GRAVEL || block == Material.SAND;
+        }
+        if (t.endsWith("_AXE")) {
+            return b.endsWith("_LOG") || b.endsWith("_WOOD") || b.endsWith("_STEM")
+                    || b.endsWith("_HYPHAE") || block == Material.BAMBOO_BLOCK;
+        }
+        return false;
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onTransformUse(PlayerInteractEvent e) {
+        if (e.getAction() != Action.RIGHT_CLICK_BLOCK) return;
+        Block clicked = e.getClickedBlock();
+        if (clicked == null || e.getItem() == null) return;
+        Material tool = e.getItem().getType();
+        Material before = clicked.getType();
+        if (!isTransformUse(tool, before)) return;
+        // Capture the pre-use state now (MONITOR: the transform is already
+        // applied or queued); re-read the same block one tick later and emit
+        // BLOCK_CHANGE only if its type actually changed — no false lines
+        // for failed uses (e.g. hoeing with air above the block denied).
+        final Location loc = clicked.getLocation().clone();
+        final String playerName = e.getPlayer().getName();
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            Material after = loc.getBlock().getType();
+            if (after != before) {
+                plugin.log("BLOCK_CHANGE", playerName, "block=" + after
+                        + " from=" + before + " via=transform item=" + tool);
+            }
+        }, 1L);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

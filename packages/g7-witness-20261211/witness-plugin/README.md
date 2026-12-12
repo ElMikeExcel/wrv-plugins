@@ -29,3 +29,16 @@ leftover is `plugins/IrisWitness/witness.log`, which can be deleted.
 What stays unchanged: everything else on the server — no gameplay, economy,
 or permission behaviour changes. Commands default to op-only and exist for
 the test harness, not for players.
+
+## Update — version 1.1.0 (Dec 11, 2026, FO-DROP-1797028168654)
+Two witness gaps closed (see ../BLOCK-CHANGE-PROJECTILE-FIX-RECORD.md):
+- BLOCK_CHANGE now also fires for in-place block transforms (hoe tilling, shovel
+  pathing, axe stripping): the listener compares the clicked block's type before
+  the use and 1 tick later and emits `BLOCK_CHANGE ... via=transform` only when
+  the type actually changed. This is what the US3 probe judges.
+- DAMAGE now also fires for player-shot projectiles: a ranged hit is attributed
+  to the shooting player and emitted with `via=projectile projectile=<type>`.
+- The Dec 11 JUMP handler (PlayerJumpEvent, for MV4) is included; nothing else
+  changed. Current jar: build/IrisWitness-1.1.0.jar, sha256
+  01af694e9588874d0693adc91ef4fc5e30866115ac19219f7ea2e9fc27de2e06.
+  The 1.0.0 jar remains in build/ as the historical deposit.
