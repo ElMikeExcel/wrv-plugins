@@ -1,0 +1,7 @@
+# Minimal substance evidence — FO-DROP-1797041332033
+Task: re-run the 6 still-Partial IrisWitness probes x3 (CB2 MV1 MV2 MV4 MV5 MV8) with the staging fixes from FO-DROP-1797038315574, mirror only.
+Applied: sessions session.py/session2.py/session3.py/session7.py (+ experiments) in this work dir; movement delta FOUND and fixed (join auto-opens Server Menu screen -> BodyCore.applyKeys suppresses all movement keys while a screen is open; close_screen after take_control + before every run, screen=None verified). CB2: clean arena + NoAI target + HP verified (attack hp_before=1024 first attack all runs; RCON proximity-selector data-get = 1024.0f). MV5 tp inside window. MV8: peaceful segment + door reset. MV4: diagonal ladder approach on 1.1.0.
+Builds: d51e672afd2b3b8258f129e22c4e0978cbe44ad0b2f44c883745ec2821d2a891 (CB2/MV1/MV2/MV5/MV8), 01af694e9588874d0693adc91ef4fc5e30866115ac19219f7ea2e9fc27de2e06 / IrisWitness 1.1.0 (MV4).
+Legs banked: ALL 6 PASS 3/3 — MV1, MV2, MV5, CB2 (witness-phaseB.log), MV8 (witness-phaseC.log), MV4 (witness-phaseF.log); verdicts in verdicts/. Full detail: evidence-record.md in this work dir.
+Cleanup: mirror restored as-found (1.1.0 active, d51e .bak, witness.log restored 591748 bytes, session log archived on mirror as witness.log.bak-1797041332033-session), mirror stopped, client closed, TestMode/combat off, difficulty Normal.
+Paperwork owed: full evidence write-up follow-on (drop filed).

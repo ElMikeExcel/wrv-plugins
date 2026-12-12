@@ -75,3 +75,30 @@ supersedes the 1.0.0 jar for mirror use (1.0.0 retained as historical).
 witness-plugin/README.md refreshed; full write-up in
 BLOCK-CHANGE-PROJECTILE-FIX-RECORD.md. Mirror install of 1.1.0 is a separate
 filed follow-on, not part of this deposit.
+
+Update (Dec 11, 2026, FO-DROP-1797039712011): the SESSION-9 MV4 conversion
+records are now deposited — session9-mv4-full/ (verdict MV4 PASS/Full 3/3 as
+judged in that session on IrisWitness-1.1.0.jar 01af694e, drivers
+driver_mv4.py/driver_mv4b.py, witness segments witness-seg-mv4.log /
+witness-seg-mv4-round2.log, run logs, evidence record). MV4 was the sole
+remaining Partial in the package's authoritative distinct tally
+(UPDATED-VERDICTS-RECORD.md, 47 Full / 1 Partial); the origin session's own
+evidence states 44 of 48 Full at its close — both counts are recorded
+honestly in SESSION9-MV4-RECORD.md. That record also carries the two staging
+gotchas for future sessions: close_screen after body join (the Server Menu
+screen blocks all movement) and the stage_world ladder facing=east is
+unclimbable (re-place facing=west). See SESSION9-MV4-RECORD.md.
+
+Update (Dec 11, 2026, FO-DROP-1797042123603): the SESSION-10 CB3 re-run
+records are now deposited — session10-cb3-rerun-restage/ (drivers
+driver_cb3r.py-driver_cb3r4.py, run logs run.log-run4.log, witness segments
+witness-segment.log (rounds 1-2) + witness-segment4.log (round 4),
+judge-round4.json, evidence record). Result: CB3 PASS 3/3 with the detail
+rule at the RE-STAGED base (30,101,0) on IrisWitness d51e672a — a re-proof
+deposit; CB3 was already Full in the authoritative tally, which is
+unchanged. Two tool rules are recorded in SESSION10-CB3-RERUN-RECORD.md:
+(1) swing_dist 3.8 fix — swing_dist 3.4 at the proven geometry fails run
+3's falling leg (2/3); 3.8 passes 3/3; (2) cb3_sequence name rule — pass
+the entity type-id (name="zombie"), never a custom/display name
+(name="Target" resolves to the raw CustomName JSON and never matches).
+See SESSION10-CB3-RERUN-RECORD.md.

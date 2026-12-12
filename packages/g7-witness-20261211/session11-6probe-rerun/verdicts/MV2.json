@@ -1,0 +1,185 @@
+{
+  "probe_id": "MV2",
+  "title": "Sprint and sprint-jump",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 134,
+        "tick": 3437
+      },
+      "end_mark": {
+        "line": 145,
+        "tick": 3598
+      },
+      "evidence_lines": [
+        134,
+        145
+      ],
+      "evidence_sha256": "01d80ef0d2eb84e07403e5efc60100191f16401a82d04758c22a11ff984bf88a",
+      "window_ticks": 161,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            135
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            136
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        139,
+        140
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 148,
+        "tick": 3634
+      },
+      "end_mark": {
+        "line": 158,
+        "tick": 3780
+      },
+      "evidence_lines": [
+        148,
+        158
+      ],
+      "evidence_sha256": "b3b4a73715f67bd01a5e1578e23f8d9c31cec99c7f351a7a3f6268e905076b9d",
+      "window_ticks": 146,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            150
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            151
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        152,
+        153
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 161,
+        "tick": 3820
+      },
+      "end_mark": {
+        "line": 170,
+        "tick": 3962
+      },
+      "evidence_lines": [
+        161,
+        170
+      ],
+      "evidence_sha256": "881c0f2b4c4ef4af8b26a52fe426cdada937321a5cef572984aa72046fc4f40a",
+      "window_ticks": 142,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            162
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            163
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        165,
+        166
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797041332033/witness-phaseB.log",
+    "line_ranges": [
+      [
+        134,
+        145
+      ],
+      [
+        148,
+        158
+      ],
+      [
+        161,
+        170
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'sprint forward 2s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-12T02:40:03Z"
+}
