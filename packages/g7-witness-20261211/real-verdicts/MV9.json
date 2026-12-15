@@ -1,0 +1,349 @@
+{
+  "probe_id": "MV9",
+  "title": "Change world by portal / dungeon teleporter",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 448,
+        "tick": 7266
+      },
+      "end_mark": {
+        "line": 453,
+        "tick": 7448
+      },
+      "evidence_lines": [
+        448,
+        453
+      ],
+      "evidence_sha256": "70b18cf03d94d64115372679f395d76ca7e6cd5ecb6e09b95c8886417d51c9de",
+      "window_ticks": 182,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 3,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": [
+        452
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 456,
+        "tick": 7468
+      },
+      "end_mark": {
+        "line": 459,
+        "tick": 7659
+      },
+      "evidence_lines": [
+        456,
+        459
+      ],
+      "evidence_sha256": "0b9a7647adb9c7474c83ac9ffab12343be1cb7b1a5dd19ba094d799b2f81a334",
+      "window_ticks": 191,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": [
+        458
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 462,
+        "tick": 7680
+      },
+      "end_mark": {
+        "line": 465,
+        "tick": 7876
+      },
+      "evidence_lines": [
+        462,
+        465
+      ],
+      "evidence_sha256": "cd54f66f12dbbba27e3ecba88bd807e19e8d2ba1371593cdc0a621cf76104de0",
+      "window_ticks": 196,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": [
+        464
+      ]
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START MV9 run 4' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START MV9 run 5' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START MV9 run 6' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1, WORLD_CHANGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 778,
+        "tick": 27970
+      },
+      "end_mark": {
+        "line": 779,
+        "tick": 28383
+      },
+      "evidence_lines": [
+        778,
+        779
+      ],
+      "evidence_sha256": "b9edf56e1cfa1f00e7ce7500328a23e2bd0454215445464599fb820235fe66b5",
+      "window_ticks": 413,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1, WORLD_CHANGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 780,
+        "tick": 28402
+      },
+      "end_mark": {
+        "line": 781,
+        "tick": 28815
+      },
+      "evidence_lines": [
+        780,
+        781
+      ],
+      "evidence_sha256": "8557c5071f893aa62fcb38552b4633f59cb8f2e133fd2693cb725e850e05703f",
+      "window_ticks": 413,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1, WORLD_CHANGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 782,
+        "tick": 28834
+      },
+      "end_mark": {
+        "line": 783,
+        "tick": 29245
+      },
+      "evidence_lines": [
+        782,
+        783
+      ],
+      "evidence_sha256": "b37e453975e8bb1a162a9e2c55d20268f5a2ff9ffdced1ca6546e585f2797a88",
+      "window_ticks": 411,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        448,
+        453
+      ],
+      [
+        456,
+        459
+      ],
+      [
+        462,
+        465
+      ],
+      [
+        778,
+        779
+      ],
+      [
+        780,
+        781
+      ],
+      [
+        782,
+        783
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:58Z"
+}

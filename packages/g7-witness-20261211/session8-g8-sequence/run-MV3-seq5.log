@@ -1,0 +1,92 @@
+{'controlled': True, 'generation': 32, 'controller': 'g8-canonical'}
+body state: True {'x': 0.5, 'y': 101, 'z': -0.8365927459620348} health 20
+setup: fill -2 100 -3 2 104 3 minecraft:air -> Successfully filled 12 block(s)
+setup: fill -1 100 -1 1 100 2 minecraft:stone -> Successfully filled 12 block(s)
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Target has no effects to remove
+reset: effect give MikeExcel minecraft:instant_health 1 5 true -> Applied effect Instant Health to MikeExcel
+reset: tp MikeExcel 0.5 101 0.5 180 0 -> Teleported MikeExcel to 0.500000, 101.000000, 0.500000
+MV3 run 1 driver rc=0
+     "tick": 6,
+        "game_time": 92606528,
+        "on_ground": true,
+        "sprinting": false,
+        "charge": 1,
+        "result": "keys set"
+      },
+      {
+        "step": 4,
+        "op": "keys",
+        "tick": 20,
+        "game_time": 92606542,
+        "on_ground": true,
+        "sprinting": false,
+        "charge": 1,
+        "result": "keys set"
+      },
+      {
+        "step": 5,
+        "op": "keys",
+        "tick": 60,
+        "game_time": 92606582,
+        "on_ground": true,
+        "sprinting": false,
+        "charge": 1,
+        "result": "keys set"
+      }
+    ]
+  }
+}
+
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Target has no effects to remove
+reset: effect give MikeExcel minecraft:instant_health 1 5 true -> Applied effect Instant Health to MikeExcel
+reset: tp MikeExcel 0.5 101 0.5 180 0 -> Teleported MikeExcel to 0.500000, 101.000000, 0.500000
+MV3 run 2 driver rc=0
+     "tick": 6,
+        "game_time": 92606658,
+        "on_ground": true,
+        "sprinting": false,
+        "charge": 1,
+        "result": "keys set"
+      },
+      {
+        "step": 4,
+        "op": "keys",
+        "tick": 20,
+        "game_time": 92606672,
+        "on_ground": true,
+        "sprinting": false,
+        "charge": 1,
+        "result": "keys set"
+      },
+      {
+        "step": 5,
+        "op": "keys",
+        "tick": 60,
+        "game_time": 92606712,
+        "on_ground": true,
+        "sprinting": false,
+        "charge": 1,
+        "result": "keys set"
+      }
+    ]
+  }
+}
+
+reset: gamemode survival MikeExcel -> 
+reset: effect clear MikeExcel -> Target has no effects to remove
+reset: effect give MikeExcel minecraft:instant_health 1 5 true -> Applied effect Instant Health to MikeExcel
+reset: tp MikeExcel 0.5 101 0.5 180 0 -> Teleported MikeExcel to 0.500000, 101.000000, 0.500000
+MV3 run 3 driver rc=1
+
+STDERR: , in release
+    self.call("release_control")
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797026133736/kit-canonical/driver/g8_driver.py", line 144, in call
+    return self._rpc(self._main, method, p)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797026133736/kit-canonical/driver/g8_driver.py", line 135, in _rpc
+    raise ConnectionError("control channel closed during %s" % method)
+ConnectionError: control channel closed during release_control
+
+RUN_G8 DONE MV3

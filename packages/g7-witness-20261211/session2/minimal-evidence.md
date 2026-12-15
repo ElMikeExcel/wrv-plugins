@@ -1,0 +1,9 @@
+# Minimal evidence FO-DROP-1797017219361-FO-DROP-1797013505247-1
+Task: SESSION body session on the MIRROR performing body_steps INSIDE the MARK windows for the 34 remaining Partial probes, 3/3 runs each via runner/run_probe.py against the fresh witness.log; CB3 detail_rule checked.
+Build: IrisWitness-1.0.0.jar sha256 d51e672afd2b3b8258f129e22c4e0978cbe44ad0b2f44c883745ec2821d2a891 (re-verified on mirror this session).
+Applied: mirror restarted (schtasks WRV-G7-Mirror-1797013295532), body (re)joined as MikeExcel de-opped; all 34 probes run inside MARK START/END windows across 4 driver rounds + rejoin cycles for LF1/LF4; fresh session log segment (1903 lines) judged with run_probe.py.
+Result: 26 of 34 converted to Full (BK1 CB1 CB2 CB4 CB5 ENT2 GUI1 GUI2 GUI3 GUI4 GUI5 GUI8 INV2 INV3 INV6 LF1 LF4 LK3 MV1 NPC1 NPC3 TM2 TM3 US1 US3 VIS7) — cumulative 40/48 Full. Verdict files updated for the 34 in work-FO-DROP-1796998384872/verdicts/; prior 14 Full verdicts restored from the records package and verified.
+Root causes fixed en route (full detail in evidence-record.md): player persisted dead/Downed blocking all actions; RCON world-edits landing in the wrong world (platform never under the player); combat gating bypassed with raw attack clicks.
+Honest remainder (8 Partial, follow-on drops filed): CB3 (sprint-knockback leg unreliable; crit=true produced), LF2 (Downed/DeathProtection stack blocks DEATH event), MV2/MV5/MV8 (MOVE_DISTANCE threshold vs window), MV4 (IrisWitness has no JUMP handler — build gap), MV9 (no EM teleporter staged; portal did not transport), US2 (CONSUME never fired despite hunger+eat).
+Paperwork still owed: records deposit of the updated verdict set + this session's drivers/logs (filed as follow-on drop).
+Cleanup: body closed, mirror stopped (verified), live server untouched.

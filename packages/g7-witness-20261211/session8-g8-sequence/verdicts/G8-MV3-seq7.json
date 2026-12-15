@@ -1,0 +1,392 @@
+{
+  "probe_id": "MV3",
+  "plan_for": "MV3",
+  "player": "MikeExcel",
+  "proof_result": "PASS",
+  "runner_overall_on_valid_runs": "PASS",
+  "valid_runs": 3,
+  "runs_required": 3,
+  "runs": [
+    {
+      "run": 1,
+      "result": "PASS",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          2,
+          9
+        ],
+        "evidence_sha256": "558d021d3005c10f7cb3bd96865aa2340e1e95e912b3e4744516e8f478c3a26d"
+      },
+      "checks": [
+        {
+          "id": "C1",
+          "status": "PASS",
+          "detail": "3 clean pair(s)",
+          "pairs": [
+            {
+              "on": [
+                3,
+                2043
+              ],
+              "off": [
+                4,
+                2045
+              ],
+              "held_ticks": 2
+            },
+            {
+              "on": [
+                5,
+                2045
+              ],
+              "off": [
+                6,
+                2048
+              ],
+              "held_ticks": 3
+            },
+            {
+              "on": [
+                7,
+                2062
+              ],
+              "off": [
+                8,
+                2101
+              ],
+              "held_ticks": 39
+            }
+          ],
+          "class": "timing",
+          "desc": "The server saw exactly three separate presses (tap, tap, hold): ON/OFF strictly alternating, no flicker, no merged taps"
+        },
+        {
+          "id": "C2",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 5",
+          "ticks": 2,
+          "lines": [
+            3,
+            5
+          ],
+          "class": "timing",
+          "desc": "Tap 2 pressed under 300 ms after tap 1, in server ticks (5 ticks = 250 ms; planned 4)"
+        },
+        {
+          "id": "C3a",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            3,
+            4
+          ],
+          "class": "timing",
+          "desc": "Tap 1 is a tap: held 4 ticks or less (planned 2)"
+        },
+        {
+          "id": "C3b",
+          "status": "PASS",
+          "detail": "3 ticks (150 ms); allowed 0 to 4",
+          "ticks": 3,
+          "lines": [
+            5,
+            6
+          ],
+          "class": "timing",
+          "desc": "Tap 2 is a tap: held 4 ticks or less (planned 2)"
+        },
+        {
+          "id": "C4",
+          "status": "PASS",
+          "detail": "39 ticks (1950 ms); allowed 38 to 42",
+          "ticks": 39,
+          "lines": [
+            7,
+            8
+          ],
+          "class": "timing",
+          "desc": "The hold lasts 2 s: 40 ticks, plus or minus 2"
+        },
+        {
+          "id": "C5",
+          "status": "PASS",
+          "detail": "14 ticks (700 ms); allowed 6 to 30",
+          "ticks": 14,
+          "lines": [
+            6,
+            7
+          ],
+          "class": "timing",
+          "desc": "The hold is its own press, clearly after the taps (planned 14 ticks)"
+        },
+        {
+          "id": "C6",
+          "status": "PASS",
+          "detail": "none of DAMAGE_TAKEN, DEATH",
+          "class": "ledge",
+          "desc": "No fall: the body took no damage while walking into the edge sneaking (the drop is 4 blocks or more)"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "result": "PASS",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          10,
+          17
+        ],
+        "evidence_sha256": "ef700c575f60f92d9d7a69328ba884c7ae90f34a793116c3a84f51602613a08a"
+      },
+      "checks": [
+        {
+          "id": "C1",
+          "status": "PASS",
+          "detail": "3 clean pair(s)",
+          "pairs": [
+            {
+              "on": [
+                11,
+                2173
+              ],
+              "off": [
+                12,
+                2175
+              ],
+              "held_ticks": 2
+            },
+            {
+              "on": [
+                13,
+                2177
+              ],
+              "off": [
+                14,
+                2179
+              ],
+              "held_ticks": 2
+            },
+            {
+              "on": [
+                15,
+                2194
+              ],
+              "off": [
+                16,
+                2234
+              ],
+              "held_ticks": 40
+            }
+          ],
+          "class": "timing",
+          "desc": "The server saw exactly three separate presses (tap, tap, hold): ON/OFF strictly alternating, no flicker, no merged taps"
+        },
+        {
+          "id": "C2",
+          "status": "PASS",
+          "detail": "4 ticks (200 ms); allowed 0 to 5",
+          "ticks": 4,
+          "lines": [
+            11,
+            13
+          ],
+          "class": "timing",
+          "desc": "Tap 2 pressed under 300 ms after tap 1, in server ticks (5 ticks = 250 ms; planned 4)"
+        },
+        {
+          "id": "C3a",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            11,
+            12
+          ],
+          "class": "timing",
+          "desc": "Tap 1 is a tap: held 4 ticks or less (planned 2)"
+        },
+        {
+          "id": "C3b",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            13,
+            14
+          ],
+          "class": "timing",
+          "desc": "Tap 2 is a tap: held 4 ticks or less (planned 2)"
+        },
+        {
+          "id": "C4",
+          "status": "PASS",
+          "detail": "40 ticks (2000 ms); allowed 38 to 42",
+          "ticks": 40,
+          "lines": [
+            15,
+            16
+          ],
+          "class": "timing",
+          "desc": "The hold lasts 2 s: 40 ticks, plus or minus 2"
+        },
+        {
+          "id": "C5",
+          "status": "PASS",
+          "detail": "15 ticks (750 ms); allowed 6 to 30",
+          "ticks": 15,
+          "lines": [
+            14,
+            15
+          ],
+          "class": "timing",
+          "desc": "The hold is its own press, clearly after the taps (planned 14 ticks)"
+        },
+        {
+          "id": "C6",
+          "status": "PASS",
+          "detail": "none of DAMAGE_TAKEN, DEATH",
+          "class": "ledge",
+          "desc": "No fall: the body took no damage while walking into the edge sneaking (the drop is 4 blocks or more)"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "result": "PASS",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          18,
+          25
+        ],
+        "evidence_sha256": "3c3a107acb029abc5b9bbe9b7d8a5f39d72adebae5122e34a0cee655703c0310"
+      },
+      "checks": [
+        {
+          "id": "C1",
+          "status": "PASS",
+          "detail": "3 clean pair(s)",
+          "pairs": [
+            {
+              "on": [
+                19,
+                2318
+              ],
+              "off": [
+                20,
+                2320
+              ],
+              "held_ticks": 2
+            },
+            {
+              "on": [
+                21,
+                2323
+              ],
+              "off": [
+                22,
+                2325
+              ],
+              "held_ticks": 2
+            },
+            {
+              "on": [
+                23,
+                2338
+              ],
+              "off": [
+                24,
+                2379
+              ],
+              "held_ticks": 41
+            }
+          ],
+          "class": "timing",
+          "desc": "The server saw exactly three separate presses (tap, tap, hold): ON/OFF strictly alternating, no flicker, no merged taps"
+        },
+        {
+          "id": "C2",
+          "status": "PASS",
+          "detail": "5 ticks (250 ms); allowed 0 to 5",
+          "ticks": 5,
+          "lines": [
+            19,
+            21
+          ],
+          "class": "timing",
+          "desc": "Tap 2 pressed under 300 ms after tap 1, in server ticks (5 ticks = 250 ms; planned 4)"
+        },
+        {
+          "id": "C3a",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            19,
+            20
+          ],
+          "class": "timing",
+          "desc": "Tap 1 is a tap: held 4 ticks or less (planned 2)"
+        },
+        {
+          "id": "C3b",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            21,
+            22
+          ],
+          "class": "timing",
+          "desc": "Tap 2 is a tap: held 4 ticks or less (planned 2)"
+        },
+        {
+          "id": "C4",
+          "status": "PASS",
+          "detail": "41 ticks (2050 ms); allowed 38 to 42",
+          "ticks": 41,
+          "lines": [
+            23,
+            24
+          ],
+          "class": "timing",
+          "desc": "The hold lasts 2 s: 40 ticks, plus or minus 2"
+        },
+        {
+          "id": "C5",
+          "status": "PASS",
+          "detail": "13 ticks (650 ms); allowed 6 to 30",
+          "ticks": 13,
+          "lines": [
+            22,
+            23
+          ],
+          "class": "timing",
+          "desc": "The hold is its own press, clearly after the taps (planned 14 ticks)"
+        },
+        {
+          "id": "C6",
+          "status": "PASS",
+          "detail": "none of DAMAGE_TAKEN, DEATH",
+          "class": "ledge",
+          "desc": "No fall: the body took no damage while walking into the edge sneaking (the drop is 4 blocks or more)"
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    "Position at the edge at the end of the hold: needs a position snap, and the snap kinds are not described yet"
+  ],
+  "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797031125567/witness-seq7.log",
+  "checker_version": "1.0.0",
+  "judged_at_utc": "2026-12-11T23:45:54Z"
+}

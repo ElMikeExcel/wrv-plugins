@@ -1,0 +1,19 @@
+{'controlled': True, 'generation': 1, 'controller': 'cb3rerun-1797039025236'}
+CANARY health: 20
+move_to result: {"id": 1, "status": "done", "detail": "reached target within radius 0.6", "target": {"x": 34.5, "z": 0.5}, "radius": 0.6, "distance": 0.0782509203105306}
+move_to pos before/after: {'x': 30.5, 'y': 101, 'z': 0.5} -> {'x': 34.59756693919082, 'y': 101, 'z': 0.5}
+staged pos: {'x': 29.5, 'y': 104, 'z': 0.5} health: 20
+cb3_sequence name='Target': {"id": 1, "kind": "cb3_sequence", "status": "failed", "detail": "no matching LivingEntity within max_dist", "elapsed_ms": 1423, "leg": 1, "target_type": "minecraft:zombie", "target_name": "{\"text\":\"Target\"}", "swings": [{"mode": "sprint-knockback", "at_ms": 1797041771137, "vy": -0.0784000015258789, "fall_distance": 0, "charge": 1, "bbox_distance": 2.970836730177835, "falling": false, "sprinting": true, "on_ground": true, "target_hp_before": 200}]}
+staged pos: {'x': 29.5, 'y': 104, 'z': 0.5} health: 20
+cb3_sequence name='zombie': {"id": 2, "kind": "cb3_sequence", "status": "done", "detail": "cb3_sequence: sprint-knockback then falling crit on minecraft:zombie swings=2", "elapsed_ms": 3024, "leg": 2, "target_type": "minecraft:zombie", "target_name": "\u2764\u2764\u2764\u2764\u2764\u2764\u2764\u2764\u2764\u2764", "swings": [{"mode": "sprint-knockback", "at_ms": 1797041776734, "vy": -0.0784000015258789, "fall_distance": 0, "charge": 1, "bbox_distance": 2.970836730177835, "falling": false, "sprinting": true, "on_ground": true, "target_hp_before": 20}, {"mode": "crit", "at_ms": 1797041778515, "vy": -0.3739040364667221, "fal
+NAME-MATCH winner: zombie
+staged pos: {'x': 29.5, 'y': 104, 'z': 0.5} health: 20
+CB3 run 1 cb3_sequence: {"id": 3, "kind": "cb3_sequence", "status": "done", "detail": "cb3_sequence: sprint-knockback then falling crit on minecraft:zombie swings=2", "elapsed_ms": 3173, "leg": 2, "target_type": "minecraft:zombie", "target_name": "{\"text\":\"Target\"}", "swings": [{"mode": "sprint-knockback", "at_ms": 1797041784411, "vy": -0.0784000015258789, "fall_distance": 0, "charge": 1, "bbox_distance": 3.256235009498353, "falling": false, "sprinting": true, "on_ground": true, "target_hp_before": 2.779998779296875}, {"mode": "crit", "at_ms": 1797041786037, "vy": -0.3739040364667221, "fall_distance": 0.757002450
+DONE CB3 run 1
+staged pos: {'x': 29.5, 'y': 104, 'z': 0.5} health: 20
+CB3 run 2 cb3_sequence: {"id": 4, "kind": "cb3_sequence", "status": "done", "detail": "cb3_sequence: sprint-knockback then falling crit on minecraft:zombie swings=2", "elapsed_ms": 2988, "leg": 2, "target_type": "minecraft:zombie", "target_name": "\u2764\u2764\u2764\u2764\u2764\u2764\u2764\u2764\u2764\u2764", "swings": [{"mode": "sprint-knockback", "at_ms": 1797041793139, "vy": -0.0784000015258789, "fall_distance": 0, "charge": 1, "bbox_distance": 3.104146123650685, "falling": false, "sprinting": true, "on_ground": true, "target_hp_before": 20}, {"mode": "crit", "at_ms": 1797041794832, "vy": -0.4448259643949201, "fal
+DONE CB3 run 2
+staged pos: {'x': 29.5, 'y': 104, 'z': 0.5} health: 20
+CB3 run 3 cb3_sequence: {"id": 5, "kind": "cb3_sequence", "status": "failed", "detail": "cb3 leg2 landed before the falling swing window opened", "elapsed_ms": 3027, "leg": 2, "target_type": "minecraft:zombie", "target_name": "{\"text\":\"Target\"}", "swings": [{"mode": "sprint-knockback", "at_ms": 1797041801709, "vy": -0.0784000015258789, "fall_distance": 0, "charge": 1, "bbox_distance": 2.970836730177835, "falling": false, "sprinting": true, "on_ground": true, "target_hp_before": 2.779998779296875}]}
+DONE CB3 run 3
+CB3 RERUN COMPLETE winner=zombie

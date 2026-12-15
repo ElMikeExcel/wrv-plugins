@@ -1,0 +1,208 @@
+{
+  "probe_id": "US1",
+  "title": "Use a block without placing one",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 518,
+        "tick": 8542
+      },
+      "end_mark": {
+        "line": 520,
+        "tick": 8567
+      },
+      "evidence_lines": [
+        518,
+        520
+      ],
+      "evidence_sha256": "758c2b510ab54516252e34532e8579b0a6f3f988bfc8e3abe787c90c0f97238c",
+      "window_ticks": 25,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            519
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 521,
+        "tick": 8575
+      },
+      "end_mark": {
+        "line": 523,
+        "tick": 8600
+      },
+      "evidence_lines": [
+        521,
+        523
+      ],
+      "evidence_sha256": "8fea50f18cb6f43cd76568c2170b74149aa294fa787bb38d817807359af7a0ab",
+      "window_ticks": 25,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            522
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 524,
+        "tick": 8608
+      },
+      "end_mark": {
+        "line": 526,
+        "tick": 8632
+      },
+      "evidence_lines": [
+        524,
+        526
+      ],
+      "evidence_sha256": "705d6f5c03996a9dd6973f61f0b10334767d9720c8e3e94df884e1642200529f",
+      "window_ticks": 24,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            525
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START US1 run 4' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START US1 run 5' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START US1 run 6' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START US1 run 7' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START US1 run 8' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START US1 run 9' in the log"
+      ],
+      "time_limit_ticks": 1200
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        518,
+        520
+      ],
+      [
+        521,
+        523
+      ],
+      [
+        524,
+        526
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:58Z"
+}

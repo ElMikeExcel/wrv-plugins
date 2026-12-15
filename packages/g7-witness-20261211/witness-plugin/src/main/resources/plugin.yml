@@ -1,0 +1,14 @@
+name: IrisWitness
+version: 1.1.0
+main: com.excelmc.iriswitness.IrisWitness
+api-version: '1.21'
+description: Mirror-only server-side witness for IrisBody capability probes (G7). Observe-only; never cancels or modifies events.
+commands:
+  witness:
+    description: Witness harness commands (mark / snap) - staging only, never a probe step
+    usage: /witness mark <label> | /witness snap <KIND> <player>
+    permission: iriswitness.admin
+permissions:
+  iriswitness.admin:
+    description: Allows use of the witness harness commands
+    default: op

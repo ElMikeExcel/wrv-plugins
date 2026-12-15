@@ -1,0 +1,189 @@
+{
+  "probe_id": "MV5",
+  "title": "Swim and surface",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "OUT_OF_ORDER",
+      "problems": [
+        "OUT_OF_ORDER: all events present but not in the expected order"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 882,
+        "tick": 15952
+      },
+      "end_mark": {
+        "line": 886,
+        "tick": 16000
+      },
+      "evidence_lines": [
+        882,
+        886
+      ],
+      "evidence_sha256": "d1933b36f3674bdfdf489da490b5161c8e58a9df00d106dae55fab074a5ddd99",
+      "window_ticks": 48,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "lines": [
+            885
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": [
+        884
+      ],
+      "observed_order": [
+        [
+          884,
+          "MOVE_DISTANCE"
+        ],
+        [
+          885,
+          "SWIM"
+        ]
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: SWIM seen 0 of 1, MOVE_DISTANCE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 887,
+        "tick": 16004
+      },
+      "end_mark": {
+        "line": 888,
+        "tick": 16054
+      },
+      "evidence_lines": [
+        887,
+        888
+      ],
+      "evidence_sha256": "b023ba073778fcc543eb09a7846626e30eef9bf39359a6571086c80bf219e5b3",
+      "window_ticks": 50,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: SWIM seen 0 of 1, MOVE_DISTANCE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 889,
+        "tick": 16057
+      },
+      "end_mark": {
+        "line": 890,
+        "tick": 16105
+      },
+      "evidence_lines": [
+        889,
+        890
+      ],
+      "evidence_sha256": "c625a359c27519da33bf66b5e5323e3ac3ea16b7dd26c2d4d19bf351b3b52d3c",
+      "window_ticks": 48,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "SWIM",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        882,
+        886
+      ],
+      [
+        887,
+        888
+      ],
+      [
+        889,
+        890
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:35:02Z"
+}

@@ -1,0 +1,179 @@
+{
+  "probe_id": "TM2",
+  "title": "Press several inputs in the same tick",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 1,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 415,
+        "tick": 11794
+      },
+      "end_mark": {
+        "line": 422,
+        "tick": 11835
+      },
+      "evidence_lines": [
+        415,
+        422
+      ],
+      "evidence_sha256": "bda0f8fd7b65c8f007b5d62f0ecba54e50eef9078d40557d05653e514b2b3ce9",
+      "window_ticks": 41,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SNEAK_ON",
+          "count": 1,
+          "lines": [
+            419
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 425,
+        "tick": 11838
+      },
+      "end_mark": {
+        "line": 432,
+        "tick": 11875
+      },
+      "evidence_lines": [
+        425,
+        432
+      ],
+      "evidence_sha256": "471b6f0f1fbabd88fca6fbba3b7d075117703808107050214c5917fe865f9896",
+      "window_ticks": 37,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SNEAK_ON",
+          "count": 1,
+          "lines": [
+            428
+          ]
+        },
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            430
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 433,
+        "tick": 11879
+      },
+      "end_mark": {
+        "line": 441,
+        "tick": 11921
+      },
+      "evidence_lines": [
+        433,
+        441
+      ],
+      "evidence_sha256": "6d0784e33ae9cb6b05db749dc111d10ffe17de8570947dd65999995a6fde45b9",
+      "window_ticks": 42,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SNEAK_ON",
+          "count": 1,
+          "lines": [
+            437
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        415,
+        422
+      ],
+      [
+        425,
+        432
+      ],
+      [
+        433,
+        441
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:31:33Z"
+}

@@ -1,0 +1,156 @@
+{
+  "probe_id": "GUI3",
+  "title": "Click a menu slot (PICKUP type proven; other types are G1's acceptance)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 1,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INVENTORY_CLICK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 545,
+        "tick": 12496
+      },
+      "end_mark": {
+        "line": 549,
+        "tick": 12548
+      },
+      "evidence_lines": [
+        545,
+        549
+      ],
+      "evidence_sha256": "820d7122146879cb79490a2ec08bcbd0f1489088f8dc585971edd3f756d1775c",
+      "window_ticks": 52,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 3,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INVENTORY_CLICK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INVENTORY_CLICK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 553,
+        "tick": 12551
+      },
+      "end_mark": {
+        "line": 563,
+        "tick": 12626
+      },
+      "evidence_lines": [
+        553,
+        563
+      ],
+      "evidence_sha256": "429bebc54d49f1a430274efd4d882d39febfe1066660a4337736f16f21cdc15d",
+      "window_ticks": 75,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 9,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INVENTORY_CLICK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 564,
+        "tick": 12633
+      },
+      "end_mark": {
+        "line": 577,
+        "tick": 12710
+      },
+      "evidence_lines": [
+        564,
+        577
+      ],
+      "evidence_sha256": "bec317533140c220e27ec380a14bb9fb953362e7b5ad690c201a923d527e7197",
+      "window_ticks": 77,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 11,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INVENTORY_CLICK",
+          "count": 1,
+          "lines": [
+            576
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        545,
+        549
+      ],
+      [
+        553,
+        563
+      ],
+      [
+        564,
+        577
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:32:13Z"
+}

@@ -1,0 +1,392 @@
+{
+  "probe_id": "NPC2",
+  "plan_for": "NPC2",
+  "player": "MikeExcel",
+  "proof_result": "FAIL_OTHER",
+  "runner_overall_on_valid_runs": "PASS",
+  "valid_runs": 3,
+  "runs_required": 3,
+  "runs": [
+    {
+      "run": 1,
+      "result": "FAIL_OTHER",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          38,
+          63
+        ],
+        "evidence_sha256": "065ba7fda05212f3be7452af39f6f02370ca2d1a0f8053cdebe4cd40c6566d8d"
+      },
+      "checks": [
+        {
+          "id": "N1",
+          "status": "FAIL",
+          "detail": "INTERACT_ENTITY not seen",
+          "class": "dialog_open",
+          "desc": "The body right-clicked an entity before the first tap (assumes the witness logs an NPC right-click as INTERACT_ENTITY)"
+        },
+        {
+          "id": "N2",
+          "status": "PASS",
+          "detail": "3 clean pair(s)",
+          "pairs": [
+            {
+              "on": [
+                49,
+                28844
+              ],
+              "off": [
+                50,
+                28845
+              ],
+              "held_ticks": 1
+            },
+            {
+              "on": [
+                55,
+                28875
+              ],
+              "off": [
+                56,
+                28877
+              ],
+              "held_ticks": 2
+            },
+            {
+              "on": [
+                59,
+                28903
+              ],
+              "off": [
+                60,
+                28905
+              ],
+              "held_ticks": 2
+            }
+          ],
+          "class": "timing",
+          "desc": "The server saw exactly three separate taps"
+        },
+        {
+          "id": "N3a",
+          "status": "PASS",
+          "detail": "1 ticks (50 ms); allowed 0 to 4",
+          "ticks": 1,
+          "lines": [
+            49,
+            50
+          ],
+          "class": "timing",
+          "desc": "Tap 1 held 4 ticks or less"
+        },
+        {
+          "id": "N3b",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            55,
+            56
+          ],
+          "class": "timing",
+          "desc": "Tap 2 held 4 ticks or less"
+        },
+        {
+          "id": "N3c",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            59,
+            60
+          ],
+          "class": "timing",
+          "desc": "Tap 3 held 4 ticks or less"
+        },
+        {
+          "id": "N4a",
+          "status": "PASS",
+          "detail": "31 ticks (1550 ms); allowed 26 to 34",
+          "ticks": 31,
+          "lines": [
+            49,
+            55
+          ],
+          "class": "timing",
+          "desc": "Taps 1 and 2 are 1.5 s apart, plus or minus 4 ticks"
+        },
+        {
+          "id": "N4b",
+          "status": "PASS",
+          "detail": "28 ticks (1400 ms); allowed 26 to 34",
+          "ticks": 28,
+          "lines": [
+            55,
+            59
+          ],
+          "class": "timing",
+          "desc": "Taps 2 and 3 are 1.5 s apart, plus or minus 4 ticks"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "result": "FAIL_OTHER",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          77,
+          104
+        ],
+        "evidence_sha256": "b7301ea6eb5a84a912cc2b035255224840cbbdb05b2d982ed92349003becf4d5"
+      },
+      "checks": [
+        {
+          "id": "N1",
+          "status": "FAIL",
+          "detail": "INTERACT_ENTITY not seen",
+          "class": "dialog_open",
+          "desc": "The body right-clicked an entity before the first tap (assumes the witness logs an NPC right-click as INTERACT_ENTITY)"
+        },
+        {
+          "id": "N2",
+          "status": "PASS",
+          "detail": "3 clean pair(s)",
+          "pairs": [
+            {
+              "on": [
+                89,
+                29036
+              ],
+              "off": [
+                90,
+                29039
+              ],
+              "held_ticks": 3
+            },
+            {
+              "on": [
+                95,
+                29068
+              ],
+              "off": [
+                96,
+                29068
+              ],
+              "held_ticks": 0
+            },
+            {
+              "on": [
+                102,
+                29096
+              ],
+              "off": [
+                103,
+                29098
+              ],
+              "held_ticks": 2
+            }
+          ],
+          "class": "timing",
+          "desc": "The server saw exactly three separate taps"
+        },
+        {
+          "id": "N3a",
+          "status": "PASS",
+          "detail": "3 ticks (150 ms); allowed 0 to 4",
+          "ticks": 3,
+          "lines": [
+            89,
+            90
+          ],
+          "class": "timing",
+          "desc": "Tap 1 held 4 ticks or less"
+        },
+        {
+          "id": "N3b",
+          "status": "PASS",
+          "detail": "0 ticks (0 ms); allowed 0 to 4",
+          "ticks": 0,
+          "lines": [
+            95,
+            96
+          ],
+          "class": "timing",
+          "desc": "Tap 2 held 4 ticks or less"
+        },
+        {
+          "id": "N3c",
+          "status": "PASS",
+          "detail": "2 ticks (100 ms); allowed 0 to 4",
+          "ticks": 2,
+          "lines": [
+            102,
+            103
+          ],
+          "class": "timing",
+          "desc": "Tap 3 held 4 ticks or less"
+        },
+        {
+          "id": "N4a",
+          "status": "PASS",
+          "detail": "32 ticks (1600 ms); allowed 26 to 34",
+          "ticks": 32,
+          "lines": [
+            89,
+            95
+          ],
+          "class": "timing",
+          "desc": "Taps 1 and 2 are 1.5 s apart, plus or minus 4 ticks"
+        },
+        {
+          "id": "N4b",
+          "status": "PASS",
+          "detail": "28 ticks (1400 ms); allowed 26 to 34",
+          "ticks": 28,
+          "lines": [
+            95,
+            102
+          ],
+          "class": "timing",
+          "desc": "Taps 2 and 3 are 1.5 s apart, plus or minus 4 ticks"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "result": "FAIL_OTHER",
+      "runner": {
+        "verdict": "PASS",
+        "reason": "PASS",
+        "problems": [],
+        "evidence_lines": [
+          121,
+          147
+        ],
+        "evidence_sha256": "2151690799b24c29e4701d9dc32f04659ee23b9e06c265d02a9a1f4c0d91aeb3"
+      },
+      "checks": [
+        {
+          "id": "N1",
+          "status": "FAIL",
+          "detail": "INTERACT_ENTITY not seen",
+          "class": "dialog_open",
+          "desc": "The body right-clicked an entity before the first tap (assumes the witness logs an NPC right-click as INTERACT_ENTITY)"
+        },
+        {
+          "id": "N2",
+          "status": "PASS",
+          "detail": "3 clean pair(s)",
+          "pairs": [
+            {
+              "on": [
+                132,
+                29227
+              ],
+              "off": [
+                133,
+                29228
+              ],
+              "held_ticks": 1
+            },
+            {
+              "on": [
+                139,
+                29256
+              ],
+              "off": [
+                140,
+                29259
+              ],
+              "held_ticks": 3
+            },
+            {
+              "on": [
+                143,
+                29287
+              ],
+              "off": [
+                144,
+                29290
+              ],
+              "held_ticks": 3
+            }
+          ],
+          "class": "timing",
+          "desc": "The server saw exactly three separate taps"
+        },
+        {
+          "id": "N3a",
+          "status": "PASS",
+          "detail": "1 ticks (50 ms); allowed 0 to 4",
+          "ticks": 1,
+          "lines": [
+            132,
+            133
+          ],
+          "class": "timing",
+          "desc": "Tap 1 held 4 ticks or less"
+        },
+        {
+          "id": "N3b",
+          "status": "PASS",
+          "detail": "3 ticks (150 ms); allowed 0 to 4",
+          "ticks": 3,
+          "lines": [
+            139,
+            140
+          ],
+          "class": "timing",
+          "desc": "Tap 2 held 4 ticks or less"
+        },
+        {
+          "id": "N3c",
+          "status": "PASS",
+          "detail": "3 ticks (150 ms); allowed 0 to 4",
+          "ticks": 3,
+          "lines": [
+            143,
+            144
+          ],
+          "class": "timing",
+          "desc": "Tap 3 held 4 ticks or less"
+        },
+        {
+          "id": "N4a",
+          "status": "PASS",
+          "detail": "29 ticks (1450 ms); allowed 26 to 34",
+          "ticks": 29,
+          "lines": [
+            132,
+            139
+          ],
+          "class": "timing",
+          "desc": "Taps 1 and 2 are 1.5 s apart, plus or minus 4 ticks"
+        },
+        {
+          "id": "N4b",
+          "status": "PASS",
+          "detail": "31 ticks (1550 ms); allowed 26 to 34",
+          "ticks": 31,
+          "lines": [
+            139,
+            143
+          ],
+          "class": "timing",
+          "desc": "Taps 2 and 3 are 1.5 s apart, plus or minus 4 ticks"
+        }
+      ]
+    }
+  ],
+  "not_checked": [
+    "That the dialog actually advanced three lines. The witness has no dialog event; this needs a server-side record from the dialog plugin (open fact). Until then NPC2 can prove the taps, not the advance."
+  ],
+  "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797031125567/witness-seq2.log",
+  "checker_version": "1.0.0",
+  "judged_at_utc": "2026-12-11T23:40:29Z"
+}

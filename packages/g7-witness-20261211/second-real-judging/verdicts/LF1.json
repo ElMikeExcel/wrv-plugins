@@ -1,0 +1,237 @@
+{
+  "probe_id": "LF1",
+  "title": "Join by address and accept resource pack",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 1,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF1 run 1' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF1 run 2' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF1 run 3' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 4,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 689,
+        "tick": 15218
+      },
+      "end_mark": {
+        "line": 692,
+        "tick": 16864
+      },
+      "evidence_lines": [
+        689,
+        692
+      ],
+      "evidence_sha256": "6fff81bd1e694971b8512734d5f841e6fdac2e29fda9288c892711b8ff64da42",
+      "window_ticks": 1646,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "JOIN",
+          "count": 1,
+          "lines": [
+            690
+          ]
+        },
+        {
+          "event": "RESOURCE_PACK",
+          "count": 1,
+          "lines": [
+            691
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "OVERLAPPING_RUN",
+      "problems": [
+        "OVERLAPPING_RUN: another START/END mark at line 723",
+        "TOO_SLOW: the sequence only completes after 2400 ticks (120s)"
+      ],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 722,
+        "tick": 20614
+      },
+      "end_mark": {
+        "line": 726,
+        "tick": 23899
+      },
+      "evidence_lines": [
+        722,
+        726
+      ],
+      "evidence_sha256": "289110b1a441151f55afec241e41f42888d4bcabd3dfaa9595eccf31cb8539e0",
+      "window_ticks": 3285,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [
+        724,
+        725
+      ],
+      "matched": [],
+      "missing": [
+        {
+          "event": "JOIN",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "RESOURCE_PACK",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "OVERLAPPING_RUN",
+      "problems": [
+        "OVERLAPPING_RUN: another START/END mark at line 726",
+        "TOO_SLOW: the sequence only completes after 2400 ticks (120s)"
+      ],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 723,
+        "tick": 21448
+      },
+      "end_mark": {
+        "line": 727,
+        "tick": 23900
+      },
+      "evidence_lines": [
+        723,
+        727
+      ],
+      "evidence_sha256": "69d71ecde3ca07ec81ccff51fc8696d5685bf7c99be3408158083ef5cdf79563",
+      "window_ticks": 2452,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [
+        724,
+        725
+      ],
+      "matched": [],
+      "missing": [
+        {
+          "event": "JOIN",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "RESOURCE_PACK",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF1 run 7' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF1 run 8' in the log"
+      ],
+      "time_limit_ticks": 2400
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START LF1 run 9' in the log"
+      ],
+      "time_limit_ticks": 2400
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        689,
+        692
+      ],
+      [
+        722,
+        726
+      ],
+      [
+        723,
+        727
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:57Z"
+}

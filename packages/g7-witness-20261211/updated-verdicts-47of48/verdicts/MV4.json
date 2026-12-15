@@ -1,0 +1,187 @@
+{
+  "probe_id": "MV4",
+  "title": "Jump, step up, climb ladders/vines",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1,
+        "tick": 5250
+      },
+      "end_mark": {
+        "line": 10,
+        "tick": 5360
+      },
+      "evidence_lines": [
+        1,
+        10
+      ],
+      "evidence_sha256": "002a0c2b1365424d1925cb36d35701823c4c384be93f7f4c33542d52ae1163c5",
+      "window_ticks": 110,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 3,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "lines": [
+            3
+          ]
+        },
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "lines": [
+            5
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 11,
+        "tick": 5372
+      },
+      "end_mark": {
+        "line": 20,
+        "tick": 5488
+      },
+      "evidence_lines": [
+        11,
+        20
+      ],
+      "evidence_sha256": "6bdfec2abf53f78e24358fe17005e3ab912e78c441bcf7d22f697db7616cb95c",
+      "window_ticks": 116,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 3,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "lines": [
+            13
+          ]
+        },
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "lines": [
+            15
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        14,
+        17,
+        18
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 21,
+        "tick": 5500
+      },
+      "end_mark": {
+        "line": 30,
+        "tick": 5614
+      },
+      "evidence_lines": [
+        21,
+        30
+      ],
+      "evidence_sha256": "bc5cb44e97cc352d8beeef48af64ac195afc3bece6a7e21c021d9e9ce1d3e126",
+      "window_ticks": 114,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 3,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "lines": [
+            23
+          ]
+        },
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "lines": [
+            25
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        24,
+        27,
+        28
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797037026074/witness-seg-mv4-round2.log",
+    "line_ranges": [
+      [
+        1,
+        10
+      ],
+      [
+        11,
+        20
+      ],
+      [
+        21,
+        30
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-12T01:41:02Z"
+}

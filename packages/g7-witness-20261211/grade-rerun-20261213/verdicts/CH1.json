@@ -1,0 +1,183 @@
+{
+  "probe_id": "CH1",
+  "title": "Chat and run commands as the player (no op)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: COMMAND seen 0 of 1, CHAT seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 135,
+        "tick": 10267
+      },
+      "end_mark": {
+        "line": 136,
+        "tick": 10272
+      },
+      "evidence_lines": [
+        135,
+        136
+      ],
+      "evidence_sha256": "6169b6531f6590f4a32f1d3897fdb1dd416d569de1f7e8347961692650d1920a",
+      "window_ticks": 5,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "COMMAND",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "CHAT",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CHAT seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 138,
+        "tick": 10276
+      },
+      "end_mark": {
+        "line": 140,
+        "tick": 10283
+      },
+      "evidence_lines": [
+        138,
+        140
+      ],
+      "evidence_sha256": "d33855b71fb07b456130ef1eb3f7b3c413af7415668546024a012ed5a40308dc",
+      "window_ticks": 7,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [
+        139
+      ],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "COMMAND",
+          "count": 1,
+          "lines": [
+            139
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "CHAT",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CHAT seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 141,
+        "tick": 10287
+      },
+      "end_mark": {
+        "line": 143,
+        "tick": 10294
+      },
+      "evidence_lines": [
+        141,
+        143
+      ],
+      "evidence_sha256": "e3f1e8bbe54d04a27052ba31f9c917bf81a29b8abcb238f1bcd0c8443a5ac708",
+      "window_ticks": 7,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [
+        142
+      ],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "COMMAND",
+          "count": 1,
+          "lines": [
+            142
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "CHAT",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        135,
+        136
+      ],
+      [
+        138,
+        140
+      ],
+      [
+        141,
+        143
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:30:11Z"
+}

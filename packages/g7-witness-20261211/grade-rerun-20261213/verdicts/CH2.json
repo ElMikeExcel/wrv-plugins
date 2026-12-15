@@ -1,0 +1,157 @@
+{
+  "probe_id": "CH2",
+  "title": "Read chat with sender/system messages (server copy is judge)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CHAT seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 122,
+        "tick": 10092
+      },
+      "end_mark": {
+        "line": 123,
+        "tick": 10099
+      },
+      "evidence_lines": [
+        122,
+        123
+      ],
+      "evidence_sha256": "4875b5c57f4e7276f1401b98eadb7fa21043f44621101959c94e5e49af4fb7aa",
+      "window_ticks": 7,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "CHAT",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CHAT seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 124,
+        "tick": 10103
+      },
+      "end_mark": {
+        "line": 125,
+        "tick": 10107
+      },
+      "evidence_lines": [
+        124,
+        125
+      ],
+      "evidence_sha256": "9630dbbfbdd115bc0a84dd80f95c77a53b6ec0a4d7d1e58efee4dbf7cb26a1bd",
+      "window_ticks": 4,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "CHAT",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CHAT seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 126,
+        "tick": 10110
+      },
+      "end_mark": {
+        "line": 127,
+        "tick": 10114
+      },
+      "evidence_lines": [
+        126,
+        127
+      ],
+      "evidence_sha256": "db24568c30af959b9c8a6ac34c695dd3e262ac817f10519a64291dc965489dbe",
+      "window_ticks": 4,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "CHAT",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        122,
+        123
+      ],
+      [
+        124,
+        125
+      ],
+      [
+        126,
+        127
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:30:03Z"
+}

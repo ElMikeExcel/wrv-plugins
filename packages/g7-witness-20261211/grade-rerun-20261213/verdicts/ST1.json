@@ -1,0 +1,154 @@
+{
+  "probe_id": "ST1",
+  "title": "Read health/hunger/saturation/XP/pos/facing/world/mode (server is judge)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 19,
+        "tick": 8938
+      },
+      "end_mark": {
+        "line": 21,
+        "tick": 8963
+      },
+      "evidence_lines": [
+        19,
+        21
+      ],
+      "evidence_sha256": "77dcd9e2e80b1649ba45a782a355e3ef38358002f97cb08113bb6285487abfe8",
+      "window_ticks": 25,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "STATE_SNAPSHOT",
+          "count": 1,
+          "lines": [
+            20
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 22,
+        "tick": 8965
+      },
+      "end_mark": {
+        "line": 24,
+        "tick": 8988
+      },
+      "evidence_lines": [
+        22,
+        24
+      ],
+      "evidence_sha256": "1c7ca9767762c6f3be405d0a9b32e8e2b0cd22c3ca533a7a7854cdd53e523ebe",
+      "window_ticks": 23,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "STATE_SNAPSHOT",
+          "count": 1,
+          "lines": [
+            23
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 25,
+        "tick": 8992
+      },
+      "end_mark": {
+        "line": 27,
+        "tick": 9015
+      },
+      "evidence_lines": [
+        25,
+        27
+      ],
+      "evidence_sha256": "1a0802b695aa78aa57f4dfd42437d3d898871e01dfe412c76d439afa3c11dd11",
+      "window_ticks": 23,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "STATE_SNAPSHOT",
+          "count": 1,
+          "lines": [
+            26
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        19,
+        21
+      ],
+      [
+        22,
+        24
+      ],
+      [
+        25,
+        27
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:29:09Z"
+}

@@ -1,0 +1,154 @@
+{
+  "probe_id": "INV1",
+  "title": "Read inventory/armor/offhand (server copy is judge)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 28,
+        "tick": 9114
+      },
+      "end_mark": {
+        "line": 30,
+        "tick": 9138
+      },
+      "evidence_lines": [
+        28,
+        30
+      ],
+      "evidence_sha256": "ded8fb6a21352d5490625672187389439322e20cbde93b461f50966c05d9326c",
+      "window_ticks": 24,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INVENTORY_SNAPSHOT",
+          "count": 1,
+          "lines": [
+            29
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 31,
+        "tick": 9141
+      },
+      "end_mark": {
+        "line": 33,
+        "tick": 9165
+      },
+      "evidence_lines": [
+        31,
+        33
+      ],
+      "evidence_sha256": "bf3d58afd41a06ed2d5f1d4aa1c87b7aa41041ab36f1fae1da6c2b5b30e75a19",
+      "window_ticks": 24,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INVENTORY_SNAPSHOT",
+          "count": 1,
+          "lines": [
+            32
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 34,
+        "tick": 9167
+      },
+      "end_mark": {
+        "line": 36,
+        "tick": 9190
+      },
+      "evidence_lines": [
+        34,
+        36
+      ],
+      "evidence_sha256": "83d60d800e3fda6bfd6ac2f88bfb1b8bb9560c897ecbadb8c2970fa811aedfe3",
+      "window_ticks": 23,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INVENTORY_SNAPSHOT",
+          "count": 1,
+          "lines": [
+            35
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        28,
+        30
+      ],
+      [
+        31,
+        33
+      ],
+      [
+        34,
+        36
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:29:20Z"
+}

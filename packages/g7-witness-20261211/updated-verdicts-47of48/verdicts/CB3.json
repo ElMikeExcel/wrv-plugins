@@ -1,0 +1,246 @@
+{
+  "probe_id": "CB3",
+  "title": "Crit (falling) hit and sprint-knockback hit sequence",
+  "task": "FO-DROP-1797007025614",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": false
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs, AND the detail_rule holds in every run.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 2,
+        "tick": 9375
+      },
+      "end_mark": {
+        "line": 11,
+        "tick": 9451
+      },
+      "evidence_lines": [
+        2,
+        11
+      ],
+      "evidence_sha256": "72475d7953c1bbcceba02e8cc5881f9d1bfb4c858f033a5528eeab45f304aba0",
+      "window_ticks": 76,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            3
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            7
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            10
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 13,
+        "tick": 9542
+      },
+      "end_mark": {
+        "line": 21,
+        "tick": 9616
+      },
+      "evidence_lines": [
+        13,
+        21
+      ],
+      "evidence_sha256": "9d9b3916598ad0a446b57c8bfef76853e3a677c6e94fa1639d4aa2fa3dd2614b",
+      "window_ticks": 74,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            14
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            17
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            20
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 23,
+        "tick": 9708
+      },
+      "end_mark": {
+        "line": 32,
+        "tick": 9787
+      },
+      "evidence_lines": [
+        23,
+        32
+      ],
+      "evidence_sha256": "6af34cb574e6c8c0c55e462804c987b1ba057d2e1765403af0128e0544330079",
+      "window_ticks": 79,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            24
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            27
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            31
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797024807030-CB3PROOF/witness-seg-round3.log",
+    "line_ranges": [
+      [
+        2,
+        11
+      ],
+      [
+        13,
+        21
+      ],
+      [
+        23,
+        32
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T22:32:52Z",
+  "detail_rule_check": {
+    "checked_by": "FO-DROP-1797024807030-CB3PROOF session leg (manual, per probe detail_rule)",
+    "build": "IrisBody-0.1.0.jar sha256 2f461bba0b5b51bd6124f08b483640f1a139cff37b54b3f3cb42bf158694a7d9 (cb3_sequence)",
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797024807030-CB3PROOF/witness-seg-round3.log",
+    "result": "PASS 3/3",
+    "runs": [
+      {
+        "run": 1,
+        "damage1": {
+          "tick": 9403,
+          "crit": false,
+          "sprint_on_tick": 9378,
+          "sprint_off_tick": 9408,
+          "sprinting_at_impact": true
+        },
+        "damage2": {
+          "tick": 9435,
+          "crit": true
+        }
+      },
+      {
+        "run": 2,
+        "damage1": {
+          "tick": 9569,
+          "crit": false,
+          "sprint_on_tick": 9549,
+          "sprint_off_tick": 9574,
+          "sprinting_at_impact": true
+        },
+        "damage2": {
+          "tick": 9603,
+          "crit": true
+        }
+      },
+      {
+        "run": 3,
+        "damage1": {
+          "tick": 9739,
+          "crit": false,
+          "sprint_on_tick": 9715,
+          "sprint_off_tick": 9743,
+          "sprinting_at_impact": true
+        },
+        "damage2": {
+          "tick": 9771,
+          "crit": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "probe_id": "MV1",
+  "title": "Walk, strafe and back up for a set time",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 2,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: MOVE_DISTANCE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 144,
+        "tick": 10360
+      },
+      "end_mark": {
+        "line": 149,
+        "tick": 10396
+      },
+      "evidence_lines": [
+        144,
+        149
+      ],
+      "evidence_sha256": "c79906273f33afd72115066d4bb094f7fdfea85eb38615ba8fd5f6f55cd150b0",
+      "window_ticks": 36,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 150,
+        "tick": 10400
+      },
+      "end_mark": {
+        "line": 152,
+        "tick": 10424
+      },
+      "evidence_lines": [
+        150,
+        152
+      ],
+      "evidence_sha256": "3517b36725070f1f374b2635d83e3b993f196f49840f5a21e234bb7f7dda0201",
+      "window_ticks": 24,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            151
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 153,
+        "tick": 10427
+      },
+      "end_mark": {
+        "line": 160,
+        "tick": 10464
+      },
+      "evidence_lines": [
+        153,
+        160
+      ],
+      "evidence_sha256": "7d23b752cd668fac4c1ca0a1430db062942b1c2db88e25590fcf30a99d11fba5",
+      "window_ticks": 37,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            158
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        144,
+        149
+      ],
+      [
+        150,
+        152
+      ],
+      [
+        153,
+        160
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'move forward 2s' (not in expected_witness; not checked)",
+    "body_steps[1] timing 'strafe left 1s' (not in expected_witness; not checked)",
+    "body_steps[2] timing 'strafe right 1s' (not in expected_witness; not checked)",
+    "body_steps[3] timing 'back up 1s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:30:21Z"
+}

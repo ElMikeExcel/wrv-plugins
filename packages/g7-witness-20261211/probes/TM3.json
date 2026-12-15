@@ -1,0 +1,25 @@
+{
+  "id": "TM3",
+  "title": "Keep acting between model turns (reflex/combat layer)",
+  "task": "FO-DROP-1796998384872",
+  "score_now": "Partial",
+  "target": "Full",
+  "runs_required": 3,
+  "time_limit_s": 90,
+  "player_path_only": true,
+  "no_op": true,
+  "mirror_only": true,
+  "setup": "Staging/setup may use admin tools BEFORE the run starts (snapshot first, body plays as MikeExcel, de-opped). No staging tool may perform any probe step.",
+  "body_steps": [
+    "combat_start staged mob",
+    "no model calls for 5s; witness records hits"
+  ],
+  "expected_witness": [
+    {
+      "event": "DAMAGE",
+      "count": 1
+    }
+  ],
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "verdict_file": "verdicts/TM3.json"
+}

@@ -1,0 +1,155 @@
+{
+  "probe_id": "GUI1",
+  "title": "Open a menu by NPC/command/item/block",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 2,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 450,
+        "tick": 11989
+      },
+      "end_mark": {
+        "line": 459,
+        "tick": 12037
+      },
+      "evidence_lines": [
+        450,
+        459
+      ],
+      "evidence_sha256": "882227261f78d727fa741b1cfc79a08d5111a96e7f7a81e97938a13857ce3b59",
+      "window_ticks": 48,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 7,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "OPEN_INVENTORY",
+          "count": 1,
+          "lines": [
+            457
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: OPEN_INVENTORY seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 461,
+        "tick": 12040
+      },
+      "end_mark": {
+        "line": 481,
+        "tick": 12115
+      },
+      "evidence_lines": [
+        461,
+        481
+      ],
+      "evidence_sha256": "565feee57b284bd273e6071ccf0ddda0441949a57c00c6402b74b7f1a82a9c58",
+      "window_ticks": 75,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 19,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "OPEN_INVENTORY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 482,
+        "tick": 12119
+      },
+      "end_mark": {
+        "line": 495,
+        "tick": 12168
+      },
+      "evidence_lines": [
+        482,
+        495
+      ],
+      "evidence_sha256": "2f7699184673e53fe1534c53bd5e501e859153aea86ea0476a6c4121ec5c1075",
+      "window_ticks": 49,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 11,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "OPEN_INVENTORY",
+          "count": 1,
+          "lines": [
+            487
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        450,
+        459
+      ],
+      [
+        461,
+        481
+      ],
+      [
+        482,
+        495
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:31:45Z"
+}

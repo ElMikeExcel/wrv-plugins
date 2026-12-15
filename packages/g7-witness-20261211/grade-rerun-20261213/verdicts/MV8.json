@@ -1,0 +1,191 @@
+{
+  "probe_id": "MV8",
+  "title": "Walk a path through doors and terrain",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 894,
+        "tick": 16173
+      },
+      "end_mark": {
+        "line": 917,
+        "tick": 16345
+      },
+      "evidence_lines": [
+        894,
+        917
+      ],
+      "evidence_sha256": "40aaf0a44c8c06f48be8785abc6ccc69161393e7472352c1c16d0a764d5eacb7",
+      "window_ticks": 172,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 14,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            898
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            900
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        896,
+        905,
+        906,
+        913,
+        915,
+        916
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 918,
+        "tick": 16349
+      },
+      "end_mark": {
+        "line": 962,
+        "tick": 16576
+      },
+      "evidence_lines": [
+        918,
+        962
+      ],
+      "evidence_sha256": "7601320bd064e680487eb5a75508777783b5d994e55a5e2d257a19b6df5a0073",
+      "window_ticks": 227,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 40,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            920
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            921
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        919
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 963,
+        "tick": 16579
+      },
+      "end_mark": {
+        "line": 984,
+        "tick": 16741
+      },
+      "evidence_lines": [
+        963,
+        984
+      ],
+      "evidence_sha256": "19b9c90ac0821fded3b3f88454a2239fa5a9ed5c851ac6206247097dfaa21660",
+      "window_ticks": 162,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 12,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            965
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            968
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        964,
+        974,
+        979,
+        981,
+        982,
+        983
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        894,
+        917
+      ],
+      [
+        918,
+        962
+      ],
+      [
+        963,
+        984
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:35:35Z"
+}

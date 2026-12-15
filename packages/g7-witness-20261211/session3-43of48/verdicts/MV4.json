@@ -1,0 +1,175 @@
+{
+  "probe_id": "MV4",
+  "title": "Jump, step up, climb ladders/vines",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: JUMP seen 0 of 1, CLIMB seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 135,
+        "tick": 4276
+      },
+      "end_mark": {
+        "line": 137,
+        "tick": 4315
+      },
+      "evidence_lines": [
+        135,
+        137
+      ],
+      "evidence_sha256": "9a4728ba8dffd8aa8da77acc1c90fca5cf6253ab91d804ca8b140efc0269f391",
+      "window_ticks": 39,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: JUMP seen 0 of 1, CLIMB seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 138,
+        "tick": 4325
+      },
+      "end_mark": {
+        "line": 139,
+        "tick": 4361
+      },
+      "evidence_lines": [
+        138,
+        139
+      ],
+      "evidence_sha256": "ef19a6e3ac23359ed0ce04a710baf10929ecc63e1ed0c490b1bb5d1be382814e",
+      "window_ticks": 36,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: JUMP seen 0 of 1, CLIMB seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 140,
+        "tick": 4371
+      },
+      "end_mark": {
+        "line": 141,
+        "tick": 4410
+      },
+      "evidence_lines": [
+        140,
+        141
+      ],
+      "evidence_sha256": "1a5c48b991752d6fae3d4eb46ee314f158e0540003b9887d8690e6b7929ed1dc",
+      "window_ticks": 39,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797021053479/witness-seg-r5.log",
+    "line_ranges": [
+      [
+        135,
+        137
+      ],
+      [
+        138,
+        139
+      ],
+      [
+        140,
+        141
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:15:44Z"
+}

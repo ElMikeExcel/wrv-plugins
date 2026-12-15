@@ -1,0 +1,9 @@
+# Minimal evidence FO-DROP-1797021053479
+Task: SESSION conversion round for the 8 remaining Partial probes (CB3 LF2 MV2 MV4 MV5 MV8 MV9 US2) on the MIRROR with IrisWitness d51e672a.
+Build: IrisWitness-1.0.0.jar sha256 d51e672afd2b3b8258f129e22c4e0978cbe44ad0b2f44c883745ec2821d2a891 (re-verified on mirror this session via Get-FileHash).
+Applied: mirror restarted (schtasks WRV-G7-Mirror-1797013295532), body joined as MikeExcel de-opped; 4 driver rounds (driver5/5b/7/8 in this work dir) run inside MARK windows; fresh witness segments judged with run_probe.py; verdicts written per deciding segment.
+Result: 3 of 8 converted to Full — US2 (3/3, round 5), MV2 (3/3, round 6), MV8 (3/3, round 6). Cumulative 43/48 Full. Verdict files updated in work-FO-DROP-1796998384872/verdicts/ (US2, MV2, MV8 = Full; MV5, CB3 = latest clean-round Partial verdicts).
+Root causes fixed en route (full detail in evidence-record.md): witness lastLoggedPos anchor not moved by teleports (pre-window anchor-sync walks); move duration/stop race (hold+sleep+stop); US2 use intercepted (sky-look + no saturation); CB3 villager cleared + crit geometry iterated.
+Honest remainder (5 Partial): CB3 (2/3 clean runs, detail_rule PASS on both; one run short), MV5 (2/3 in two separate clean rounds; SWIM lands pre-window), MV4 (witness JUMP handler gap — carried by existing build task FO-DROP-1797021053480), LF2 + MV9 (mirror config window never opened — session time; routes fully diagnosed: Downed/DeathProtection jar-disable for LF2, allow-nether=false confirmed + proper 4x5 portal for MV9).
+Paperwork still owed: records deposit of updated verdicts + this session's drivers/segments (filed as follow-on drop); LF2/MV9 config-window session and CB3/MV5 final-round session filed as follow-on drops.
+Cleanup: body closed, mirror stopped + verified, mirror config untouched, live server untouched.

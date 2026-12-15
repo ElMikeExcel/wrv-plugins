@@ -1,0 +1,349 @@
+{
+  "probe_id": "VIS7",
+  "title": "Get a frame on damage/death/menu opening",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: FRAME_REQUEST seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 582,
+        "tick": 9200
+      },
+      "end_mark": {
+        "line": 588,
+        "tick": 9264
+      },
+      "evidence_lines": [
+        582,
+        588
+      ],
+      "evidence_sha256": "ead16e3a94aca03daa7bcd62ffa87b6d9d29259dae4e9d72aa1e5937e45a0404",
+      "window_ticks": 64,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            587
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: FRAME_REQUEST seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 589,
+        "tick": 9275
+      },
+      "end_mark": {
+        "line": 595,
+        "tick": 9328
+      },
+      "evidence_lines": [
+        589,
+        595
+      ],
+      "evidence_sha256": "9fbcbf91f68f88a5b0aff645a9271cfbcda41053b2b0350fde077bda6ce0dc36",
+      "window_ticks": 53,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            594
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: FRAME_REQUEST seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 596,
+        "tick": 9339
+      },
+      "end_mark": {
+        "line": 602,
+        "tick": 9392
+      },
+      "evidence_lines": [
+        596,
+        602
+      ],
+      "evidence_sha256": "9aa387197b747131b3b912c25dfb78e4949b075709d4b45dc3cbe51da4a698c1",
+      "window_ticks": 53,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            601
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 4,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 622,
+        "tick": 11015
+      },
+      "end_mark": {
+        "line": 629,
+        "tick": 11080
+      },
+      "evidence_lines": [
+        622,
+        629
+      ],
+      "evidence_sha256": "11f27d414203b2bf1832338bd8979a97f44186c14f7c40c4af6fa5b596fa1de8",
+      "window_ticks": 65,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            627
+          ]
+        },
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "lines": [
+            628
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 5,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 630,
+        "tick": 11088
+      },
+      "end_mark": {
+        "line": 637,
+        "tick": 11152
+      },
+      "evidence_lines": [
+        630,
+        637
+      ],
+      "evidence_sha256": "6259ac7d917abf9b26e290e2127c1f2ae0b3d0d9bc27b4dc322fb1235c9fe62e",
+      "window_ticks": 64,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            635
+          ]
+        },
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "lines": [
+            636
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 6,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 638,
+        "tick": 11160
+      },
+      "end_mark": {
+        "line": 645,
+        "tick": 11227
+      },
+      "evidence_lines": [
+        638,
+        645
+      ],
+      "evidence_sha256": "6342da163cd0a409d57781c5806550d7edfdab93aeb3b7809e3e778a2814189c",
+      "window_ticks": 67,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            643
+          ]
+        },
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "lines": [
+            644
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START VIS7 run 7' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START VIS7 run 8' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START VIS7 run 9' in the log"
+      ],
+      "time_limit_ticks": 1200
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        582,
+        588
+      ],
+      [
+        589,
+        595
+      ],
+      [
+        596,
+        602
+      ],
+      [
+        622,
+        629
+      ],
+      [
+        630,
+        637
+      ],
+      [
+        638,
+        645
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:59Z"
+}

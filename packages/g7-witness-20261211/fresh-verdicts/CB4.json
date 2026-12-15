@@ -1,0 +1,218 @@
+{
+  "probe_id": "CB4",
+  "title": "Raise and hold a shield",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 45,
+        "tick": 3388
+      },
+      "end_mark": {
+        "line": 57,
+        "tick": 3508
+      },
+      "evidence_lines": [
+        45,
+        57
+      ],
+      "evidence_sha256": "65b9b7411a138fbba506ca5de539fae129b7fb0b0bbc032f4f02592a55f58e57",
+      "window_ticks": 120,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 8,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "BLOCKED_DAMAGE",
+          "count": 1,
+          "lines": [
+            50
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        52,
+        54
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 58,
+        "tick": 3516
+      },
+      "end_mark": {
+        "line": 69,
+        "tick": 3635
+      },
+      "evidence_lines": [
+        58,
+        69
+      ],
+      "evidence_sha256": "7363ece7630683f652f277d7a6b3f5a896eed9edb9a28b543e5e84f55212b52e",
+      "window_ticks": 119,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 7,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "BLOCKED_DAMAGE",
+          "count": 1,
+          "lines": [
+            62
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        64,
+        66
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 71,
+        "tick": 3643
+      },
+      "end_mark": {
+        "line": 81,
+        "tick": 3758
+      },
+      "evidence_lines": [
+        71,
+        81
+      ],
+      "evidence_sha256": "b77b97c7370769842cc6f673d58f01588551817296ecae1ad54bc20dbaed7d7d",
+      "window_ticks": 115,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "BLOCKED_DAMAGE",
+          "count": 1,
+          "lines": [
+            75
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        77,
+        79
+      ]
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START CB4 run 4' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START CB4 run 5' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START CB4 run 6' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START CB4 run 7' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START CB4 run 8' in the log"
+      ],
+      "time_limit_ticks": 1800
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START CB4 run 9' in the log"
+      ],
+      "time_limit_ticks": 1800
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        45,
+        57
+      ],
+      [
+        58,
+        69
+      ],
+      [
+        71,
+        81
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[1] timing 'hold 3s vs skeleton' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:55Z"
+}

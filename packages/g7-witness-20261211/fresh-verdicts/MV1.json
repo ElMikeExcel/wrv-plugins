@@ -1,0 +1,309 @@
+{
+  "probe_id": "MV1",
+  "title": "Walk, strafe and back up for a set time",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 2,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 400,
+        "tick": 6087
+      },
+      "end_mark": {
+        "line": 402,
+        "tick": 6121
+      },
+      "evidence_lines": [
+        400,
+        402
+      ],
+      "evidence_sha256": "0b359a4749c11a8bf338b72ef0fdd9c83771bb09aec2c707f99420c9e2618881",
+      "window_ticks": 34,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            401
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: MOVE_DISTANCE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 403,
+        "tick": 6129
+      },
+      "end_mark": {
+        "line": 404,
+        "tick": 6161
+      },
+      "evidence_lines": [
+        403,
+        404
+      ],
+      "evidence_sha256": "0ea81ebf2e188659ee13edb46f1dc908b990de1b0d27e810bb4820a540a109a5",
+      "window_ticks": 32,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: MOVE_DISTANCE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 405,
+        "tick": 6169
+      },
+      "end_mark": {
+        "line": 406,
+        "tick": 6201
+      },
+      "evidence_lines": [
+        405,
+        406
+      ],
+      "evidence_sha256": "e1c2855146e125ac5bc15268affedf78e3c86416889d8efb759a29cf7dc213e5",
+      "window_ticks": 32,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START MV1 run 4' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START MV1 run 5' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START MV1 run 6' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 7,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 895,
+        "tick": 29774
+      },
+      "end_mark": {
+        "line": 897,
+        "tick": 29814
+      },
+      "evidence_lines": [
+        895,
+        897
+      ],
+      "evidence_sha256": "a0452e49d274b7ac63732444dd4076d21610b275bdc80d8aa1a72f901e02d113",
+      "window_ticks": 40,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            896
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: MOVE_DISTANCE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 898,
+        "tick": 29822
+      },
+      "end_mark": {
+        "line": 899,
+        "tick": 29858
+      },
+      "evidence_lines": [
+        898,
+        899
+      ],
+      "evidence_sha256": "c7f4d5f256739dcf2965afb80c18e00203c080d04422990b7ec7750ea74b30dc",
+      "window_ticks": 36,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: MOVE_DISTANCE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 900,
+        "tick": 29865
+      },
+      "end_mark": {
+        "line": 901,
+        "tick": 29903
+      },
+      "evidence_lines": [
+        900,
+        901
+      ],
+      "evidence_sha256": "2df7621974e5439744d3bf06226a6fc3329fdd9b77af4c68e0ab159ba45cc30f",
+      "window_ticks": 38,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        400,
+        402
+      ],
+      [
+        403,
+        404
+      ],
+      [
+        405,
+        406
+      ],
+      [
+        895,
+        897
+      ],
+      [
+        898,
+        899
+      ],
+      [
+        900,
+        901
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'move forward 2s' (not in expected_witness; not checked)",
+    "body_steps[1] timing 'strafe left 1s' (not in expected_witness; not checked)",
+    "body_steps[2] timing 'strafe right 1s' (not in expected_witness; not checked)",
+    "body_steps[3] timing 'back up 1s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:57Z"
+}

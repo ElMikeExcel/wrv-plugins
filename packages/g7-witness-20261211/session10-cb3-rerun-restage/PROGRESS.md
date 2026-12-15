@@ -1,0 +1,8 @@
+# PROGRESS FO-DROP-1797039025236 gen=1 attempt1 — CB3 re-run x3 at re-staged base
+- [x] Inspect-first: gen=1 heartbeat ok. RETRY: NO (attempt 1). No prior work dir for THIS task.
+- Already-banked (predecessors): CB3 re-stage to base (30,101,0) platform x=18..42 proven (FO-DROP-1797036788895, build d51e672a); isolation ZERO WORLD_CHANGE 5/5 windows there; CB3 detail_rule PASS 3/3 via cb3_sequence name="zombie" on IrisBody 2f461bba at OLD base (FO-DROP-1797024807030-CB3PROOF, raised-lane geometry). Known failures to test first: cb3_sequence name="Target" -> 'no matching LivingEntity' (CustomName JSON); pillar fall_distance recipe missed crit 3/3; move_to degraded.
+- [x] Stage 0: Session reset — mirror was DOWN at check (no 25511/25566 on PC, only live 25510); start mirror via schtasks WRV-G7-Mirror-1797013295532, launch body client (current IrisBody jar e490f658), canary health>0
+- [x] Stage 1: Name-match test — cb3_sequence with type-id "zombie" vs plain-name "Target" (diagnostic, outside judged windows); also fresh move_to re-check
+- [x] Stage 2: Judged CB3 x3 at re-staged base (raised-lane geometry shifted to BX=30), witness marks, pull segment, judge DAMAGE x2 + detail rule (DAMAGE#1 sprint crit=false, DAMAGE#2 crit=true), verify ZERO WORLD_CHANGE in every window
+- [x] Stage 3: Cleanup (client close, mirror stop as found=down), minimal evidence, follow-on drops for paperwork, seal, poke
+- OUTCOME: CB3 PASS 3/3 detail_rule at re-staged base (round4, swing_dist 3.8); name="zombie" works, name="Target" fails as diagnosed; move_to recovered; ZERO WORLD_CHANGE all windows; mirror stopped as found (down).

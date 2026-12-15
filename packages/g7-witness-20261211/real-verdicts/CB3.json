@@ -1,0 +1,198 @@
+{
+  "probe_id": "CB3",
+  "title": "Crit (falling) hit and sprint-knockback hit sequence",
+  "task": "FO-DROP-1797007025614",
+  "player": "MikeExcel",
+  "overall_verdict": "REVIEW",
+  "score_now": "Missing",
+  "target": "Full",
+  "score_after": "Missing",
+  "summary": {
+    "passes": 2,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": false
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs, AND the detail_rule holds in every run.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 64,
+        "tick": 12418
+      },
+      "end_mark": {
+        "line": 76,
+        "tick": 12555
+      },
+      "evidence_lines": [
+        64,
+        76
+      ],
+      "evidence_sha256": "1cac5ba5fa62efccb9cb7d063284478b79cc72c06728f56b2056c92a81b5b3b8",
+      "window_ticks": 137,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 8,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            65
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            70
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            74
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 77,
+        "tick": 12565
+      },
+      "end_mark": {
+        "line": 89,
+        "tick": 12701
+      },
+      "evidence_lines": [
+        77,
+        89
+      ],
+      "evidence_sha256": "bcc35c034d4f55f9a253edc0427a9d72ca0922bb4c419494326eba13dd6bc537",
+      "window_ticks": 136,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 8,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            79
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            83
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            87
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 1 of 2"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 90,
+        "tick": 12712
+      },
+      "end_mark": {
+        "line": 103,
+        "tick": 12858
+      },
+      "evidence_lines": [
+        90,
+        103
+      ],
+      "evidence_sha256": "17d91a5e7566c0d95de296614d76b20a90c92b0d5643a721d089b4111c0cd320",
+      "window_ticks": 146,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 10,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "SPRINT_ON",
+          "count": 1,
+          "lines": [
+            92
+          ]
+        },
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "lines": [
+            96
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797021053479/witness-seg-r7.log",
+    "line_ranges": [
+      [
+        64,
+        76
+      ],
+      [
+        77,
+        89
+      ],
+      [
+        90,
+        103
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:22:33Z"
+}

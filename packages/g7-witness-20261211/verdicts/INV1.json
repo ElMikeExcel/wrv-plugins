@@ -1,0 +1,51 @@
+{
+  "id": "INV1",
+  "title": "Read inventory/armor/offhand (server copy is judge)",
+  "task": "FO-DROP-1796998384872",
+  "score_now": "Partial",
+  "target": "Full",
+  "runs_required": 3,
+  "runs_found": 3,
+  "runs_passed": 3,
+  "verdict": "Full",
+  "passed": true,
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "INVENTORY_SNAPSHOT",
+          "count": 1
+        }
+      ],
+      "events_in_window": 2
+    },
+    {
+      "run": 2,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "INVENTORY_SNAPSHOT",
+          "count": 1
+        }
+      ],
+      "events_in_window": 2
+    },
+    {
+      "run": 3,
+      "passed": true,
+      "reasons": [],
+      "matched": [
+        {
+          "event": "INVENTORY_SNAPSHOT",
+          "count": 1
+        }
+      ],
+      "events_in_window": 2
+    }
+  ]
+}

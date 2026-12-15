@@ -1,0 +1,181 @@
+{
+  "probe_id": "LF2",
+  "title": "Notice damage and death",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 17,
+        "tick": 6767
+      },
+      "end_mark": {
+        "line": 55,
+        "tick": 6952
+      },
+      "evidence_lines": [
+        17,
+        55
+      ],
+      "evidence_sha256": "2f56a7cce700586837ab85c4819d782fab86d0e6eb10c58418e47f427dcd8284",
+      "window_ticks": 185,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 34,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            24
+          ]
+        },
+        {
+          "event": "DEATH",
+          "count": 1,
+          "lines": [
+            48
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        47
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 56,
+        "tick": 6995
+      },
+      "end_mark": {
+        "line": 91,
+        "tick": 7176
+      },
+      "evidence_lines": [
+        56,
+        91
+      ],
+      "evidence_sha256": "ca26b1632ecc0afaf86cc28a49c21242f5651f949001d38df26281bcd9a3fc25",
+      "window_ticks": 181,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 31,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            63
+          ]
+        },
+        {
+          "event": "DEATH",
+          "count": 1,
+          "lines": [
+            87
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        86
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 92,
+        "tick": 7218
+      },
+      "end_mark": {
+        "line": 125,
+        "tick": 7401
+      },
+      "evidence_lines": [
+        92,
+        125
+      ],
+      "evidence_sha256": "9f23576156103b365bcba703e222fd4dc8e8bd4f1c14d34176563c8c44a36184",
+      "window_ticks": 183,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 29,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "lines": [
+            99
+          ]
+        },
+        {
+          "event": "DEATH",
+          "count": 1,
+          "lines": [
+            123
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        122
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797024473073/witness-seg-r1.log",
+    "line_ranges": [
+      [
+        17,
+        55
+      ],
+      [
+        56,
+        91
+      ],
+      [
+        92,
+        125
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:59:03Z"
+}

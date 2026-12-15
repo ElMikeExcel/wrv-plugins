@@ -1,0 +1,7 @@
+# Minimal evidence FO-DROP-1797024473074
+Task: SESSION final conversion round for CB3 + MV5 on the MIRROR with IrisWitness d51e672a — both at 2/3 clean runs.
+Build: IrisWitness-1.0.0.jar sha256 d51e672afd2b3b8258f129e22c4e0978cbe44ad0b2f44c883745ec2821d2a891 (re-verified on mirror this session via Get-FileHash).
+Applied: mirror restarted (schtasks WRV-G7-Mirror-1797013295532), body joined as MikeExcel de-opped; 5 driver rounds (driver9/10/11/13/14 in this work dir) run inside MARK windows; fresh witness segments judged with run_probe.py; verdicts written per deciding segment (round 11 for both probes).
+Result: 1 of 2 converted to Full — MV5 (3/3 PASS round 11; standing-shallows prep + zombie clear + 2s hold; SWIM in-window all 3 runs). Cumulative 44/48 Full. CB3 stays Partial: prescribed pillar move (x=3 -> x=4) eliminated the STONE-clip failure; standard rule 3/3 in three separate rounds, but detail_rule (DAMAGE#2 crit=true) reached only 2/3 in its best rounds (r11/r12) — crit swing sits at the ~3.0-block reach edge and cycles whiff/non-crit/crit on tick variance. 5 detail-passing crit runs banked across the session's clean rounds.
+Paperwork still owed: records deposit of updated verdicts (MV5 Full, CB3 latest) + this session's drivers/segments (filed as follow-on drop); CB3 further conversion attempt with the reach-geometry levers (filed as follow-on drop).
+Cleanup: body closed, mirror stopped + verified, mirror config untouched, live server untouched.

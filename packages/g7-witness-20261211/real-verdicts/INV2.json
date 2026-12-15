@@ -1,0 +1,235 @@
+{
+  "probe_id": "INV2",
+  "title": "Pick a hotbar slot",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 9,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 225,
+        "tick": 5042
+      },
+      "end_mark": {
+        "line": 235,
+        "tick": 5068
+      },
+      "evidence_lines": [
+        225,
+        235
+      ],
+      "evidence_sha256": "7cd220384fdb7e7bc5c9891e9212280e96dc98a56d0d7a0d83cf188c91472f5d",
+      "window_ticks": 26,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "HELD_CHANGE",
+          "count": 1,
+          "lines": [
+            226
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 236,
+        "tick": 5076
+      },
+      "end_mark": {
+        "line": 246,
+        "tick": 5102
+      },
+      "evidence_lines": [
+        236,
+        246
+      ],
+      "evidence_sha256": "eb4e6872d320f453c06a72bbeb03aed042e3986e0ab7ea396a6ae369b2f16af5",
+      "window_ticks": 26,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "HELD_CHANGE",
+          "count": 1,
+          "lines": [
+            237
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 247,
+        "tick": 5110
+      },
+      "end_mark": {
+        "line": 257,
+        "tick": 5136
+      },
+      "evidence_lines": [
+        247,
+        257
+      ],
+      "evidence_sha256": "e46a06f5866bed2e36f62c5210c165eaf8743b18c407a4daf42fcc7e25b34e24",
+      "window_ticks": 26,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "HELD_CHANGE",
+          "count": 1,
+          "lines": [
+            248
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256
+      ]
+    },
+    {
+      "run": 4,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START INV2 run 4' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 5,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START INV2 run 5' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 6,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START INV2 run 6' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 7,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START INV2 run 7' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 8,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START INV2 run 8' in the log"
+      ],
+      "time_limit_ticks": 1200
+    },
+    {
+      "run": 9,
+      "verdict": "FAIL",
+      "reason": "NO_START",
+      "problems": [
+        "NO_START: no harness MARK 'START INV2 run 9' in the log"
+      ],
+      "time_limit_ticks": 1200
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797017232976/witness-session.log",
+    "line_ranges": [
+      [
+        225,
+        235
+      ],
+      [
+        236,
+        246
+      ],
+      [
+        247,
+        257
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:03:56Z"
+}

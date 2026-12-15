@@ -1,0 +1,221 @@
+{
+  "probe_id": "MV8",
+  "title": "Walk a path through doors and terrain",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 185,
+        "tick": 7621
+      },
+      "end_mark": {
+        "line": 205,
+        "tick": 7718
+      },
+      "evidence_lines": [
+        185,
+        205
+      ],
+      "evidence_sha256": "672f4baa49d0e71143368caa27ac0475aaf4bc4a3e402b20a577eb7792cf1932",
+      "window_ticks": 97,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            186
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            187
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        204
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 209,
+        "tick": 7771
+      },
+      "end_mark": {
+        "line": 226,
+        "tick": 7867
+      },
+      "evidence_lines": [
+        209,
+        226
+      ],
+      "evidence_sha256": "4e5fa8afa8439f0cd369ff7d3a919246797a2f96d68cd99177afc5eeaa722d23",
+      "window_ticks": 96,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            210
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            211
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 2400,
+      "start_mark": {
+        "line": 231,
+        "tick": 7924
+      },
+      "end_mark": {
+        "line": 247,
+        "tick": 8015
+      },
+      "evidence_lines": [
+        231,
+        247
+      ],
+      "evidence_sha256": "4220ba22198bb3287a8471fe36c86a8a253d0e76fc27f166b0dd16025fefeb33",
+      "window_ticks": 91,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            232
+          ]
+        },
+        {
+          "event": "MOVE_DISTANCE",
+          "count": 1,
+          "lines": [
+            233
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/goals/family-minecraft-server-build/hidden_files/fleet/work-FO-DROP-1797021053479/witness-seg-r6.log",
+    "line_ranges": [
+      [
+        185,
+        205
+      ],
+      [
+        209,
+        226
+      ],
+      [
+        231,
+        247
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "1.1.0",
+  "judged_at_utc": "2026-12-11T21:20:51Z"
+}
