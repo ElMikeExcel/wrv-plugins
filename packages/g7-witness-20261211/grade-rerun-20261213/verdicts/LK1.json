@@ -1,0 +1,154 @@
+{
+  "probe_id": "LK1",
+  "title": "Look at an angle, block or point",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 77,
+        "tick": 9745
+      },
+      "end_mark": {
+        "line": 83,
+        "tick": 9778
+      },
+      "evidence_lines": [
+        77,
+        83
+      ],
+      "evidence_sha256": "40e22a518acb54ea4c4818d040147ac29b295ec0505447164b97144273f796fa",
+      "window_ticks": 33,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "CROSSHAIR_BLOCK",
+          "count": 1,
+          "lines": [
+            82
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 84,
+        "tick": 9781
+      },
+      "end_mark": {
+        "line": 88,
+        "tick": 9811
+      },
+      "evidence_lines": [
+        84,
+        88
+      ],
+      "evidence_sha256": "46b4064d6c9ebc466c8031435d0671985bf9ac52031551d9a1e9f688a5effc3f",
+      "window_ticks": 30,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "CROSSHAIR_BLOCK",
+          "count": 1,
+          "lines": [
+            87
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 89,
+        "tick": 9813
+      },
+      "end_mark": {
+        "line": 93,
+        "tick": 9845
+      },
+      "evidence_lines": [
+        89,
+        93
+      ],
+      "evidence_sha256": "cec7648d7192dc307b1549aa92c76e990c9257ae37b1ef9bfd8cb13258ebd13f",
+      "window_ticks": 32,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "CROSSHAIR_BLOCK",
+          "count": 1,
+          "lines": [
+            92
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        77,
+        83
+      ],
+      [
+        84,
+        88
+      ],
+      [
+        89,
+        93
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:29:51Z"
+}

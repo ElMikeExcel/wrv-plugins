@@ -1,0 +1,155 @@
+{
+  "probe_id": "LK2",
+  "title": "Keep crosshair on a moving mob",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1132,
+        "tick": 522938
+      },
+      "end_mark": {
+        "line": 1140,
+        "tick": 523012
+      },
+      "evidence_lines": [
+        1132,
+        1140
+      ],
+      "evidence_sha256": "7ba43cbd94392618e88f2b619efe02747507221f2889bea164598ea2b47521c1",
+      "window_ticks": 74,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "TRACK_TICK",
+          "count": 1,
+          "lines": [
+            1139
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1141,
+        "tick": 523015
+      },
+      "end_mark": {
+        "line": 1151,
+        "tick": 523103
+      },
+      "evidence_lines": [
+        1141,
+        1151
+      ],
+      "evidence_sha256": "6dac7c7ac439d23b65e5c2c08f9bcef7f5899fed2736afd16ece1406b5690db9",
+      "window_ticks": 88,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 8,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "TRACK_TICK",
+          "count": 1,
+          "lines": [
+            1148
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1152,
+        "tick": 523106
+      },
+      "end_mark": {
+        "line": 1161,
+        "tick": 523189
+      },
+      "evidence_lines": [
+        1152,
+        1161
+      ],
+      "evidence_sha256": "4256f0870ae02e3c9539a111eda60ba6481ba43e1be2ae12b986df6e33426c3c",
+      "window_ticks": 83,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 7,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "TRACK_TICK",
+          "count": 1,
+          "lines": [
+            1158
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        1132,
+        1140
+      ],
+      [
+        1141,
+        1151
+      ],
+      [
+        1152,
+        1161
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'combat_start on walking zombie, track 5s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-14T01:37:43Z"
+}

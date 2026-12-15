@@ -1,0 +1,161 @@
+{
+  "probe_id": "BK1",
+  "title": "Break a block with the right hold time",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 320,
+        "tick": 11191
+      },
+      "end_mark": {
+        "line": 332,
+        "tick": 11300
+      },
+      "evidence_lines": [
+        320,
+        332
+      ],
+      "evidence_sha256": "8347b564e811b5a130eaa4ce9c5e07bc153597f018a4240398a7e362734785c3",
+      "window_ticks": 109,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 8,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "BLOCK_BREAK",
+          "count": 1,
+          "lines": [
+            325
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        328,
+        330
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 333,
+        "tick": 11303
+      },
+      "end_mark": {
+        "line": 354,
+        "tick": 11406
+      },
+      "evidence_lines": [
+        333,
+        354
+      ],
+      "evidence_sha256": "797ffc9feff77d5a313a8172699e3e2019d6c9c8b0bd1508d46b57546581000e",
+      "window_ticks": 103,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 18,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "BLOCK_BREAK",
+          "count": 1,
+          "lines": [
+            341
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        350
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 355,
+        "tick": 11409
+      },
+      "end_mark": {
+        "line": 379,
+        "tick": 11514
+      },
+      "evidence_lines": [
+        355,
+        379
+      ],
+      "evidence_sha256": "1629eb069af851c442d7f174d3c5c2e1abc6f0896b41be6ccdee9a1023cce894",
+      "window_ticks": 105,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 21,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "BLOCK_BREAK",
+          "count": 1,
+          "lines": [
+            368
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": [
+        376
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        320,
+        332
+      ],
+      [
+        333,
+        354
+      ],
+      [
+        355,
+        379
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:31:13Z"
+}

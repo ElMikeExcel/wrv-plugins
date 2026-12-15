@@ -1,0 +1,177 @@
+{
+  "probe_id": "GUI5",
+  "title": "Move items out of a container (PICKUP clicks)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CLOSE_INVENTORY seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 650,
+        "tick": 13175
+      },
+      "end_mark": {
+        "line": 657,
+        "tick": 13228
+      },
+      "evidence_lines": [
+        650,
+        657
+      ],
+      "evidence_sha256": "ad21112d0c137bf8f55a7dd97cb2fe215d4c8c825b0b84ea1d61f9b3f2b81c64",
+      "window_ticks": 53,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INVENTORY_CLICK",
+          "count": 1,
+          "lines": [
+            656
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "CLOSE_INVENTORY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INVENTORY_CLICK seen 0 of 1, CLOSE_INVENTORY seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 659,
+        "tick": 13231
+      },
+      "end_mark": {
+        "line": 678,
+        "tick": 13308
+      },
+      "evidence_lines": [
+        659,
+        678
+      ],
+      "evidence_sha256": "cb9659a00af81a077a15761e7535e43a3b532329e362f2c5b76d78167ad074e9",
+      "window_ticks": 77,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 18,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INVENTORY_CLICK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "CLOSE_INVENTORY",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INVENTORY_CLICK seen 0 of 1, CLOSE_INVENTORY seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 679,
+        "tick": 13314
+      },
+      "end_mark": {
+        "line": 690,
+        "tick": 13392
+      },
+      "evidence_lines": [
+        679,
+        690
+      ],
+      "evidence_sha256": "24b8a69db6defe737bc31bd50e86661c14287f87650bd4c0221dd4a3fc98af45",
+      "window_ticks": 78,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 10,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INVENTORY_CLICK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "CLOSE_INVENTORY",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        650,
+        657
+      ],
+      [
+        659,
+        678
+      ],
+      [
+        679,
+        690
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:32:47Z"
+}

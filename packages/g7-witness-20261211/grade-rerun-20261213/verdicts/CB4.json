@@ -1,0 +1,158 @@
+{
+  "probe_id": "CB4",
+  "title": "Raise and hold a shield",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: BLOCKED_DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1315,
+        "tick": 544441
+      },
+      "end_mark": {
+        "line": 1332,
+        "tick": 544678
+      },
+      "evidence_lines": [
+        1315,
+        1332
+      ],
+      "evidence_sha256": "bdbc708b027f503fce4085b25a430bc4893a9465399955ea2520415694f16a86",
+      "window_ticks": 237,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 16,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "BLOCKED_DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: BLOCKED_DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1334,
+        "tick": 544680
+      },
+      "end_mark": {
+        "line": 1345,
+        "tick": 544823
+      },
+      "evidence_lines": [
+        1334,
+        1345
+      ],
+      "evidence_sha256": "035f801068dfd8d121906eb0e89f0d325afd452d73aa071601b444ad8ec7b595",
+      "window_ticks": 143,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 10,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "BLOCKED_DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: BLOCKED_DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1346,
+        "tick": 544825
+      },
+      "end_mark": {
+        "line": 1347,
+        "tick": 544845
+      },
+      "evidence_lines": [
+        1346,
+        1347
+      ],
+      "evidence_sha256": "e5fe98b29137cc691672840861e9a4d6b35dbf59adc31048916e9a17842d92a9",
+      "window_ticks": 20,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "BLOCKED_DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        1315,
+        1332
+      ],
+      [
+        1334,
+        1345
+      ],
+      [
+        1346,
+        1347
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[1] timing 'hold 3s vs skeleton' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-14T01:55:39Z"
+}

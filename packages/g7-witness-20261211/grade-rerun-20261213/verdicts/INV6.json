@@ -1,0 +1,157 @@
+{
+  "probe_id": "INV6",
+  "title": "Pick up items from the ground",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: PICKUP seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 805,
+        "tick": 15386
+      },
+      "end_mark": {
+        "line": 807,
+        "tick": 15450
+      },
+      "evidence_lines": [
+        805,
+        807
+      ],
+      "evidence_sha256": "dfca6ba0761d02f04d67aecf2cc0f37bca38e13289a3b33ffb0eb2f3bdcad2c7",
+      "window_ticks": 64,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "PICKUP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: PICKUP seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 808,
+        "tick": 15453
+      },
+      "end_mark": {
+        "line": 825,
+        "tick": 15520
+      },
+      "evidence_lines": [
+        808,
+        825
+      ],
+      "evidence_sha256": "e9cb16f590c753126ccd1e47d451b9f4b002e635bbedad8a6418101989f6ea43",
+      "window_ticks": 67,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 16,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "PICKUP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: PICKUP seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 827,
+        "tick": 15524
+      },
+      "end_mark": {
+        "line": 843,
+        "tick": 15588
+      },
+      "evidence_lines": [
+        827,
+        843
+      ],
+      "evidence_sha256": "39b1fbbfb717da680af3a8aed131e63e46014b4c3019c47438d15547bdffb899",
+      "window_ticks": 64,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 15,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "PICKUP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        805,
+        807
+      ],
+      [
+        808,
+        825
+      ],
+      [
+        827,
+        843
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:34:38Z"
+}

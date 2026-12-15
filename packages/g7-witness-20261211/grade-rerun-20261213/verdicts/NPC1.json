@@ -1,0 +1,199 @@
+{
+  "probe_id": "NPC1",
+  "title": "Start NPC dialog, plain and sneaking",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_ENTITY seen 0 of 2"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 775,
+        "tick": 15054
+      },
+      "end_mark": {
+        "line": 779,
+        "tick": 15096
+      },
+      "evidence_lines": [
+        775,
+        779
+      ],
+      "evidence_sha256": "7f224834e28150420ab58050b8cb4dc7f1bae456aaada512b5dacedd9ab806a1",
+      "window_ticks": 42,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "SNEAK_ON",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        },
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": [
+        777
+      ]
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_ENTITY seen 0 of 2"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 781,
+        "tick": 15099
+      },
+      "end_mark": {
+        "line": 785,
+        "tick": 15148
+      },
+      "evidence_lines": [
+        781,
+        785
+      ],
+      "evidence_sha256": "c062c52483e7e8f0b20953d3e8f2aa3bf8cb8e71b427c827caa007730a4eb77f",
+      "window_ticks": 49,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "SNEAK_ON",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        },
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": [
+        783
+      ]
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_ENTITY seen 0 of 2"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 787,
+        "tick": 15152
+      },
+      "end_mark": {
+        "line": 791,
+        "tick": 15196
+      },
+      "evidence_lines": [
+        787,
+        791
+      ],
+      "evidence_sha256": "80e7c4704207e2d988822a8f111357591e98ec33666351029ba04ef1bdede2c0",
+      "window_ticks": 44,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "SNEAK_ON",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        },
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": [
+        789
+      ]
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        775,
+        779
+      ],
+      [
+        781,
+        785
+      ],
+      [
+        787,
+        791
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:34:17Z"
+}

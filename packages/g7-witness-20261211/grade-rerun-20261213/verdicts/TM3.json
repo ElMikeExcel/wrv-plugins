@@ -1,0 +1,158 @@
+{
+  "probe_id": "TM3",
+  "title": "Keep acting between model turns (reflex/combat layer)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 759,
+        "tick": 14393
+      },
+      "end_mark": {
+        "line": 760,
+        "tick": 14519
+      },
+      "evidence_lines": [
+        759,
+        760
+      ],
+      "evidence_sha256": "c3ed9799f71a4f2ab925e364a4f338a4ade57639c8cc49a14b8fb14557f6a325",
+      "window_ticks": 126,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 761,
+        "tick": 14522
+      },
+      "end_mark": {
+        "line": 762,
+        "tick": 14642
+      },
+      "evidence_lines": [
+        761,
+        762
+      ],
+      "evidence_sha256": "94c902d4ce69b552c27d77a63036dcd5b5d43183868d86fb9f35a8c652bc8bf1",
+      "window_ticks": 120,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 763,
+        "tick": 14645
+      },
+      "end_mark": {
+        "line": 764,
+        "tick": 14769
+      },
+      "evidence_lines": [
+        763,
+        764
+      ],
+      "evidence_sha256": "3220d333197d7e1b4f39ee00caf2ac4d89f93959fed0572fc36e4e288fc7a816",
+      "window_ticks": 124,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        759,
+        760
+      ],
+      [
+        761,
+        762
+      ],
+      [
+        763,
+        764
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[1] timing 'no model calls for 5s; witness records hits' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:33:55Z"
+}

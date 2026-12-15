@@ -1,0 +1,158 @@
+{
+  "probe_id": "TM4",
+  "title": "Let go of everything when control is lost",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: ALL_KEYS_UP seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1420,
+        "tick": 560724
+      },
+      "end_mark": {
+        "line": 1421,
+        "tick": 560787
+      },
+      "evidence_lines": [
+        1420,
+        1421
+      ],
+      "evidence_sha256": "706299f6166c50ce1e0b04af8789e2f85bdb4fe1422dee59dd9fdb3798ad02f2",
+      "window_ticks": 63,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "ALL_KEYS_UP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: ALL_KEYS_UP seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1422,
+        "tick": 560790
+      },
+      "end_mark": {
+        "line": 1423,
+        "tick": 560838
+      },
+      "evidence_lines": [
+        1422,
+        1423
+      ],
+      "evidence_sha256": "f084dddba2130820af76724cea0786c8fd8764748d75daca12021656f5dbf054",
+      "window_ticks": 48,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "ALL_KEYS_UP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: ALL_KEYS_UP seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1424,
+        "tick": 560840
+      },
+      "end_mark": {
+        "line": 1425,
+        "tick": 560892
+      },
+      "evidence_lines": [
+        1424,
+        1425
+      ],
+      "evidence_sha256": "3d1d190f729769feaa36f410f17d2628404c82f328cd7788086c34a1eb723ae6",
+      "window_ticks": 52,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "ALL_KEYS_UP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        1420,
+        1421
+      ],
+      [
+        1422,
+        1423
+      ],
+      [
+        1424,
+        1425
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[2] timing 'witness sees all keys up <=1s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-14T02:09:04Z"
+}

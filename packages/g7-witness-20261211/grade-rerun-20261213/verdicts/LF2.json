@@ -1,0 +1,175 @@
+{
+  "probe_id": "LF2",
+  "title": "Notice damage and death",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE_TAKEN seen 0 of 1, DEATH seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1402,
+        "tick": 556716
+      },
+      "end_mark": {
+        "line": 1405,
+        "tick": 556976
+      },
+      "evidence_lines": [
+        1402,
+        1405
+      ],
+      "evidence_sha256": "ce9d72e00e0079dc32c9d4d2715453b954745d7ca006d6ae0030c1ec764a5cd6",
+      "window_ticks": 260,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 2,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "DEATH",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE_TAKEN seen 0 of 1, DEATH seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1406,
+        "tick": 556978
+      },
+      "end_mark": {
+        "line": 1407,
+        "tick": 557150
+      },
+      "evidence_lines": [
+        1406,
+        1407
+      ],
+      "evidence_sha256": "47bbeff589bb4182cd04856ae5287652b13a6a1acb8fd52e9914010070b3b625",
+      "window_ticks": 172,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "DEATH",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: DAMAGE_TAKEN seen 0 of 1, DEATH seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1408,
+        "tick": 557153
+      },
+      "end_mark": {
+        "line": 1409,
+        "tick": 557326
+      },
+      "evidence_lines": [
+        1408,
+        1409
+      ],
+      "evidence_sha256": "934432e794efccda57c92dda8554969fc783968ebe3499d14814fa6a729bf1ad",
+      "window_ticks": 173,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "DAMAGE_TAKEN",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "DEATH",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        1402,
+        1405
+      ],
+      [
+        1406,
+        1407
+      ],
+      [
+        1408,
+        1409
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-14T02:06:04Z"
+}

@@ -1,0 +1,157 @@
+{
+  "probe_id": "VIS1",
+  "title": "Take a screenshot on demand",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: FRAME_REQUEST seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 107,
+        "tick": 9949
+      },
+      "end_mark": {
+        "line": 108,
+        "tick": 9974
+      },
+      "evidence_lines": [
+        107,
+        108
+      ],
+      "evidence_sha256": "ed646b0dfbabd335de0e7bc0dd7bdfe1a2dd4599558fb45304fc9cda6272f3dc",
+      "window_ticks": 25,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: FRAME_REQUEST seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 109,
+        "tick": 9980
+      },
+      "end_mark": {
+        "line": 110,
+        "tick": 9999
+      },
+      "evidence_lines": [
+        109,
+        110
+      ],
+      "evidence_sha256": "7f71c9cfd11ec5420f0e1850d171e81d3c47a77c430165db3c200a26ae16bf4a",
+      "window_ticks": 19,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: FRAME_REQUEST seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 111,
+        "tick": 10004
+      },
+      "end_mark": {
+        "line": 116,
+        "tick": 10023
+      },
+      "evidence_lines": [
+        111,
+        116
+      ],
+      "evidence_sha256": "1ee5b201cce4886e9b2dd2629b1cca1da5b1034d2b6f694477930ea02cd972d0",
+      "window_ticks": 19,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 4,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "FRAME_REQUEST",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        107,
+        108
+      ],
+      [
+        109,
+        110
+      ],
+      [
+        111,
+        116
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:29:58Z"
+}

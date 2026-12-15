@@ -1,0 +1,156 @@
+{
+  "probe_id": "US1",
+  "title": "Use a block without placing one",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 1,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 389,
+        "tick": 11585
+      },
+      "end_mark": {
+        "line": 391,
+        "tick": 11620
+      },
+      "evidence_lines": [
+        389,
+        391
+      ],
+      "evidence_sha256": "0340f4191e584f1c87a2c2fe3d9ce292a62f6b58e7fe5df03fdc92c0aae40801",
+      "window_ticks": 35,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 393,
+        "tick": 11623
+      },
+      "end_mark": {
+        "line": 399,
+        "tick": 11656
+      },
+      "evidence_lines": [
+        393,
+        399
+      ],
+      "evidence_sha256": "002726c8deeea61428b2e658b280d6e0f40485f80bb72b3e4d731e3da44b98ea",
+      "window_ticks": 33,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 400,
+        "tick": 11659
+      },
+      "end_mark": {
+        "line": 405,
+        "tick": 11704
+      },
+      "evidence_lines": [
+        400,
+        405
+      ],
+      "evidence_sha256": "fc8085bc2f32379caada0857102de1f2cf4dec1bc2b817e58d379545afeea071",
+      "window_ticks": 45,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 3,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "lines": [
+            401
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        389,
+        391
+      ],
+      [
+        393,
+        399
+      ],
+      [
+        400,
+        405
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:31:23Z"
+}

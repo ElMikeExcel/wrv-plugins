@@ -1,0 +1,179 @@
+{
+  "probe_id": "MV4",
+  "title": "Jump, step up, climb ladders/vines",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CLIMB seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 861,
+        "tick": 15680
+      },
+      "end_mark": {
+        "line": 864,
+        "tick": 15742
+      },
+      "evidence_lines": [
+        861,
+        864
+      ],
+      "evidence_sha256": "99b8cca887649448aba524f9df0f2dceecb1337161f5cb16cf849103f22e9355",
+      "window_ticks": 62,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "lines": [
+            862
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: JUMP seen 0 of 1, CLIMB seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 865,
+        "tick": 15745
+      },
+      "end_mark": {
+        "line": 867,
+        "tick": 15814
+      },
+      "evidence_lines": [
+        865,
+        867
+      ],
+      "evidence_sha256": "ca49730ac74cfaaa80e6d6a2730ea099d5276a30118d5ce77eeed12f59f03696",
+      "window_ticks": 69,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: CLIMB seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 870,
+        "tick": 15816
+      },
+      "end_mark": {
+        "line": 873,
+        "tick": 15878
+      },
+      "evidence_lines": [
+        870,
+        873
+      ],
+      "evidence_sha256": "7a136b091b4b993ed11b2ead1823932052713cab706b6a0db134a0a62547cb2a",
+      "window_ticks": 62,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "JUMP",
+          "count": 1,
+          "lines": [
+            871
+          ]
+        }
+      ],
+      "missing": [
+        {
+          "event": "CLIMB",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        861,
+        864
+      ],
+      [
+        865,
+        867
+      ],
+      [
+        870,
+        873
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:34:51Z"
+}

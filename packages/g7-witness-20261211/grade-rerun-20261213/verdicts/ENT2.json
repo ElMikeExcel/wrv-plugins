@@ -1,0 +1,157 @@
+{
+  "probe_id": "ENT2",
+  "title": "Use an entity (name-tag/feed/leash/armor stand)",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_ENTITY seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 765,
+        "tick": 14836
+      },
+      "end_mark": {
+        "line": 767,
+        "tick": 14884
+      },
+      "evidence_lines": [
+        765,
+        767
+      ],
+      "evidence_sha256": "0f5bd28a36734ce327ba6f68e1213bca06c0b007f1bebf76389dd98842c1a250",
+      "window_ticks": 48,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 1,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_ENTITY seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 769,
+        "tick": 14887
+      },
+      "end_mark": {
+        "line": 770,
+        "tick": 14932
+      },
+      "evidence_lines": [
+        769,
+        770
+      ],
+      "evidence_sha256": "62ec6714a28df5b84bc32511ea7cc3574e9430b18e48fc314c4e33fceb073ecf",
+      "window_ticks": 45,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_ENTITY seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 772,
+        "tick": 14936
+      },
+      "end_mark": {
+        "line": 773,
+        "tick": 14986
+      },
+      "evidence_lines": [
+        772,
+        773
+      ],
+      "evidence_sha256": "619a02f43265127cbe5a2516f331b7fa2fb346e1541d65d683a03d0876286a23",
+      "window_ticks": 50,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_ENTITY",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        765,
+        767
+      ],
+      [
+        769,
+        770
+      ],
+      [
+        772,
+        773
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-13T18:34:06Z"
+}

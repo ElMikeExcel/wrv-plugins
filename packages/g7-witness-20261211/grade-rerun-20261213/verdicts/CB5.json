@@ -1,0 +1,158 @@
+{
+  "probe_id": "CB5",
+  "title": "Draw a bow/crossbow/trident to a set charge",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: SHOOT_BOW seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1061,
+        "tick": 513621
+      },
+      "end_mark": {
+        "line": 1072,
+        "tick": 513775
+      },
+      "evidence_lines": [
+        1061,
+        1072
+      ],
+      "evidence_sha256": "f421ecbd4327cc7c401bcdeb2a523f41b986bdf8e6146c172876209bf5ec7d60",
+      "window_ticks": 154,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 10,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "SHOOT_BOW",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: SHOOT_BOW seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1073,
+        "tick": 513777
+      },
+      "end_mark": {
+        "line": 1080,
+        "tick": 513881
+      },
+      "evidence_lines": [
+        1073,
+        1080
+      ],
+      "evidence_sha256": "14f1a50f3eb3f7c25d70f690608a1d8f0f065de4ab24d5437f405bff096ecca9",
+      "window_ticks": 104,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "SHOOT_BOW",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: SHOOT_BOW seen 0 of 1"
+      ],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1081,
+        "tick": 513883
+      },
+      "end_mark": {
+        "line": 1089,
+        "tick": 514028
+      },
+      "evidence_lines": [
+        1081,
+        1089
+      ],
+      "evidence_sha256": "5c33f968663bd44c4a897df3d21f54132328068ff66e57d8235352786aee6e29",
+      "window_ticks": 145,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 7,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "SHOOT_BOW",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        1061,
+        1072
+      ],
+      [
+        1073,
+        1080
+      ],
+      [
+        1081,
+        1089
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'start_using_item bow 1s' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-14T01:30:03Z"
+}

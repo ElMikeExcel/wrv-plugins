@@ -1,0 +1,155 @@
+{
+  "probe_id": "TM1",
+  "title": "Hold an input for an exact time",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "PASS",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Full",
+  "summary": {
+    "passes": 3,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "PASS",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1198,
+        "tick": 537510
+      },
+      "end_mark": {
+        "line": 1214,
+        "tick": 537657
+      },
+      "evidence_lines": [
+        1198,
+        1214
+      ],
+      "evidence_sha256": "40efd54a71bec6aab329f649c4808cb785387547a9520a56953bfb5996d14850",
+      "window_ticks": 147,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 14,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "USE_HOLD",
+          "count": 1,
+          "lines": [
+            1211
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1215,
+        "tick": 537660
+      },
+      "end_mark": {
+        "line": 1230,
+        "tick": 537775
+      },
+      "evidence_lines": [
+        1215,
+        1230
+      ],
+      "evidence_sha256": "0fff119edf63e811c8020d11c161119d63f64adce0b2d184835d8f809c88312c",
+      "window_ticks": 115,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 13,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "USE_HOLD",
+          "count": 1,
+          "lines": [
+            1225
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "PASS",
+      "reason": "PASS",
+      "problems": [],
+      "time_limit_ticks": 1200,
+      "start_mark": {
+        "line": 1231,
+        "tick": 537778
+      },
+      "end_mark": {
+        "line": 1239,
+        "tick": 537839
+      },
+      "evidence_lines": [
+        1231,
+        1239
+      ],
+      "evidence_sha256": "4e22e73a3bfb469f9ce04ce7b62710135722f15a76f522bf93b80dbdaaf94589",
+      "window_ticks": 61,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 6,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [
+        {
+          "event": "USE_HOLD",
+          "count": 1,
+          "lines": [
+            1235
+          ]
+        }
+      ],
+      "missing": [],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        1198,
+        1214
+      ],
+      [
+        1215,
+        1230
+      ],
+      [
+        1231,
+        1239
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)",
+    "body_steps[0] timing 'move use hold 20 ticks' (not in expected_witness; not checked)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-14T01:49:52Z"
+}

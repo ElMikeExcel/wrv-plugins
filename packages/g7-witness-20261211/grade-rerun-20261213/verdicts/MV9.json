@@ -1,0 +1,175 @@
+{
+  "probe_id": "MV9",
+  "title": "Change world by portal / dungeon teleporter",
+  "task": "FO-DROP-1796998384872",
+  "player": "MikeExcel",
+  "overall_verdict": "FAIL",
+  "score_now": "Partial",
+  "target": "Full",
+  "score_after": "Partial",
+  "summary": {
+    "passes": 0,
+    "runs": 3,
+    "need": 3,
+    "total": 3,
+    "standard_rule_result": "FAIL",
+    "pass_rule_recognised": true
+  },
+  "pass_rule": "All expected witness events appear, in order, between the run's MARK START and MARK END lines, in 3 of 3 runs.",
+  "runs": [
+    {
+      "run": 1,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1, WORLD_CHANGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1433,
+        "tick": 563924
+      },
+      "end_mark": {
+        "line": 1439,
+        "tick": 564390
+      },
+      "evidence_lines": [
+        1433,
+        1439
+      ],
+      "evidence_sha256": "4c96c79d71d02d2d95cb75405fbd37686119c80abdbd527b4b8a7e14426d806e",
+      "window_ticks": 466,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 5,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 2,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1, WORLD_CHANGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1440,
+        "tick": 564398
+      },
+      "end_mark": {
+        "line": 1441,
+        "tick": 564416
+      },
+      "evidence_lines": [
+        1440,
+        1441
+      ],
+      "evidence_sha256": "ebbf9381e6ae84c3ace104916e1676da2b9f8631d31bbc4b9218ffc5f7c453c6",
+      "window_ticks": 18,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    },
+    {
+      "run": 3,
+      "verdict": "FAIL",
+      "reason": "MISSING_EVENT",
+      "problems": [
+        "MISSING_EVENT: INTERACT_BLOCK seen 0 of 1, WORLD_CHANGE seen 0 of 1"
+      ],
+      "time_limit_ticks": 1800,
+      "start_mark": {
+        "line": 1442,
+        "tick": 564422
+      },
+      "end_mark": {
+        "line": 1443,
+        "tick": 564440
+      },
+      "evidence_lines": [
+        1442,
+        1443
+      ],
+      "evidence_sha256": "591b4bb6e597759c57d9290537695b4b2ddfb5e0a6aebd99c23dbc76f2d071b4",
+      "window_ticks": 18,
+      "other_player_lines": 0,
+      "unrelated_events_from_player": 0,
+      "player_commands": [],
+      "late_events": [],
+      "matched": [],
+      "missing": [
+        {
+          "event": "INTERACT_BLOCK",
+          "count": 1,
+          "found": 0,
+          "not_reached": false
+        },
+        {
+          "event": "WORLD_CHANGE",
+          "count": 1,
+          "found": 0,
+          "not_reached": true
+        }
+      ],
+      "extra_expected_events": []
+    }
+  ],
+  "evidence": {
+    "log": "/home/hatch/workspace/g7-rerun-20261213/witness-segment.log",
+    "line_ranges": [
+      [
+        1433,
+        1439
+      ],
+      [
+        1440,
+        1441
+      ],
+      [
+        1442,
+        1443
+      ]
+    ]
+  },
+  "unverified_constraints": [
+    "setup (done by the harness, not checked by the runner)",
+    "no_op=true (meaning not defined for the runner; not enforced)",
+    "player_path_only=true (meaning not defined for the runner; not enforced)"
+  ],
+  "mode": "judge",
+  "runner_version": "v2",
+  "judged_at_utc": "2026-12-14T02:12:00Z"
+}
