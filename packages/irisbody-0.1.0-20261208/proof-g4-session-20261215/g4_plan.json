@@ -1,0 +1,156 @@
+{
+  "area": {
+    "clear": [
+      2,
+      99,
+      4,
+      8,
+      102,
+      12
+    ],
+    "floor": [
+      2,
+      98,
+      4,
+      8,
+      98,
+      12
+    ],
+    "floor_block": "minecraft:smooth_stone"
+  },
+  "arg_names": {
+    "face": [
+      "face",
+      "side",
+      "direction",
+      "block_face"
+    ],
+    "facing": [
+      "facing",
+      "look_facing",
+      "player_facing",
+      "yaw_facing"
+    ],
+    "pos": [
+      "pos",
+      "position",
+      "block",
+      "target",
+      "block_pos"
+    ]
+  },
+  "controller": "g4-proof",
+  "facing_param_means": "player",
+  "items": {
+    "held": {
+      "count": 4,
+      "id": "minecraft:furnace"
+    },
+    "offhand": {
+      "count": 5,
+      "id": "minecraft:torch"
+    },
+    "pick": {
+      "count": 1,
+      "id": "minecraft:emerald_block",
+      "slot": "inventory.0",
+      "slot_index": 9
+    }
+  },
+  "pick_target": {
+    "block": "minecraft:emerald_block",
+    "x": 5,
+    "y": 99,
+    "z": 8
+  },
+  "place_face": "up",
+  "place_facing": "west",
+  "place_result": {
+    "x": 6,
+    "y": 99,
+    "z": 8
+  },
+  "place_support": {
+    "x": 6,
+    "y": 98,
+    "z": 8
+  },
+  "plan": "G4 session staging proof, driver v2",
+  "player": "BodyProof",
+  "rcon": "127.0.0.1:25511",
+  "spawn": {
+    "pitch": 20.0,
+    "x": 5.5,
+    "y": 99.0,
+    "yaw": 90.0,
+    "z": 6.5
+  },
+  "state_fields": {
+    "crosshair": [
+      "crosshair",
+      "target",
+      "hit",
+      "look_target"
+    ],
+    "gamemode": [
+      "gamemode",
+      "game_mode",
+      "player.gamemode"
+    ],
+    "in_world": [
+      "in_world",
+      "inWorld",
+      "player.in_world",
+      "status.in_world"
+    ],
+    "mainhand": [
+      "inventory.mainhand",
+      "mainhand",
+      "main_hand",
+      "held",
+      "held_item",
+      "player.mainhand"
+    ],
+    "offhand": [
+      "inventory.offhand",
+      "offhand",
+      "off_hand",
+      "player.offhand"
+    ],
+    "pos": [
+      "pos",
+      "player.pos",
+      "position",
+      "player.position"
+    ],
+    "selected": [
+      "inventory.selected",
+      "selected_slot",
+      "hotbar.selected",
+      "selectedSlot",
+      "player.selected_slot"
+    ],
+    "slots": [
+      "inventory.slots",
+      "inventory.main",
+      "inventory.items",
+      "inventory"
+    ]
+  },
+  "timeouts_s": {
+    "leg_readback": 2.0,
+    "poll": 0.1,
+    "run": 600,
+    "stage_verify": 3.0,
+    "tool_call": 15.0
+  },
+  "tool_names": {
+    "get_state": "get_state",
+    "look_at": "look_at",
+    "pick_block": "pick_block",
+    "place_block": "place_block",
+    "release_control": "release_control",
+    "swap_hands": "swap_hands",
+    "take_control": "take_control"
+  }
+}

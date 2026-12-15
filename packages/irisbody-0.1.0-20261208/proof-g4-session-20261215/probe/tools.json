@@ -1,0 +1,713 @@
+{
+  "take_control": {
+    "name": "take_control",
+    "description": "Take the body controller lock (bumps generation, invalidates any previous controller) and start heartbeating.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "controller": {
+          "type": "string",
+          "default": "iris-mcp"
+        }
+      }
+    }
+  },
+  "release_control": {
+    "name": "release_control",
+    "description": "Release the controller lock and stop all motion.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "heartbeat": {
+    "name": "heartbeat",
+    "description": "Send one heartbeat to the body (also sent automatically every 250 ms while control is held).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "get_state": {
+    "name": "get_state",
+    "description": "Structured state: position/rotation, health/hunger/XP, inventory (each item carries lore lines and a section label: hotbar/main/armor_*/offhand) plus a separate armor enumeration (head/chest/legs/feet), nearby entities, crosshair target, open screen, chat tail, plus vehicle state (is_passenger + vehicle type/name/uuid/pos when riding) and gliding state (fall_flying, fall_fly_ticks, elytra_equipped), plus an effects list (ST2: each active status effect with id, amplifier, level, remaining duration_ticks, infinite flag), plus a hud section: boss_bars (name/progress/color/overlay per active bar), titles (title, subtitle, action_bar + remaining ticks), scoreboard (per display slot: objective, display name, top-15 entries owner/value/display), and tab_list (header, footer, listed players with latency/gamemode/team).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "entity_radius": {
+          "type": "number",
+          "default": 16
+        },
+        "chat_lines": {
+          "type": "integer",
+          "default": 20
+        }
+      }
+    }
+  },
+  "click_slot": {
+    "name": "click_slot",
+    "description": "Click a slot in the open container menu by menu slot index (read slots from get_state's container field first). click_type: pickup (button 0=left/1=right, default), right, shift (quick-move), swap (button=hotbar 0-8 or 40=offhand), clone (middle, creative), throw (one item), throw_stack, double (pickup-all matching), drag (QUICK_CRAFT: pass slots array + drag_mode even|one|clone). Returns the carried stack after the click.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "type": "integer"
+        },
+        "button": {
+          "type": "integer",
+          "default": 0
+        },
+        "click_type": {
+          "type": "string",
+          "default": "pickup"
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "drag_mode": {
+          "type": "string",
+          "default": "even"
+        }
+      },
+      "required": [
+        "slot"
+      ]
+    }
+  },
+  "press_button": {
+    "name": "press_button",
+    "description": "Press a button on the open GUI/dialog screen whose label contains the match text (case-insensitive). Returns the pressed label, or all available labels when nothing matches.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "match": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "match"
+      ]
+    }
+  },
+  "close_screen": {
+    "name": "close_screen",
+    "description": "Close any open GUI screen (menu, container) so the body can move and act in the world.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "get_frame": {
+    "name": "get_frame",
+    "description": "Newest framebuffer frame as a PNG image (age_ms picks a frame that old from the ring buffer).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "age_ms": {
+          "type": "integer",
+          "default": 0
+        }
+      }
+    }
+  },
+  "look_at": {
+    "name": "look_at",
+    "description": "Turn the head to face a world position.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  },
+  "look": {
+    "name": "look",
+    "description": "Set absolute yaw/pitch.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "yaw": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number",
+          "default": 0
+        }
+      },
+      "required": [
+        "yaw"
+      ]
+    }
+  },
+  "move_to": {
+    "name": "move_to",
+    "description": "Reflex move: walk to (x, z) inside the body at tick rate until within radius or timeout. Blocks until the reflex finishes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "default": 0.6
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "default": 20000
+        },
+        "sprint": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ]
+    }
+  },
+  "move": {
+    "name": "move",
+    "description": "Hold raw movement keys, optionally for duration_ms then auto-release.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "forward": {
+          "type": "boolean"
+        },
+        "back": {
+          "type": "boolean"
+        },
+        "left": {
+          "type": "boolean"
+        },
+        "right": {
+          "type": "boolean"
+        },
+        "jump": {
+          "type": "boolean"
+        },
+        "sneak": {
+          "type": "boolean"
+        },
+        "sprint": {
+          "type": "boolean"
+        },
+        "duration_ms": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "stop": {
+    "name": "stop",
+    "description": "Stop all movement and held clicks immediately.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "attack": {
+    "name": "attack",
+    "description": "Attack: mode once (one click at the crosshair target), hold, or release.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "once",
+            "hold",
+            "release"
+          ],
+          "default": "once"
+        }
+      }
+    }
+  },
+  "attack_entity": {
+    "name": "attack_entity",
+    "description": "Direct attack on a LivingEntity matching name (type id or display name substring; named target preferred): reach measured to the target's bounding box, aims at 60% height and attacks the entity itself, bypassing the crosshair raycast. Non-living entities (clouds, dragon parts, fireballs) are never selected.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "max_dist": {
+          "type": "number",
+          "default": 8.0
+        }
+      }
+    }
+  },
+  "combat_start": {
+    "name": "combat_start",
+    "description": "Combat tracker (aim.js port): per-tick target tracking with velocity lead; swings only inside the bounding-box reach gate + aim gate + cooldown gate. Blocks until the fight ends (target killed/lost, max_swings, or timeout). Returns swing/gate counts and damage dealt (target HP drop).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "reach": {
+          "type": "number",
+          "default": 3.0
+        },
+        "cooldown_ms": {
+          "type": "integer",
+          "default": 600
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "default": 60000
+        },
+        "max_swings": {
+          "type": "integer",
+          "default": 0
+        },
+        "accuracy_pct": {
+          "type": "number",
+          "default": 100.0
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  "combat_status": {
+    "name": "combat_status",
+    "description": "Status/stats of a combat tracker run by id.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  "combat_cancel": {
+    "name": "combat_cancel",
+    "description": "Cancel the running combat tracker.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "sneak_tap": {
+    "name": "sneak_tap",
+    "description": "G8 sneak-tap sequence (MV3/NPC2): timed sneak on/off tap pairs executed at tick rate inside the body \u2014 tap_ms is clamped to 40-290 ms (an MV3 tap must stay under 300 ms), gap_ms between taps, optional hold_after_ms keeps sneak held after the last tap (ledge hold). Blocks until done and returns per-tap on/off timestamps with measured durations. No Combat Mode needed. Dialog/NPC2 use: repeated taps advance dialog at a provable cadence; get_state reports sneaking for readback.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "taps": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "maximum": 10
+        },
+        "tap_ms": {
+          "type": "integer",
+          "default": 120
+        },
+        "gap_ms": {
+          "type": "integer",
+          "default": 150
+        },
+        "hold_after_ms": {
+          "type": "integer",
+          "default": 0
+        }
+      }
+    }
+  },
+  "crit_attack": {
+    "name": "crit_attack",
+    "description": "G8 crit / sprint-knockback attack (CB3): single tick-timed swing executed inside the body. Default crit mode: jumps, waits until airborne and FALLING (vy<0, the vanilla crit window), re-aims every tick and swings \u2014 returns vy/fall_distance/attack_charge/falling flags measured at the swing. sprint=true: holds sprint+forward and swings while sprinting (sprint-knockback). Ungated (no Combat Mode needed, like sneak_taps). Crit swing waits for fallDistance>=min_fall (default 0.15) AND attack charge>=min_charge (default 0.9); sprint swing waits for sprinting AND charge>=min_charge. Blocks until the swing lands or timeout.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "max_dist": {
+          "type": "number",
+          "default": 8.0
+        },
+        "sprint": {
+          "type": "boolean",
+          "default": false
+        },
+        "min_fall": {
+          "type": "number",
+          "default": 0.15
+        },
+        "min_charge": {
+          "type": "number",
+          "default": 0.9
+        },
+        "swing_dist": {
+          "type": "number",
+          "default": 3.4
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "default": 6000
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  "cb3_sequence": {
+    "name": "cb3_sequence",
+    "description": "CB3 combined sequence: ONE tick-driven sequence producing both CB3 DAMAGE lines in order \u2014 leg 0 sprint-knockback (full-charge swing while sprinting), leg 1 charge recovery + re-approach, leg 2 falling crit (swing only with fallDistance>=min_fall and charge>=min_charge). Returns per-swing telemetry in swings[]. Ungated. Blocks until both swings land or timeout.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "max_dist": {
+          "type": "number",
+          "default": 8.0
+        },
+        "min_fall": {
+          "type": "number",
+          "default": 0.15
+        },
+        "min_charge": {
+          "type": "number",
+          "default": 0.9
+        },
+        "swing_dist": {
+          "type": "number",
+          "default": 3.4
+        },
+        "timeout_ms": {
+          "type": "integer",
+          "default": 25000
+        }
+      },
+      "required": [
+        "name"
+      ]
+    }
+  },
+  "sequence_status": {
+    "name": "sequence_status",
+    "description": "Status of a G8 sequence (sneak_taps/crit_attack) by id, including tap_events or swing measurements.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id"
+      ]
+    }
+  },
+  "sequence_cancel": {
+    "name": "sequence_cancel",
+    "description": "Cancel the running G8 sequence.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "use": {
+    "name": "use",
+    "description": "Use/interact: mode once (one click at the crosshair target), hold, or release.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "once",
+            "hold",
+            "release"
+          ],
+          "default": "once"
+        }
+      }
+    }
+  },
+  "select_hotbar": {
+    "name": "select_hotbar",
+    "description": "Select hotbar slot 0-8.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "slot"
+      ]
+    }
+  },
+  "equip": {
+    "name": "equip",
+    "description": "Equip an inventory item to the hand: hotbar items are selected, main-inventory items are swapped into the selected hotbar slot. Matches item id or display name.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "item"
+      ]
+    }
+  },
+  "swap_slots": {
+    "name": "swap_slots",
+    "description": "Swap the contents of two player-inventory slots (indices 0-8 hotbar, 9-35 main, 36 feet, 37 legs, 38 chest, 39 head, 40 offhand). No container may be open; close it first with close_screen.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "b": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ]
+    }
+  },
+  "drop_item": {
+    "name": "drop_item",
+    "description": "Drop items from a player-inventory slot (indices as in swap_slots): one item by default, the whole stack when all=true. No container may be open.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "slot": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "all": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "slot"
+      ]
+    }
+  },
+  "swap_hands": {
+    "name": "swap_hands",
+    "description": "Swap the main-hand (selected hotbar) stack with the offhand stack (CB6) \u2014 the vanilla swap-hands action. No container may be open. Returns both hands before/after.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "pick_block": {
+    "name": "pick_block",
+    "description": "Pick block (BK3): select the item for a target block \u2014 explicit x/y/z, or the crosshair block when omitted. Hotbar items are selected, main-inventory items swapped into the selected hotbar slot; creative mirrors vanilla pick (adds the item when not carried), survival returns picked:false when not carried.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  "place_block": {
+    "name": "place_block",
+    "description": "Place the held block with explicit face + facing choice (BK2): target block x/y/z (or crosshair block), face up|down|north|south|east|west chooses the side placed against, facing north|south|east|west turns the player first so directional blocks orient that way, hand main|offhand. Returns placed_pos to verify. Server rules decide the final state.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "integer"
+        },
+        "face": {
+          "type": "string",
+          "enum": [
+            "up",
+            "down",
+            "north",
+            "south",
+            "east",
+            "west"
+          ]
+        },
+        "facing": {
+          "type": "string",
+          "enum": [
+            "north",
+            "south",
+            "east",
+            "west"
+          ]
+        },
+        "hand": {
+          "type": "string",
+          "enum": [
+            "main",
+            "offhand"
+          ],
+          "default": "main"
+        }
+      }
+    }
+  },
+  "enter_vehicle": {
+    "name": "enter_vehicle",
+    "description": "Mount the nearest rideable vehicle (boat, minecart, horse, donkey, mule, pig, strider, camel, llama, raft) within max_dist; optional name filters by type id or display name substring (named match preferred). Mounting is server-confirmed \u2014 check get_state vehicle.is_passenger. While riding, move/move_to keys steer the vehicle.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "max_dist": {
+          "type": "number",
+          "default": 6.0
+        }
+      }
+    }
+  },
+  "exit_vehicle": {
+    "name": "exit_vehicle",
+    "description": "Dismount from the current vehicle (stopRiding). Returns what was being ridden.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "glide_start": {
+    "name": "glide_start",
+    "description": "Start elytra gliding: equips an elytra from the inventory into the chest slot if needed, then starts fall flying. Refuses on the ground (vanilla rule) \u2014 jump or fall first. get_state reports fall_flying/fall_fly_ticks/elytra_equipped.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "glide_stop": {
+    "name": "glide_stop",
+    "description": "Stop elytra gliding (stopFallFlying); landing also ends a glide.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "rocket_boost": {
+    "name": "rocket_boost",
+    "description": "Use a firework rocket from the inventory while elytra gliding for a speed boost. Requires fall flying first (glide_start); refuses otherwise.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "send_command": {
+    "name": "send_command",
+    "description": "Send a chat command (without the leading slash) as the player.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "command"
+      ]
+    }
+  },
+  "disconnect": {
+    "name": "disconnect",
+    "description": "Disconnect the body from the server (back to title) and release control.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "respawn": {
+    "name": "respawn",
+    "description": "Respawn the body (LF3): only acts when the player is dead or the death screen is open; returns respawned:false with a reason when alive or not in world. A respawn_requested event is recorded in the event stream.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  "get_events": {
+    "name": "get_events",
+    "description": "Body event stream (LF2/VIS7 + VIS6): bounded ring of observed events \u2014 damage, heal, death, respawn, respawn_requested, screen (menu open/close/change), effects (added/removed/active diffs), and sound (played sounds with id/source/pos). Each event carries seq, at_ms, and detail.frame_age_ms so get_frame(age_ms=frame_age_ms) fetches the near-event frame. Pass since_seq to poll incrementally, limit to cap the batch, clear=true to drain the ring. get_state also carries the live effects read (ST2: id, amplifier, level, duration_ticks, infinite per active effect).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "since_seq": {
+          "type": "integer",
+          "default": 0
+        },
+        "limit": {
+          "type": "integer",
+          "default": 50
+        },
+        "clear": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  }
+}
