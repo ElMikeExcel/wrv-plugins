@@ -1,0 +1,97 @@
+{
+  "driver": "g4_proof v2",
+  "plan": "G4 session staging proof, driver v2",
+  "build": "63b08c0b35274a327ac1a4f6fc243a75f9f288ea6d9fe29e3706589cd0aee18d",
+  "proven": "2 of 5",
+  "legs": {
+    "tools_present": {
+      "result": "PROVEN",
+      "at": "2026-12-15T17:58:46Z",
+      "attempts": 1,
+      "reason": null,
+      "detail": {
+        "count": 40,
+        "names": [
+          "attack",
+          "attack_entity",
+          "cb3_sequence",
+          "click_slot",
+          "close_screen",
+          "combat_cancel",
+          "combat_start",
+          "combat_status",
+          "crit_attack",
+          "disconnect",
+          "drop_item",
+          "enter_vehicle",
+          "equip",
+          "exit_vehicle",
+          "get_events",
+          "get_frame",
+          "get_state",
+          "glide_start",
+          "glide_stop",
+          "heartbeat",
+          "look",
+          "look_at",
+          "move",
+          "move_to",
+          "pick_block",
+          "place_block",
+          "press_button",
+          "release_control",
+          "respawn",
+          "rocket_boost",
+          "select_hotbar",
+          "send_command",
+          "sequence_cancel",
+          "sequence_status",
+          "sneak_tap",
+          "stop",
+          "swap_hands",
+          "swap_slots",
+          "take_control",
+          "use"
+        ]
+      }
+    },
+    "in_world": {
+      "result": "PROVEN",
+      "at": "2026-12-15T17:58:46Z",
+      "attempts": 1,
+      "reason": null,
+      "detail": {
+        "pos": [
+          100.5,
+          65.0,
+          101.5
+        ]
+      }
+    },
+    "swap_hands": {
+      "result": "NOT RUN"
+    },
+    "place_block": {
+      "result": "NOT RUN"
+    },
+    "pick_block": {
+      "result": "NOT RUN"
+    }
+  },
+  "blocker": {
+    "kind": "STAGE",
+    "msg": "swap_hands staging did not take after 2 tries: mainhand not minecraft:furnace x4, offhand not minecraft:torch x5",
+    "at": "2026-12-15T17:58:51Z"
+  },
+  "notes": [],
+  "get_state_fields": {
+    "in_world": "in_world",
+    "pos": "pos",
+    "gamemode": "gamemode",
+    "selected": "selected_slot",
+    "slots": "inventory",
+    "mainhand": "main_hand",
+    "offhand": "off_hand",
+    "crosshair": "target"
+  }
+}

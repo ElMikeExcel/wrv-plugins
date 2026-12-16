@@ -1,0 +1,10 @@
+# Minimal evidence FO-DROP-1797017219363-FO-DROP-1797013505247-2 (attempt 3, gen 5)
+Task: DESK/BUILD crit + sprint-knockback sequence primitives for IrisBody (CB3 detail_rule proof failure: second DAMAGE crit=false in all 3 DAMAGE-bearing runs).
+Inspect-first (already applied, NOT re-applied): attempt 2 applied the runCrit gates in canonical source (BodyCore.java, embodiment-design-20261208/body/mod/src) — crit: vy<0 AND fallDistance>=0.15 AND charge>=0.9; sprint: isSprinting AND charge>=0.9. Jar had NOT been rebuilt (stale 17:54 UTC jar, empty classes/).
+Applied this attempt:
+- runCrit aligned to the parameterized Seq fields q.minFall (default 0.15) / q.minCharge (default 0.9) / q.swingDist (default 3.4) instead of hardcoded 0.15/0.9/4.0.
+- Implemented the missing runCb3 method for the cb3_sequence kind whose scaffolding (sequenceStart, seqJson, dispatch, Seq leg/swings fields) sibling FO-DROP-1797017232977 had left in the tree without the method — the tree did not compile before this. runCb3: leg0 sprint-knockback (sprinting + charge>=minCharge + bbox<=swingDist), leg1 charge-recovery + re-approach (sprint off), leg2 falling crit (vy<0 + fallDistance>=minFall + charge>=minCharge + bbox<=swingDist); per-swing telemetry recorded in q.swings via doCb3Swing; landed-before-window fails honestly.
+- Sidecar iris_body_mcp.py: new cb3_sequence tool; crit_attack now passes min_fall/min_charge/swing_dist; stale "Requires Combat Mode" wording corrected (ungated). py_compile OK.
+Build: build/build.sh succeeded. IrisBody-0.1.0.jar sha256 2f461bba0b5b51bd6124f08b483640f1a139cff37b54b3f3cb42bf158694a7d9 — build/ copy and client/mods/ copy identical.
+Bytecode verification (javap -c on the built jar): runCb3 present (2 refs) and contains getAttackStrengthScale, isSprinting, fallDistance gate reads; runCrit reads Seq.minFall/minCharge/swingDist and getAttackStrengthScale/fallDistance.
+Paperwork still owed (filed as follow-on drops): (1) SESSION mirror re-proof — install new jar on mirror, re-run CB3 3/3 with cb3_sequence, judge detail_rule; (2) paperwork — README/tool-list refresh, full evidence write-up, records/GitHub deposit of the new jar tree.

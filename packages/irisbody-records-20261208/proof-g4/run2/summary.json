@@ -1,0 +1,300 @@
+{
+  "driver": "g4_proof v2",
+  "plan": "G4 session staging proof, driver v2",
+  "build": "63b08c0b35274a327ac1a4f6fc243a75f9f288ea6d9fe29e3706589cd0aee18d",
+  "proven": "4 of 5",
+  "legs": {
+    "tools_present": {
+      "result": "PROVEN",
+      "at": "2026-12-15T18:00:16Z",
+      "attempts": 1,
+      "reason": null,
+      "detail": {
+        "count": 40,
+        "names": [
+          "attack",
+          "attack_entity",
+          "cb3_sequence",
+          "click_slot",
+          "close_screen",
+          "combat_cancel",
+          "combat_start",
+          "combat_status",
+          "crit_attack",
+          "disconnect",
+          "drop_item",
+          "enter_vehicle",
+          "equip",
+          "exit_vehicle",
+          "get_events",
+          "get_frame",
+          "get_state",
+          "glide_start",
+          "glide_stop",
+          "heartbeat",
+          "look",
+          "look_at",
+          "move",
+          "move_to",
+          "pick_block",
+          "place_block",
+          "press_button",
+          "release_control",
+          "respawn",
+          "rocket_boost",
+          "select_hotbar",
+          "send_command",
+          "sequence_cancel",
+          "sequence_status",
+          "sneak_tap",
+          "stop",
+          "swap_hands",
+          "swap_slots",
+          "take_control",
+          "use"
+        ]
+      }
+    },
+    "in_world": {
+      "result": "PROVEN",
+      "at": "2026-12-15T18:00:16Z",
+      "attempts": 1,
+      "reason": null,
+      "detail": {
+        "pos": [
+          5.5,
+          99.0,
+          6.5
+        ]
+      }
+    },
+    "swap_hands": {
+      "result": "PROVEN",
+      "at": "2026-12-15T18:00:17Z",
+      "attempts": 1,
+      "reason": null,
+      "detail": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "detail": {
+            "swap": {
+              "client": {
+                "in_world": true,
+                "pos": [
+                  5.5,
+                  99.0,
+                  6.5
+                ],
+                "gamemode": "survival",
+                "selected": 1,
+                "mainhand": [
+                  "minecraft:torch",
+                  5
+                ],
+                "offhand": [
+                  "minecraft:furnace",
+                  4
+                ],
+                "slot9": null,
+                "crosshair": {
+                  "kind": "block",
+                  "pos": [
+                    5,
+                    99,
+                    10
+                  ],
+                  "block": "minecraft:air"
+                }
+              },
+              "server_main": 5,
+              "server_off": 4
+            },
+            "swap_back": {
+              "client": {
+                "in_world": true,
+                "pos": [
+                  5.5,
+                  99.0,
+                  6.5
+                ],
+                "gamemode": "survival",
+                "selected": 1,
+                "mainhand": [
+                  "minecraft:furnace",
+                  4
+                ],
+                "offhand": [
+                  "minecraft:torch",
+                  5
+                ],
+                "slot9": null,
+                "crosshair": {
+                  "kind": "block",
+                  "pos": [
+                    5,
+                    99,
+                    10
+                  ],
+                  "block": "minecraft:air"
+                }
+              },
+              "server_main": 4,
+              "server_off": 5
+            }
+          },
+          "reason": null
+        }
+      ]
+    },
+    "place_block": {
+      "result": "FAILED",
+      "at": "2026-12-15T18:00:18Z",
+      "attempts": 2,
+      "reason": "placed with facing=north, wanted east",
+      "detail": [
+        {
+          "attempt": 1,
+          "ok": false,
+          "detail": {
+            "client": {
+              "in_world": true,
+              "pos": [
+                5.5,
+                99.0,
+                6.5
+              ],
+              "gamemode": "survival",
+              "selected": 1,
+              "mainhand": [
+                "minecraft:furnace",
+                3
+              ],
+              "offhand": [
+                "minecraft:torch",
+                5
+              ],
+              "slot9": null,
+              "crosshair": {
+                "kind": "block",
+                "pos": [
+                  1,
+                  99,
+                  6
+                ],
+                "block": "minecraft:air"
+              }
+            },
+            "server_block": false,
+            "server_count": 3,
+            "spec": "minecraft:furnace[facing=east]",
+            "crosshair": "ok"
+          },
+          "reason": "placed with facing=north, wanted east"
+        },
+        {
+          "attempt": 2,
+          "ok": false,
+          "detail": {
+            "client": {
+              "in_world": true,
+              "pos": [
+                5.5,
+                99.0,
+                6.5
+              ],
+              "gamemode": "survival",
+              "selected": 1,
+              "mainhand": [
+                "minecraft:furnace",
+                3
+              ],
+              "offhand": [
+                "minecraft:torch",
+                5
+              ],
+              "slot9": null,
+              "crosshair": {
+                "kind": "block",
+                "pos": [
+                  1,
+                  99,
+                  6
+                ],
+                "block": "minecraft:air"
+              }
+            },
+            "server_block": false,
+            "server_count": 3,
+            "spec": "minecraft:furnace[facing=east]",
+            "crosshair": "ok"
+          },
+          "reason": "placed with facing=north, wanted east"
+        }
+      ]
+    },
+    "pick_block": {
+      "result": "PROVEN",
+      "at": "2026-12-15T18:00:19Z",
+      "attempts": 1,
+      "reason": null,
+      "detail": [
+        {
+          "attempt": 1,
+          "ok": true,
+          "detail": {
+            "client": {
+              "in_world": true,
+              "pos": [
+                5.5,
+                99.0,
+                6.5
+              ],
+              "gamemode": "survival",
+              "selected": 1,
+              "mainhand": [
+                "minecraft:emerald_block",
+                1
+              ],
+              "offhand": [
+                "minecraft:torch",
+                5
+              ],
+              "slot9": [
+                "minecraft:furnace",
+                4
+              ],
+              "crosshair": {
+                "kind": "block",
+                "pos": [
+                  5,
+                  99,
+                  8
+                ],
+                "block": "minecraft:emerald_block"
+              }
+            },
+            "server_main": 1,
+            "server_old_slot": 0,
+            "server_total": 1,
+            "server_held_total": 4,
+            "target_still_there": true
+          },
+          "reason": null
+        }
+      ]
+    }
+  },
+  "blocker": null,
+  "notes": [],
+  "get_state_fields": {
+    "in_world": "in_world",
+    "pos": "pos",
+    "gamemode": "gamemode",
+    "selected": "selected_slot",
+    "slots": "inventory",
+    "mainhand": "main_hand",
+    "offhand": "off_hand",
+    "crosshair": "target"
+  }
+}

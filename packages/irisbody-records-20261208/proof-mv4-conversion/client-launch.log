@@ -1,0 +1,223 @@
+launching LIVE body client: MikeExcel uuid: 1d200ff8-56d4-3c74-8502-d6cd33a86548 -> 127.0.0.1:25566
+[07:26:12] [main/INFO]: Loading Minecraft 26.3 with Fabric Loader 0.19.5
+[07:26:12] [main/INFO]: Mappings not present!
+[07:26:13] [main/INFO]: Loading 49 mods:
+	- fabric-api 0.160.5+26.3
+	   |-- fabric-api-base 2.0.6+fcdff87f02
+	   |-- fabric-api-lookup-api-v1 2.0.24+3434d6d902
+	   |-- fabric-biome-api-v1 20.0.9+74ed1ea502
+	   |-- fabric-block-api-v1 3.1.0+0ae6f91102
+	   |-- fabric-block-getter-api-v2 2.0.9+3434d6d902
+	   |-- fabric-command-api-v2 3.1.2+fcdff87f02
+	   |-- fabric-content-registries-v0 15.0.3+74ed1ea502
+	   |-- fabric-convention-tags-v2 4.10.2+5a4e5fc602
+	   |-- fabric-crash-report-info-v1 1.0.7+fcdff87f02
+	   |-- fabric-creative-tab-api-v1 5.0.21+fcdff87f02
+	   |-- fabric-data-attachment-api-v1 2.2.30+3434d6d902
+	   |-- fabric-data-generation-api-v1 27.2.1+6317c5a702
+	   |-- fabric-debug-api-v1 1.0.4+3434d6d902
+	   |-- fabric-dimensions-v1 5.1.19+47f74c9802
+	   |-- fabric-entity-events-v1 6.0.4+3434d6d902
+	   |-- fabric-events-interaction-v0 5.3.6+3434d6d902
+	   |-- fabric-game-rule-api-v1 4.0.10+3434d6d902
+	   |-- fabric-item-api-v1 14.6.2+fcdff87f02
+	   |-- fabric-key-mapping-api-v1 2.0.8+3434d6d902
+	   |-- fabric-lifecycle-events-v1 4.1.9+ffef5f6702
+	   |-- fabric-loot-api-v3 4.0.7+b108b08b02
+	   |-- fabric-menu-api-v1 2.0.26+3434d6d902
+	   |-- fabric-message-api-v1 7.0.10+3434d6d902
+	   |-- fabric-model-loading-api-v1 8.0.34+fcdff87f02
+	   |-- fabric-networking-api-v1 6.3.8+fcdff87f02
+	   |-- fabric-object-builder-api-v1 24.1.9+3434d6d902
+	   |-- fabric-particles-v1 5.0.24+3434d6d902
+	   |-- fabric-permission-api-v1 1.0.8+fcdff87f02
+	   |-- fabric-recipe-api-v1 10.0.8+fcdff87f02
+	   |-- fabric-registry-sync-v0 8.0.1+fcdff87f02
+	   |-- fabric-renderer-api-v1 17.0.14+2ce735b802
+	   |-- fabric-renderer-indigo 9.1.22+b9d63e3302
+	   |-- fabric-rendering-fluids-v1 6.0.6+3434d6d902
+	   |-- fabric-rendering-v1 27.0.14+901a437c02
+	   |-- fabric-resource-conditions-api-v1 6.1.5+3434d6d902
+	   |-- fabric-resource-loader-v0 3.3.26+4fc5413f02
+	   |-- fabric-resource-loader-v1 3.0.4+fcdff87f02
+	   |-- fabric-screen-api-v1 5.2.3+1087e13e02
+	   |-- fabric-serialization-api-v1 2.0.7+74ed1ea502
+	   |-- fabric-sound-api-v1 2.0.7+3434d6d902
+	   |-- fabric-tag-api-v1 2.1.10+fcdff87f02
+	   |-- fabric-transfer-api-v1 8.0.25+fcdff87f02
+	   \-- fabric-transitive-access-wideners-v1 8.1.16+52268a0e02
+	- fabricloader 0.19.5
+	   \-- mixinextras 0.5.5
+	- irisbody 0.1.0
+	- java 25
+	- minecraft 26.3
+[07:26:14] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/hatch/workspace/embodiment-design-20261208/body/client/libraries/net/fabricmc/sponge-mixin/0.17.4+mixin.0.8.7/sponge-mixin-0.17.4+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[07:26:28] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[07:26:36] [Datafixer Bootstrap #0/INFO]: 307 Datafixer optimizations took 3604 milliseconds
+[07:27:09] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[07:27:10] [Render thread/INFO]: Setting user: MikeExcel
+[07:27:13] [Render thread/INFO]: [Indigo] Registering Indigo renderer!
+[07:27:14] [Render thread/INFO]: [IrisBody] control channel listening on 127.0.0.1:47211
+[07:27:15] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at knot//com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:70)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:168)
+	at knot//net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:451)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:81)
+	at knot//com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:65)
+	at knot//com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:118)
+	... 5 more
+[07:27:16] [Render thread/INFO]: Backend library: LWJGL version 3.4.3-snapshot
+[07:27:16] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[07:27:16] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.3
+[07:27:16] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[07:27:16] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+error: XDG_RUNTIME_DIR is invalid or not set in the environment.
+---- Minecraft Crash Report ----
+// I bet Cylons wouldn't have this problem.
+
+Time: 2026-12-12 07:27:17
+Description: Initializing game
+
+java.lang.IllegalStateException: Unable to initialize SDL: No available video device
+	at knot//com.mojang.blaze3d.systems.RenderSystem.initBackendSystem(RenderSystem.java:236)
+	at knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:498)
+	at knot//net.minecraft.client.main.Main.main(Main.java:278)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at knot//com.mojang.blaze3d.systems.RenderSystem.initBackendSystem(RenderSystem.java:236)
+	at knot//net.minecraft.client.Minecraft.<init>(Minecraft.java:498)
+
+-- Initialization --
+Details:
+	Modules: 
+Stacktrace:
+	at knot//net.minecraft.client.main.Main.main(Main.java:278)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+
+-- System Details --
+Details:
+	Minecraft Version: 26.3
+	Minecraft Version ID: 26.3
+	Operating System: Linux (amd64) version 7.0.0-56-generic
+	Java Version: 25.0.4.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 31840576 bytes (30 MiB) / 279969792 bytes (267 MiB) up to 1073741824 bytes (1024 MiB)
+	Memory (heap): init: 256MiB, used: 234MiB, committed: 267MiB, max: 1024MiB
+	Memory (non-heap): init: 007MiB, used: 132MiB, committed: 135MiB, max: 000MiB
+	CPUs: 4
+	Processor Vendor: AuthenticAMD
+	Processor Name: AMD EPYC 9D64 88-Core Processor
+	Identifier: AuthenticAMD Family 25 Model 160 Stepping 2
+	Microarchitecture: Zen 3
+	Frequency (GHz): -0.00
+	Number of physical packages: 1
+	Number of physical CPUs: 4
+	Number of logical CPUs: 4
+	Graphics card #0 name: unknown
+	Graphics card #0 vendor: unknown
+	Graphics card #0 VRAM (MiB): 0.00
+	Graphics card #0 deviceId: unknown
+	Graphics card #0 versionInfo: unknown
+	Virtual memory max (MiB): 5022.94
+	Virtual memory used (MiB): 6057.21
+	Swap memory total (MiB): 1024.00
+	Swap memory used (MiB): 497.00
+	Space in storage for jna.tmpdir (MiB): available: 380069.22, total: 460782.97
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): available: 380069.22, total: 460782.97
+	Space in storage for io.netty.native.workdir (MiB): available: 380069.22, total: 460782.97
+	Space in storage for java.io.tmpdir (MiB): available: 484.98, total: 512.00
+	Space in storage for workdir (MiB): available: 380069.22, total: 460782.97
+	Operating System Version: GNU/Linux Ubuntu 24.04.5 LTS (Noble Numbat) build 7.0.0-56-generic
+	Process Elevated: true
+	Process Loads: Uptime: 75s, user: 53s (69.99%), kernel: 3s (3.69%), total: 55s (73.68%)
+	Process Virtual Size (MiB): 4667.00
+	Process Resident Size (MiB): 564.32
+	JVM Flags: 6 total; -Xms256M -Xmx1024M -XX:+UseG1GC -XX:StackShadowPages=32 -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics
+	Debug Flags: 0 total; 
+	Fabric Mods: 
+		fabric-api: Fabric API 0.160.5+26.3
+			fabric-api-base: Fabric API Base 2.0.6+fcdff87f02
+			fabric-api-lookup-api-v1: Fabric API Lookup API (v1) 2.0.24+3434d6d902
+			fabric-biome-api-v1: Fabric Biome API (v1) 20.0.9+74ed1ea502
+			fabric-block-api-v1: Fabric Block API (v1) 3.1.0+0ae6f91102
+			fabric-block-getter-api-v2: Fabric BlockGetter API (v2) 2.0.9+3434d6d902
+			fabric-command-api-v2: Fabric Command API (v2) 3.1.2+fcdff87f02
+			fabric-content-registries-v0: Fabric Content Registries (v0) 15.0.3+74ed1ea502
+			fabric-convention-tags-v2: Fabric Convention Tags (v2) 4.10.2+5a4e5fc602
+			fabric-crash-report-info-v1: Fabric Crash Report Info (v1) 1.0.7+fcdff87f02
+			fabric-creative-tab-api-v1: Fabric Creative Tab API (v1) 5.0.21+fcdff87f02
+			fabric-data-attachment-api-v1: Fabric Data Attachment API (v1) 2.2.30+3434d6d902
+			fabric-data-generation-api-v1: Fabric Data Generation API (v1) 27.2.1+6317c5a702
+			fabric-debug-api-v1: Fabric Debug API (v1) 1.0.4+3434d6d902
+			fabric-dimensions-v1: Fabric Dimensions API (v1) 5.1.19+47f74c9802
+			fabric-entity-events-v1: Fabric Entity Events (v1) 6.0.4+3434d6d902
+			fabric-events-interaction-v0: Fabric Events Interaction (v0) 5.3.6+3434d6d902
+			fabric-game-rule-api-v1: Fabric Game Rule API (v1) 4.0.10+3434d6d902
+			fabric-item-api-v1: Fabric Item API (v1) 14.6.2+fcdff87f02
+			fabric-key-mapping-api-v1: Fabric Key Mapping API (v1) 2.0.8+3434d6d902
+			fabric-lifecycle-events-v1: Fabric Lifecycle Events (v1) 4.1.9+ffef5f6702
+			fabric-loot-api-v3: Fabric Loot API (v3) 4.0.7+b108b08b02
+			fabric-menu-api-v1: Fabric Menu API (v1) 2.0.26+3434d6d902
+			fabric-message-api-v1: Fabric Message API (v1) 7.0.10+3434d6d902
+			fabric-model-loading-api-v1: Fabric Model Loading API (v1) 8.0.34+fcdff87f02
+			fabric-networking-api-v1: Fabric Networking API (v1) 6.3.8+fcdff87f02
+			fabric-object-builder-api-v1: Fabric Object Builder API (v1) 24.1.9+3434d6d902
+			fabric-particles-v1: Fabric Particles (v1) 5.0.24+3434d6d902
+			fabric-permission-api-v1: Fabric Permission API (v1) 1.0.8+fcdff87f02
+			fabric-recipe-api-v1: Fabric Recipe API (v1) 10.0.8+fcdff87f02
+			fabric-registry-sync-v0: Fabric Registry Sync (v0) 8.0.1+fcdff87f02
+			fabric-renderer-api-v1: Fabric Renderer API (v1) 17.0.14+2ce735b802
+			fabric-renderer-indigo: Fabric Renderer - Indigo 9.1.22+b9d63e3302
+			fabric-rendering-fluids-v1: Fabric Rendering Fluids (v1) 6.0.6+3434d6d902
+			fabric-rendering-v1: Fabric Rendering (v1) 27.0.14+901a437c02
+			fabric-resource-conditions-api-v1: Fabric Resource Conditions API (v1) 6.1.5+3434d6d902
+			fabric-resource-loader-v0: Fabric Resource Loader (v0) 3.3.26+4fc5413f02
+			fabric-resource-loader-v1: Fabric Resource Loader (v1) 3.0.4+fcdff87f02
+			fabric-screen-api-v1: Fabric Screen API (v1) 5.2.3+1087e13e02
+			fabric-serialization-api-v1: Fabric Serialization API (v1) 2.0.7+74ed1ea502
+			fabric-sound-api-v1: Fabric Sound API (v1) 2.0.7+3434d6d902
+			fabric-tag-api-v1: Fabric Tag API (v1) 2.1.10+fcdff87f02
+			fabric-transfer-api-v1: Fabric Transfer API (v1) 8.0.25+fcdff87f02
+			fabric-transitive-access-wideners-v1: Fabric Transitive Access Wideners (v1) 8.1.16+52268a0e02
+		fabricloader: Fabric Loader 0.19.5
+			mixinextras: MixinExtras 0.5.5
+		irisbody: IrisBody 0.1.0
+		java: OpenJDK 64-Bit Server VM 25
+		minecraft: Minecraft 26.3
+	Launched Version: fabric-loader-0.19.5-26.3
+	Launcher name: bodyguard-proof
+	Backend library: LWJGL version 3.4.3-snapshot
+	Window size: <not initialized>
+	Surface Info: <no surface>
+	SDL Platform: Linux
+	Graphics Device: <none>
+	GL debug messages: <no renderer available>
+	Is Modded: Definitely; Client brand changed to 'fabric'
+	Universe: 404
+	Type: Client
+	Locale: en_US
+	System encoding: UTF-8
+	File encoding: UTF-8
+	CPU: 4x AMD EPYC 9D64 88-Core Processor
+#@!@# Game crashed! Crash report saved to: #@!@# /home/hatch/workspace/embodiment-design-20261208/body/client/crash-reports/crash-2026-12-12_07.27.17-client.txt
+client exit code: 255
