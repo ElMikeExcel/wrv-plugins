@@ -1,0 +1,232 @@
+# ============================================================
+# WINK REYES VALLEY — DEPLOYED DATA FILE (not shipped in the jar)
+# This is WRV's own quest-destinations table: the Primis rows
+# our server runs. The shipped ExcelEMFixes jar carries a blank
+# template instead; this file is installed into
+# plugins/ExcelEMFixes/quest-destinations.yml on our server,
+# where it overrides the bundled template. Other server owners
+# write their own table for their own content.
+# ============================================================
+#
+# Quest -> destination table for the ExcelEMFixes quest-destinations
+# module (/questwhere).
+#
+# WHY: EliteMobs' quest tracker builds its destination from the
+# target boss's spawn locations. A boss that lives in an instanced
+# dungeon spawns only inside a per-player instance world (em_id_*),
+# so the tracker has nothing it can point at in the real world and
+# shows no destination at all (upstream EliteMobs issue #241). The
+# player still needs the way in: the instance's entry wormhole in
+# the parent world. Each row below records exactly that.
+#
+# ADDING A ROW (no code changes): any quest whose kill targets
+# spawn only inside an instanced (em_id_*) world belongs here.
+#   quest-file : the customquests filename, e.g. primis_main_quest_15.yml
+#   x / y / z  : the entry wormhole's location1 in the parent world,
+#                read from its file under EliteMobs/wormholes/
+#   directions : short steps a player can follow on foot; travel is
+#                stock EliteMobs only (walking + EM wormholes) —
+#                never a teleport.
+#   glow-mode  : optional. "marker" (default) lights a temporary
+#                marker at the entry point; "entity" lights the
+#                named entity itself when it is near the point
+#                (then also set glow-entity-name to its in-world
+#                display name). Wormhole entries are places and use
+#                "marker"; teleporter-NPC entries are entities and
+#                use "entity".
+# Rows verified against the live EliteMobs files on Nov 22, 2026:
+# the first three from their wormhole files directly; the rest
+# after the coverage scan (TrackerBlankScan, reading EM's own
+# quest/boss data) named every tracker-blank quest in the tree —
+# each entry below was then verified the same way (wormhole
+# location1, or the teleporter NPC's spawn location).
+#
+# ignored: files in the tracker-blank defect class that are NOT
+# real player content, so the coverage scan stays quiet about
+# them. test_quest.yml is EliteMobs' own shipped developer test
+# quest (its boss has no spawns anywhere); nobody can be stuck
+# on it.
+ignored:
+  - test_quest.yml
+
+destinations:
+- quest-file: primis_main_quest_15.yml
+  quest-name: "Severance payback!"
+  target: "Counselor Machiavelli"
+  place: "Pontis Mille"
+  world: em_primis
+  world-label: "Primis"
+  x: 512.5
+  y: 42.0
+  z: 724.5
+  entry: "Advisor wormhole"
+  icon: IRON_SWORD
+  directions:
+  - "Counselor Machiavelli waits in the Counselor's Quarters, a private instance — that is why the tracker shows nothing."
+  - "Head to Pontis Mille and find the Advisor wormhole in the lower city by the market, at the coordinates above."
+  - "Step into the wormhole to enter the Counselor's Quarters and face him."
+  - "He carries the Stone of Far Speech — take it and bring it back to Shogun Navita."
+
+- quest-file: primis_main_quest_18.yml
+  quest-name: "The trial of ice"
+  target: "Minor Ice Elementals"
+  place: "Ice Village"
+  world: em_primis
+  world-label: "Primis"
+  x: 1209.5
+  y: 212
+  z: 1399.5
+  entry: "Trial of Ice wormhole"
+  icon: PACKED_ICE
+  directions:
+  - "The Minor Ice Elementals wait in the Trial of Ice, a private instance — that is why the tracker shows nothing."
+  - "In the Ice Village, start at Violet's house and follow the Amethyst blocks up the black mountain to its eastern peak."
+  - "The Trial of Ice wormhole waits at the peak, at the coordinates above. Step in to begin the trial."
+  - "The elementals summon Fallen Trial Warriors as they fight — those kills count toward the quest too."
+
+- quest-file: primis_main_quest_19.yml
+  quest-name: "Chill out"
+  target: "The Ice Elemental"
+  place: "Ice Village"
+  world: em_primis
+  world-label: "Primis"
+  x: 975.4
+  y: 42.0
+  z: 1655.5
+  entry: "Ice Elemental arena wormhole"
+  icon: ICE
+  directions:
+  - "The Ice Elemental rests in its lair, a private instance — that is why the tracker shows nothing."
+  - "In the Ice Village, take the path that leads into the temple at the summit of the village."
+  - "The arena wormhole is at the coordinates above. Step in to face the Ice Elemental."
+
+- quest-file: primis_main_quest_9.yml
+  quest-name: "Gladius' Champion"
+  target: "The Champion of Gladius"
+  place: "Gladius"
+  world: em_primis
+  world-label: "Primis"
+  x: 942.5
+  y: 45.0
+  z: 619.5
+  entry: "Gladius Statue wormhole"
+  icon: IRON_SWORD
+  directions:
+  - "The Champion waits in the Gladius Statue instance — that is why the tracker shows nothing."
+  - "Head to the great Statue at Gladius and step into the wormhole at the coordinates above."
+  - "Free him of his curse, as General Hasta asked."
+
+- quest-file: primis_main_quest_23.yml
+  quest-name: "Strike the earth"
+  target: "The Earth Elemental"
+  place: "Terravilla"
+  world: em_primis
+  world-label: "Primis"
+  x: 325.5
+  y: 17.0
+  z: 1406.7
+  entry: "Terravilla Maze wormhole"
+  icon: GRASS_BLOCK
+  directions:
+  - "The Earth Elemental waits at the top of the Terravilla Maze, a private instance — that is why the tracker shows nothing."
+  - "Find the Maze wormhole at Terravilla, at the coordinates above, and step in."
+  - "Work your way through the maze — wormholes inside climb toward the Elemental's perch."
+
+- quest-file: primis_main_quest_28.yml
+  quest-name: "Legacy of the Flame"
+  target: "The Fire Elemental"
+  place: "Pontis Mille outpost"
+  world: em_primis
+  world-label: "Primis"
+  x: 1193.5
+  y: 151.0
+  z: 1001.5
+  entry: "Granus Teletiamus, the Fire Elemental Teleporter"
+  icon: MAGMA_BLOCK
+  glow-mode: entity
+  glow-entity-name: "Granus Teletiamus"
+  directions:
+  - "The Fire Elemental waits in the Blood Temple, a private instance — that is why the tracker shows nothing."
+  - "The Temple has no wormhole. Find Granus Teletiamus at the Pontis Mille outpost, at the coordinates above, and talk to him."
+  - "He sends you straight into the Blood Temple."
+
+- quest-file: primis_caeruleaum_fishing_2.yml
+  quest-name: "Monster Bait"
+  target: "The Sea Monster"
+  place: "Caeruleaum"
+  world: em_primis
+  world-label: "Primis"
+  x: 1291.5
+  y: 16.5
+  z: 272.5
+  entry: "Sea Monster Lair wormhole"
+  icon: FISHING_ROD
+  directions:
+  - "The Sea Monster lurks in its lair, a private instance — that is why the tracker shows nothing."
+  - "Head to the Caeruleaum shore and step into the lair wormhole at the coordinates above."
+
+- quest-file: primis_caeruleaum_foraging.yml
+  quest-name: "Wolf Bait"
+  target: "Feral Wolves and the Feral Alpha Wolf"
+  place: "Caeruleaum"
+  world: em_primis
+  world-label: "Primis"
+  x: 1288.5
+  y: 19.0
+  z: 452.5
+  entry: "Wolf Den wormhole"
+  icon: BONE
+  directions:
+  - "The wolf pack dens in a private instance — that is why the tracker shows nothing."
+  - "Find the Wolf Den wormhole near Caeruleaum, at the coordinates above, and step in."
+  - "The pack — and its alpha — are inside."
+
+- quest-file: primis_farmstead_lighthouse_keeper.yml
+  quest-name: "The Lighthouse Keeper"
+  target: "The Lighthouse Keeper"
+  place: "Farmstead"
+  world: em_primis
+  world-label: "Primis"
+  x: 1307.5
+  y: 13.0
+  z: 756.5
+  entry: "Lighthouse Keeper wormhole"
+  icon: LANTERN
+  directions:
+  - "The Lighthouse Keeper waits in a private instance — that is why the tracker shows nothing."
+  - "Head to the lighthouse by Farmstead. The Keeper's wormhole is the lower one, at the base of the lighthouse (y 13), at the coordinates above."
+  - "Step in to face him."
+
+- quest-file: primis_pontis_mille_serious_sewage.yml
+  quest-name: "Serious sewage"
+  target: "Spore Spreaders, Noxious Ninjas, and the Shredder"
+  place: "Pontis Mille"
+  world: em_primis
+  world-label: "Primis"
+  x: 583.4
+  y: 39.0
+  z: 763.5
+  entry: "Sewer wormhole"
+  icon: SLIME_BALL
+  directions:
+  - "Everything on the list festers in the Sewers, a private instance — that is why the tracker shows nothing."
+  - "Find the sewer wormhole in Pontis Mille, at the coordinates above, and step in."
+  - "The Shredder is down there with his ninjas and the spores."
+
+- quest-file: primis_pontis_mille_the_battle_for_gladius.yml
+  quest-name: "The Battle for Gladius"
+  target: "Raiding Mariners, Invading Plunderers, the Raid Commander, the Invading General, and Commander Niall"
+  place: "Pontis Mille"
+  world: em_primis
+  world-label: "Primis"
+  x: 666.5
+  y: 22.0
+  z: 766.5
+  entry: "Pontis Soldier, the Gladius Invasion Teleporter"
+  icon: SHIELD
+  glow-mode: entity
+  glow-entity-name: "Pontis Soldier"
+  directions:
+  - "The invasion is a private instance — that is why the tracker shows nothing."
+  - "The instance has no wormhole. Find the Pontis Soldier in Pontis Mille, at the coordinates above, and talk to him."
+  - "He sends you into the Gladius Invasion."
