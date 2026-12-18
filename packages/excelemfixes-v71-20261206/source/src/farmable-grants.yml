@@ -1,0 +1,212 @@
+# Farmable unwired-slot grant registry (GAP-2 fix, Dec 4, 2026).
+# DATA, not code: this bundled file is the registry the
+# gear-sets module reads at enable. One entry per farmable
+# set. status: grants = the set has slots no boss file wires
+# into any drop list; wired/grant list the slot indexes
+# (0=helmet, 1=chestplate, 2=leggings, 3=boots) and items
+# are the 4 EliteMobs custom-item files in that order.
+# status: fully-wired = the wiring census verified every
+# slot drops from at least one boss at some difficulty, so
+# no grant is owed and none ever fires for the set.
+# Wiring verdicts: fresh census of the extracted packs
+# (boss uniqueLootList references), Dec 4, 2026, GAP-2 lane
+# record GAP2-FARMABLE-REGISTRY-RECORD.md; the Dec 3, 2026
+# farmable census is the cross-check and agrees slot-for-slot.
+# GAP-5 (Dec 4, 2026): the 4 Catacombs sets are fully-wired
+# per the GAP-5 census of the live pack (all 16 armor
+# templates in the two bosses' uniqueLootLists at 1.0).
+# Adding a future set = add its entry here (or a def under
+# farmable-grants.defs in config.yml, which overrides and
+# appends to this file) - no code change. A farmable set
+# with NO entry here logs a registry-coverage warning at
+# enable, so a missing census can never be silent again.
+sets:
+  - id: sewers-drowned-king
+    status: fully-wired
+    items:
+      - sewer_drowned_kings_crown_normal.yml
+      - sewer_drowned_kings_chestplate_normal.yml
+      - sewer_drowned_kings_leggings_normal.yml
+      - sewer_drowned_kings_boots_normal.yml
+  - id: sewers-sewer-spelunker
+    status: fully-wired
+    items:
+      - sewer_spelunkers_helmet_normal.yml
+      - sewer_spelunkers_chestplate_normal.yml
+      - sewer_spelunkers_leggings_normal.yml
+      - sewer_spelunkers_boots_normal.yml
+  - id: invasion-quality-tinfoil
+    status: fully-wired
+    items:
+      - invasion_quality_tinfoil_hat.yml
+      - invasion_quality_tinfoil_chestplate.yml
+      - invasion_quality_tinfoil_leggings.yml
+      - invasion_quality_tinfoil_boots.yml
+  - id: steamworks-clkwrx702
+    status: grants
+    wired: [1, 2, 3]
+    grant: [0]
+    items:
+      - the_steamworks_boss_drop_helmet_dps_normal.yml
+      - the_steamworks_boss_drop_chestplate_tank_normal.yml
+      - the_steamworks_boss_drop_leggings_tank_normal.yml
+      - the_steamworks_boss_drop_boots_dps_normal.yml
+  - id: knights-castle-charlemagnes-regalia
+    status: fully-wired
+    items:
+      - charlemagne_boss_drop_helmet.yml
+      - charlemagne_boss_drop_chestplate.yml
+      - charlemagne_boss_drop_leggings.yml
+      - charlemagne_boss_drop_boots.yml
+  - id: bone-monastery-himiko-gift
+    status: grants
+    wired: [1, 2]
+    grant: [0, 3]
+    items:
+      - himiko_boss_drop_helmet_tank_normal.yml
+      - himiko_boss_drop_chestplate_tank_normal.yml
+      - himiko_boss_drop_leggings_tank_normal.yml
+      - himiko_boss_drop_boots_tank_normal.yml
+  - id: bone-monastery-himiko-wrath
+    status: grants
+    wired: [1, 2]
+    grant: [0, 3]
+    items:
+      - himiko_boss_drop_helmet_dps_normal.yml
+      - himiko_boss_drop_chestplate_dps_normal.yml
+      - himiko_boss_drop_leggings_dps_normal.yml
+      - himiko_boss_drop_boots_dps_normal.yml
+  - id: dark-cathedral-cursed
+    status: fully-wired
+    items:
+      - dark_cathedral_boss_drop_helmet_normal.yml
+      - dark_cathedral_boss_drop_chestplate_normal.yml
+      - dark_cathedral_boss_drop_leggings_normal.yml
+      - dark_cathedral_boss_drop_boots_normal.yml
+  - id: under-grove-rotroot
+    status: fully-wired
+    items:
+      - the_under_grove_boss_drop_helmet_dps_normal.yml
+      - the_under_grove_boss_drop_chestplate_tank_normal.yml
+      - the_under_grove_boss_drop_leggings_dps_normal.yml
+      - the_under_grove_boss_drop_boots_tank_normal.yml
+  - id: frost-palace-blizzard
+    status: grants
+    wired: [1, 2, 3]
+    grant: [0]
+    items:
+      - frost_palace_helmet_dps_normal.yml
+      - frost_palace_chestplate_dps_normal.yml
+      - frost_palace_leggings_dps_normal.yml
+      - frost_palace_boots_dps_normal.yml
+  - id: frost-palace-frost
+    status: grants
+    wired: [2, 3]
+    grant: [0, 1]
+    items:
+      - frost_palace_helmet_tank_normal.yml
+      - frost_palace_chestplate_tank_normal.yml
+      - frost_palace_leggings_tank_normal.yml
+      - frost_palace_boots_tank_normal.yml
+  - id: dark-spire-arzags-war
+    status: fully-wired
+    items:
+      - darkspire_arzags_helmet.yml
+      - darkspire_arzags_chestplate.yml
+      - darkspire_arzags_leggings.yml
+      - darkspire_arzags_boots.yml
+  - id: pirate-ship-tier35-pirate
+    status: fully-wired
+    items:
+      - pirate_ship_tier_35_helmet_normal.yml
+      - pirate_ship_tier_35_chestplate_normal.yml
+      - pirate_ship_tier_35_leggings_normal.yml
+      - pirate_ship_tier_35_boots_normal.yml
+  - id: airship-captain-davey
+    status: fully-wired
+    items:
+      - em_the_airship_davey_drop_helmet.yml
+      - em_the_airship_davey_drop_chestplate.yml
+      - em_the_airship_davey_drop_leggings.yml
+      - em_the_airship_davey_drop_boots.yml
+  - id: craftenmines-lab-tank
+    status: grants
+    wired: [1]
+    grant: [0, 2, 3]
+    items:
+      - craftenmine_drop_helmet_tank_normal.yml
+      - craftenmine_drop_chestplate_tank_normal.yml
+      - craftenmine_drop_leggings_tank_normal.yml
+      - craftenmine_drop_boots_tank_normal.yml
+  - id: craftenmines-lab-dps
+    status: grants
+    wired: [1]
+    grant: [0, 2, 3]
+    items:
+      - craftenmine_drop_helmet_dps_normal.yml
+      - craftenmine_drop_chestplate_dps_normal.yml
+      - craftenmine_drop_leggings_dps_normal.yml
+      - craftenmine_drop_boots_dps_normal.yml
+  - id: vampire-manor-fanged
+    status: fully-wired
+    items:
+      - vampire_manor_drop_boss_helmet_normal.yml
+      - vampire_manor_drop_boss_chestplate_normal.yml
+      - vampire_manor_drop_boss_leggings_normal.yml
+      - vampire_manor_drop_boss_boots_normal.yml
+  - id: hallosseum-dullahan-tank
+    status: fully-wired
+    items:
+      - cl_hallosseum_dullahan_tank_helmets_3d7979d5.yml
+      - cl_hallosseum_dullahan_tank_chestplates_20442f51.yml
+      - cl_hallosseum_dullahan_tank_leggings_0fa73f31.yml
+      - cl_hallosseum_dullahan_tank_boots_6dc00438.yml
+  - id: hallosseum-dullahan-dps
+    status: fully-wired
+    items:
+      - cl_hallosseum_dullahan_dps_helmets_5cb5315c.yml
+      - cl_hallosseum_dullahan_dps_chestplates_c68ddcbe.yml
+      - cl_hallosseum_dullahan_dps_leggings_f96e9301.yml
+      - cl_hallosseum_dullahan_dps_boots_a2312025.yml
+  - id: beasts-sanctuary-beast-tank
+    status: fully-wired
+    items:
+      - cl_the_beasts_sanctuary_beast_tank_helmets_23c0e2ec.yml
+      - cl_the_beasts_sanctuary_beast_tank_chestplates_0dbdc5e6.yml
+      - cl_the_beasts_sanctuary_beast_tank_leggings_e54ec10a.yml
+      - cl_the_beasts_sanctuary_beast_tank_boots_d2cca273.yml
+  - id: beasts-sanctuary-beast-dps
+    status: fully-wired
+    items:
+      - cl_the_beasts_sanctuary_beast_dps_helmets_f05f63ae.yml
+      - cl_the_beasts_sanctuary_beast_dps_chestplates_53f398a0.yml
+      - cl_the_beasts_sanctuary_beast_dps_leggings_511efa30.yml
+      - cl_the_beasts_sanctuary_beast_dps_boots_295992ef.yml
+  - id: catacombs-crypt-tank
+    status: fully-wired
+    items:
+      - cl_the_catacombs_crypt_tank_helmets_d86ea6d9.yml
+      - cl_the_catacombs_crypt_tank_chestplates_c0e73d5c.yml
+      - cl_the_catacombs_crypt_tank_leggings_31659a8d.yml
+      - cl_the_catacombs_crypt_tank_boots_e1ab4fd1.yml
+  - id: catacombs-crypt-dps
+    status: fully-wired
+    items:
+      - cl_the_catacombs_crypt_dps_helmets_15bb9488.yml
+      - cl_the_catacombs_crypt_dps_chestplates_4063f148.yml
+      - cl_the_catacombs_crypt_dps_leggings_3764d1bc.yml
+      - cl_the_catacombs_crypt_dps_boots_ab7bfcf1.yml
+  - id: catacombs-rattler-tank
+    status: fully-wired
+    items:
+      - cl_the_catacombs_rattler_tank_helmets_18c89b2d.yml
+      - cl_the_catacombs_rattler_tank_chestplates_241df4cc.yml
+      - cl_the_catacombs_rattler_tank_leggings_795462df.yml
+      - cl_the_catacombs_rattler_tank_boots_93e46e80.yml
+  - id: catacombs-rattler-dps
+    status: fully-wired
+    items:
+      - cl_the_catacombs_rattler_dps_helmets_3ef0cdb8.yml
+      - cl_the_catacombs_rattler_dps_chestplates_1a1d54c0.yml
+      - cl_the_catacombs_rattler_dps_leggings_f0082199.yml
+      - cl_the_catacombs_rattler_dps_boots_3f2d89e5.yml
