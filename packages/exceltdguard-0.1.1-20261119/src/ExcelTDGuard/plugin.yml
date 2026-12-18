@@ -1,0 +1,18 @@
+name: ExcelTDGuard
+version: 0.1.1
+main: com.winkreyes.exceltdguard.ExcelTDGuard
+api-version: '1.13'
+author: WinkReyesValley
+description: Custody guard for the EternalTD boundary. Snapshots food, saturation, exhaustion and flight state when a player crosses into any EternalTD world and restores them on the crossing back, persisted to disk so disconnects and restarts restore at next join. Makes TD time hunger-neutral (EternalTD defect 4) and clears the disconnect-path flight residue (defect 5) without touching EternalTD or its in-session flight design. 0.1.1 - session-end restore (a session-clone to hub teleport at /etd quit or match end now restores food exactly) and a bounded entry flight guard (flying forced off until first ground contact on match entry).
+softdepend: [EternalTD]
+commands:
+  exceltdguard:
+    description: ExcelTDGuard admin.
+    usage: /exceltdguard <status|reload|clear <player>>
+permissions:
+  exceltdguard.admin:
+    description: Run /exceltdguard status, reload and clear.
+    default: op
+  exceltdguard.keepflight:
+    description: Never strip flight on a TD exit restore.
+    default: false
