@@ -1,0 +1,30 @@
+# The EliteMobs shelf (ExcelShops 1.3.13): every product on it is a
+# registry special listed in config (special-products), never an
+# ordinary catalog offer - the same all-specials shape as
+# potions_protection. This bundled baseline carries no specials of
+# its own (the baseline registry IDs 1-4 live on the potions shelf);
+# a server whose config lists EliteMobs specials (the Class Sigil
+# claim, the mount charms) ships this menu with their blocks added,
+# exactly as the potions menu carries its listings' blocks.
+menu_title: '&e$%vault_eco_balance_2dp% &8| &dEliteMobs'
+open_command: []
+inventory_type: DISPENSER
+size: 9
+update_interval: 1
+items:
+  balance:
+    material: GOLD_NUGGET
+    slot: 3
+    update: true
+    display_name: '&e&lCurrent balance: &f$%vault_eco_balance_2dp%'
+    lore:
+    - '&7Tap an item to review your purchase.'
+    - '&7Browsing does not spend money.'
+  back:
+    material: ARROW
+    slot: 4
+    display_name: '&c&lBack to Categories'
+    left_click_commands:
+    - '[openguimenu] spawnshop'
+    right_click_commands:
+    - '[openguimenu] spawnshop'
