@@ -1,0 +1,34 @@
+# ExcelAir configuration.
+#
+# ExcelAir shows a submerged player their remaining air on the
+# action bar (the line just above the hotbar). Vanilla only shows
+# air as the bubble row in the stock HUD; clients whose HUD
+# replaces the stock one may show no air indicator at all, and on
+# every client the bubbles are easy to miss mid-fight. The action
+# bar is sent by the server, so it reaches vanilla, modded-HUD and
+# Bedrock (Geyser) players alike.
+#
+# Changes apply on server restart.
+
+# Master switch. When false the plugin loads but never sends the
+# meter, and /air just tells the player it is disabled.
+enabled: true
+
+# How often, in server ticks (20 per second), the meter refreshes
+# for submerged players. 4 ticks is five times a second: smooth
+# enough to read at a glance, cheap enough to run for everyone.
+refresh-ticks: 4
+
+# How many segments the air bar has. 10 reads like the vanilla
+# bubble row (ten bubbles); raise it for a finer-grained bar.
+bar-length: 10
+
+# At or below this percent of air left, the meter turns yellow.
+warn-percent: 50
+
+# At or below this percent of air left, the meter turns red and
+# gains the text "LOW AIR".
+critical-percent: 30
+
+# Show the seconds of air left after the bar (e.g. "9s").
+show-seconds: true
