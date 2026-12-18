@@ -1,0 +1,169 @@
+# ExcelQuartermaster - the Old Quartermaster's voice
+# The quartermaster is a Shopkeepers admin-shop villager in the spawn
+# village. He holds no trades on purpose; this plugin turns a right-click
+# on him into the next of his tales instead of his empty trade window.
+
+# The villager's custom name (exactly as it floats over his head).
+# Matching ignores color codes and letter case.
+npc-name: "Old Quartermaster"
+
+# The line sent above each tale. {name} is replaced by npc-name.
+# Color codes with & work.
+header: "&6{name} &7says:"
+
+# Seconds a player must wait between tales. Clicks during the wait are
+# quietly swallowed (the trade window still never opens). 0 = no wait.
+cooldown-seconds: 8
+
+# Safety anchor: the name must ALSO be found near this spot, so a renamed
+# villager elsewhere in the world can never start telling tales.
+# Set enabled: false to match on the name alone, anywhere.
+anchor:
+  enabled: true
+  world: "world"
+  x: -783.0
+  y: 81.0
+  z: -299.0
+  radius: 10.0
+
+# Bedrock presentation (0.2.0). Java players are untouched by this
+# section: they always get the chat tales, exactly as in 0.1.0.
+bedrock:
+  # Bedrock players get the tale in a dialogue-style form (his name as
+  # the title, the tale as the body) instead of chat lines. Buttons:
+  # "Another tale" walks the rotation on the spot; "Farewell" closes.
+  dialogue: true
+  # Bedrock players also HEAR the tale: the plugin plays the recorded
+  # clip wrv:quartermaster.tale<N> for the tale being shown. Needs the
+  # wrv-quartermaster-voice-bedrock.mcpack in plugins/Geyser-Spigot/packs/
+  # (Geyser forwards the name; the pack defines it). A client without
+  # the pack just stays silent - the text always arrives.
+  voice: true
+  # Clip name for tale N (1-based) is this prefix + N. Must match the
+  # pack's sound_definitions.json keys.
+  sound-prefix: "wrv:quartermaster.tale"
+  next-button: "Another tale"
+  close-button: "Farewell"
+  # Minimum seconds between "Another tale" presses inside one open
+  # dialogue (anti-spam floor; the tap cooldown above still gates NEW
+  # conversations). Faster presses re-show the current tale.
+  advance-cooldown-seconds: 2
+
+# Java parity (0.2.1). Mike's rule: Java players get what Bedrock
+# players get. Every key here is also the built-in code default, so
+# this section working does not depend on it being merged into an
+# older live config.
+java:
+  # Shopkeepers sends sneak-clicks to its editor, which non-editors
+  # are denied with no fallback to trading - so a Java visitor
+  # sneak-clicking him hit "You don't have the permission to do that."
+  # where Bedrock worked. With this on, a sneak-click from a Java
+  # player who could not edit him anyway opens his trading window
+  # directly. Editors (shopkeeper.admin / shopkeeper.bypass) and all
+  # Bedrock players are never redirected.
+  sneak-trade-fix: true
+  voice:
+    # Java players are offered the Java voice pack at join (see the
+    # offer rule below) and then hear the tales spoken, same
+    # recordings as the Bedrock pack. The chat tale always arrives;
+    # voice is additive.
+    enabled: true
+    # The pack zip, hosted with the website files (same folder as the
+    # GuildGate narrator pack). Must match the shipped zip.
+    pack-url: "https://elmikeexcel.github.io/winkreyesvalley/packs/wrv-quartermaster-voice-java.zip"
+    # SHA-1 of that exact zip (751,535 bytes). If the hosted zip is
+    # rebuilt, update this to its new SHA-1 or the client will refuse
+    # the download.
+    pack-sha1: "ee82a47eb26405b23c8353b6ca46319c5f224572"
+    # The base text of the pack prompt. Since 0.2.2 the prompt a
+    # player actually sees wraps this with the offer counter and the
+    # never-again line (see below); this stays the middle of it.
+    prompt: "The Old Quartermaster has a voice. Accept this small pack to hear his tales spoken aloud - declining changes nothing else."
+    # THE OFFER RULE (Mike, Oct 19, 2026; fixed in code since 0.2.2,
+    # deliberately NOT configurable): every player gets FIVE chances
+    # to accept the pack. Each offer's prompt shows its counter
+    # ("offer N of 5") and says plainly that after 5 offers - or once
+    # downloaded - it will not ask again. Accepting ends the offers
+    # for good (the pack is still re-sent silently each join; a pack
+    # only exists for the session it is sent in). Using all five
+    # without accepting also ends them for good: there is NO reset
+    # window. (0.2.1's reoffer-days and max-send-attempts keys are
+    # retired and ignored if an old config still carries them.)
+    # Delay after join before the offer, in ticks (40 = 2 seconds),
+    # so the narrator pack prompt from server.properties lands first.
+    send-delay-ticks: 40
+
+# His tales, in rotation order. Each player walks the list in order and
+# loops back to the top; every player has their own place in the list,
+# saved across restarts. Long tales are split into at most two chat
+# lines. Color codes with & work.
+tales:
+  - "&7Sit a moment. I kept the stores for the Adventurers Guild, back when its doors stood open and the road was never quiet."
+  - "&7Five seals hold that guild now. A dragon, a wither, an old guardian of the deep, the thing that hunts by sound, and a village that must be defended. Break them all, and the doors open."
+  - "&7You have seen the guild's name in your menu, grey and locked. That is no decoration. That is a promise the valley made."
+  - "&7In my day, magic ran free through this valley like water in a river. Everything drank from it. Everything."
+  - "&7Aye, the monsters too. The beasts of my time were stronger than yours, because the magic fed them same as it fed us. Many a good adventurer learned that the hard way."
+  - "&7Magic is a double-edged sword, young one. It lifts the hand that holds it, and it sharpens what comes at that hand."
+  - "&7You are wondering about wands. I can see it. When the first seal falls, come back to me. My old stores are not as empty as they look."
+  - "&7A wand is not a toy and not a treasure. It is a promise you make to the valley. I only hand them to those the valley has already called. The seals will do the calling."
+  - "&7Start with the dragon, when you are ready. The End is far, but every road to the guild starts with a single broken seal."
+  - "&7What is coming back to this valley now is stronger than what I knew. Ours was a river. Yours will be a flood. Mind it treats you kindly, and mind what it wakes up."
+  - "&7Train hard while the days are kind. Skills, gear, a full belly and good company. The seals are not beaten by heroes. They are beaten by families."
+
+# His tales once the first seal has fallen (0.3.0). The moment
+# ExcelGuildGate reports a broken seal, the rotation switches to
+# this set; at zero seals - or whenever the seal count cannot be
+# read - the pre-seal list above is told, exactly as before. These
+# lines are TEXT ONLY: the voice packs carry clips for the eleven
+# pre-seal tales, and no recording of a Seal 1 line exists yet, so
+# the plugin never plays a mismatched clip against them. Every line
+# here is also the built-in code default, so this section working
+# does not depend on it being merged into an older live config.
+tales-seal1:
+  - "&7You felt it too, then. The first seal is down, and the valley just took a breath it has been holding for years."
+  - "&7That wand knows the Healer's arts to start: mending, curing, feeding, and keeping the fire and the deep water off you. Cast, and it will teach you more. That is how wands learn: by being used."
+  - "&7Spell points come from casting, not from waiting. Small spells, often, and the ladder climbs itself."
+
+# Wand issue (0.3.0): the first wand, from his hand. Once a seal is
+# broken, a plain click from a player who holds no wand offers the
+# wand with the Seal 1 lines; a deliberate confirm step (the
+# take-button on the Bedrock form, or speaking to him again on
+# Java) dispatches the console give: mgive <player> <template>.
+# A give happens exactly once per player, behind three checks made
+# at the give instant: his own ledger (issued-wands.txt in the
+# plugin folder) has no record, the Utility Pouch holds no wand (a
+# parked wand counts as held), and Magic's own bound-wand record is
+# empty. A check that cannot answer means NO give - a duplicate
+# bound wand can never be deleted, so the gate fails closed.
+# Re-issue is NOT his job: a player whose issued wand is somehow
+# gone hears the gone-line and is pointed at Mike or Argus, and
+# only a human at the console ever re-issues. Every line here is
+# also the built-in code default (DIALOGUE.md verbatim where that
+# document has the line).
+wand-issue:
+  enabled: true
+  # The Magic wand template of the first wand. Beginner, NOT
+  # apprentice: apprentice is the third rank and is earned later.
+  template: "beginner"
+  # Seconds the offer stands before the confirm step lapses and
+  # the player must be offered the wand afresh.
+  offer-window-seconds: 60
+  # The Bedrock offer form's confirm button.
+  take-button: "Take the wand"
+  # Offer lead: word of the fallen seal reaches him.
+  late-line: "Word travels slow, but it travels. The first seal fell, and every called mage in this valley gets a wand from my hand. Here is yours."
+  # Offer close: the hand-over itself, also in the teach-lines flow.
+  issue-line: "Hold out your hand. This is a bound wand, tied to you and no one else. It will not leave you, and it cannot be lost like a dropped sword. Keep it close."
+  # Spoken (once per session) to a player who already holds a wand.
+  holder-line: "You already carry yours, I can see it plain as day. One wand, one mage. If you truly lose it, which should be near impossible, come back and we will talk."
+  # Spoken to a player the ledger says was issued a wand that no
+  # record can find now. Matches the Valley Guide's wording.
+  gone-line: "My ledger says a wand already left these stores with your name on it, and I do not hand out seconds. A bound wand cannot truly be lost: check your Utility Pouch first. If it is truly gone, tell Mike or Argus and they will reissue it."
+  # Spoken when a verification check cannot answer right now.
+  blocked-line: "Hmm. My stores are not answering me just now, young one. Come back in a little while, and we will see about that wand."
+  # The Java confirm affordance, shown under the chat offer.
+  confirm-hint: "&8[Speak to him again to take the wand]"
+  # Said right after a successful give.
+  teach-lines:
+    - "That wand knows the Healer's arts to start: mending, curing, feeding, and keeping the fire and the deep water off you. Cast, and it will teach you more. That is how wands learn: by being used."
+    - "Spell points come from casting, not from waiting. Small spells, often, and the ladder climbs itself."

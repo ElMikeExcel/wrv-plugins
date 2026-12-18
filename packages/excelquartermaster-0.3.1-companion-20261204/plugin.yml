@@ -1,0 +1,17 @@
+name: ExcelQuartermaster
+version: 0.3.1
+authors: [Iris, Mike]
+main: com.winkreyes.excelquartermaster.ExcelQuartermaster
+api-version: "1.13"
+softdepend: [Geyser-Spigot, floodgate, Shopkeepers, Magic, ExcelGuildGate, ExcelEMFixes, ExcelPouch]
+commands:
+  qm:
+    description: "ExcelQuartermaster admin commands."
+    usage: "/qm packreset <player|all> | /qm status <player>"
+    permission: excelquartermaster.admin
+    permission-message: "You do not have permission to do that."
+permissions:
+  excelquartermaster.admin:
+    description: "Administer ExcelQuartermaster (inspect a player's voice-pack offers with /qm status, or reset them with /qm packreset)."
+    default: op
+description: "The village Old Quartermaster tells his tales. Right-clicking his (deliberately trade-less) Shopkeepers villager cancels the empty trade window and instead gives the player the next tale from his rotation, per player, saved across restarts. On Bedrock (via Geyser) the tale arrives as a dialogue-style form with Another tale / Farewell buttons and a recorded voice clip. 0.2.1 is the Java parity release - Java players are offered a Java resource pack carrying the same voice and hear the tales spoken too, and a Java sneak-click from a non-editor opens his trading window instead of the Shopkeepers editor denial. Sneak-clicks from editors still reach the editor untouched. 0.2.2 gives every Java player five chances to accept that voice pack (each prompt shows its offer count, and after five offers - or once downloaded - it never asks again), replacing the 0.2.1 thirty-day/max-three offer discipline, and an admin can reset a player's offers with /qm packreset. 0.3.0 gives him his second job: once ExcelGuildGate reports a broken seal, his tales switch to the Seal 1 set and he personally issues the first bound wand (console mgive of the beginner template) to any player who holds none - gated on his own issued ledger, the Utility Pouch, and Magic's own bound-wand record, exactly once per player, with a deliberate confirm step. Re-issue stays console-only. 0.3.1 adds the read-only console inspection the Nov 3, 2026 console-admin rule requires: /qm status <player> reports a player's voice-pack offers used and pack state, beside the existing /qm packreset."
