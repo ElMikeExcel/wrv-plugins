@@ -1,0 +1,213 @@
+# ==========================================================
+# ExcelTestMode — fleet testing tool (NOT a gameplay feature)
+# ==========================================================
+# WHY THIS PLUGIN EXISTS (the REASON): on Nov 27, 2026, a
+# live-proof session staged the server owner's own character
+# against a boss to measure the boss's combat-end heal; the
+# character DIED mid-test, the session lane was then cut,
+# and the account had to be restored from backups before it
+# was safe to use again. The owner's proposal the same
+# night: a test mode where the test player still takes
+# damage but cannot die. A proof session's whole value is
+# real numbers — real hits, real combat state, real heal
+# timings — so the mode must not soften the fight; it may
+# only refuse the death.
+#
+# WHAT IT DOES: a player on the list below takes FULL, real
+# damage — every hit fires and counts exactly as stock,
+# combat state, aggro and heal mechanics engage untouched,
+# outgoing damage is unchanged — except that the part of a
+# hit which would take them below floor-hp is trimmed, so
+# the hit lands them exactly ON the floor. They can be
+# hurt, never killed, while listed. A player already at or
+# below the floor takes 0-damage hits (the events still
+# fire; nothing is ever cancelled) until they heal back
+# above it. The shape is the TrainingWheels shield (the
+# per-player mitigation precedent): a player list plus a
+# victim-axis damage handler that writes the event's own
+# damage, never a cancel — except the adjustment is a
+# floor clamp, not a percentage, and it prices the FINAL
+# hit (after armour, resistance and other reductions), so
+# the damage numbers a proof measures stay real.
+#
+# HISTORY: this code shipped for one evening as the
+# test-mode module inside ExcelEMFixes v31. Mike's ruling
+# (Nov 27, 2026): ExcelEMFixes is the EliteMobs fix pack;
+# test mode fixes nothing — it is a fleet testing tool —
+# so it moved out to this standalone plugin (ExcelEMFixes
+# v32 removed the module). No EliteMobs dependency.
+#
+# OWNER-USABILITY: this is an operator tool, not a balance
+# rule. It ships with an EMPTY list — nobody is protected
+# or suppressed until an operator lists them with
+# /testmode <player> on (console, or an op in game), and
+# the toggle takes effect immediately, no restart.
+# Toggles write through to this file (the players list
+# below, stored as UUIDs) so the list survives restarts,
+# and every toggle logs one line (player, on/off, the
+# floor in force, timestamp, who issued it). There is
+# deliberately no world scope: the list is the scope.
+# Remove the last player and everyone is back to stock
+# behavior exactly.
+
+# Master switch. Ships TRUE so the machinery (the floor
+# handler and the gain-suppression hooks) is armed at
+# boot; with the players list empty that changes nothing
+# for anyone — the list is what turns test mode on, per
+# player. Set this to false and restart for a hard off:
+# the plugin then loads DORMANT and /testmode refuses
+# every toggle with the reason, instead of accepting it.
+# (v2 shipped this false, and its onEnable returned
+# before registering the handler or the hooks — while
+# the /testmode command, answered by Bukkit's default
+# executor, kept accepting toggles and reporting ON.
+# A live proof session ran a whole evening on that
+# false report: no floor, no suppression. v3 removes
+# the trap; this switch is now a true hard off, never
+# a silent half-state.)
+enabled: true
+# The health floor, in HP (2.0 = one heart). A hit that
+# would take a listed player below this lands them exactly
+# on it. Valid range (0, 100]; anything outside falls back
+# to 2.0.
+floor-hp: 2.0
+# v4 — DOWNED BLOCK (Mike's ruling, Nov 28, 2026): while
+# this is true, a listed player cannot be downed by
+# ExcelDowned, not even by repeated hits at the floor.
+# ExcelDowned downs a standing player when the damage
+# event it reads (at HIGHEST priority) has final damage
+# at or above the player's current health — a check that
+# ignores absorption hearts and offers no cancellable
+# veto. So this plugin clamps one priority earlier (at
+# HIGH) to the tighter of the floor allowance above and
+# a cap just below the player's health: the number
+# ExcelDowned reads is always strictly below health, its
+# lethal test never passes, and the floor still prices
+# the hit exactly as before. Set this to false only for
+# a session that deliberately tests ExcelDowned itself
+# (real downings wanted) while keeping the floor and the
+# gain suppression — that restores exact v3 behavior.
+block-downed: true
+# v5 — FLOOR ENFORCEMENT (added Nov 28, 2026): while
+# this is true, a listed player never SITS below the
+# floor. v4's floor only trimmed future damage events;
+# on Nov 28, 2026 a player was mauled below the floor
+# BEFORE being listed, sat at ~1 HP under the 2.0
+# floor for three minutes, and was then killed by an
+# EliteMobs hit that no damage record shows passing
+# through the event pipeline v4 watched. With
+# enforcement on, listing a player who is below the
+# floor lifts them to it immediately, and a task
+# re-checks every 10 ticks and lifts any listed
+# player found below it (bare health only; absorption
+# untouched), logging every lift. v5 also clamps at
+# MONITOR as a last word after every other plugin
+# has settled the hit, and logs every MONITOR trim.
+# Set this to false only to reproduce v4 behavior
+# for diagnosis — a listed player can then sit below
+# the floor again.
+floor-enforcement: true
+# The protected players. Managed by /testmode (entries are
+# stored as UUIDs; a plain player name also works and is
+# resolved when the plugin loads). Shipped empty on purpose.
+players: []
+# Damage causes the floor never applies to — no floor
+# holds the void, and /kill is an operator's own act.
+# Everything else (boss hits, falls, fire) is floored.
+excluded-causes: [VOID, SUICIDE]
+# Log every clamped hit (player, cause, before / allowed).
+# Leave off in normal operation.
+debug: false
+
+# ==========================================================
+# v2 — GAIN SUPPRESSION (added Nov 28, 2026)
+# ==========================================================
+# WHY (the REASON): Mike's direction, Nov 28, 2026 —
+# while a player is in test mode, they gain NOTHING
+# from Jobs, mcMMO, or EliteMobs, so test sessions
+# stop touching real progression. The evidence from
+# the night before: proof lanes kept landing real
+# gains on the test account (mcMMO XP, Jobs XP, Jobs
+# money) and then had to restore the drift from file
+# baselines — and the Jobs database is copy-baseline-
+# only, so one lane's +1.88 Digger XP could never be
+# reverted at all.
+#
+# WHAT IT DOES: for LISTED players only (the same
+# list as the floor), gains are blocked at each
+# source plugin's own cancellable events:
+#   mcMMO      McMMOPlayerXpGainEvent — XP cancelled,
+#              exact raw amount logged.
+#   Jobs       JobsExpGainEvent — job XP cancelled;
+#              JobsPrePaymentEvent — per-action money
+#              and points cancelled (cancelling it
+#              does NOT stop the XP in Jobs' flow, so
+#              the two events are hooked separately);
+#              JobsPaymentEvent — backstop that blocks
+#              a batched payout buffered before test
+#              mode was switched on.
+#   EliteMobs  EliteSkillXpGainEvent — skill XP
+#              cancelled, exact amount logged.
+#              KILL REWARDS (loot items + currency)
+#              have NO cancellable event in the
+#              EliteMobs API: the death event is not
+#              cancellable and rewards are generated
+#              and delivered inside EliteMobs from
+#              the dead elite's damagers table. So a
+#              listed player is removed from that
+#              table before any reward is rolled —
+#              no entry, no loot, no currency. The
+#              log line for it reads amount=EXCLUDED:
+#              no would-have-landed number exists and
+#              none is invented. (One consequence: the
+#              same exclusion also pre-empts the
+#              death-awarded skill XP for that kill
+#              before its event can fire, so that XP
+#              is blocked without an observable amount;
+#              the skill-XP hook above still logs every
+#              award that reaches the event.)
+# Combat itself is NOT touched: damage, deaths and
+# module behavior are exactly as stock. Only the
+# gains stop. The three integrations are soft
+# dependencies — each hook attaches only when its
+# plugin is present and enabled, and the plugin
+# loads cleanly when any of them is absent.
+#
+# THE LOG IS THE MEASUREMENT ORACLE: every blocked
+# gain is written to the log file below, one plain-
+# text line per gain, in this shape:
+#   <ISO timestamp> player=<name> uuid=<uuid>
+#   source=<MCMMO|JOBS|ELITEMOBS> kind=<XP|MONEY|
+#   POINTS|SKILL_XP|KILL_REWARDS|VANILLA_DROPS>
+#   detail=<skill|job|elite> amount=<number|EXCLUDED>
+#   [extra key=value pairs]
+# A proof session reads the exact award amounts from
+# the log instead of reading the player's progression
+# before and after — the numbers are the same and the
+# account never moves.
+suppress-gains:
+  # Master switch for the whole v2 suppression. Only
+  # matters while the plugin is enabled (above) — the
+  # plugin still ships OFF as a whole. Shipped true:
+  # a test session gains nothing by default.
+  enabled: true
+  # mcMMO skill XP gains.
+  mcmmo-xp: true
+  # Jobs job XP gains (JobsExpGainEvent).
+  jobs-xp: true
+  # Jobs money and points (JobsPrePaymentEvent per
+  # action, JobsPaymentEvent as the payout backstop).
+  jobs-money: true
+  # EliteMobs skill/class XP gains
+  # (EliteSkillXpGainEvent).
+  elitemobs-skill-xp: true
+  # EliteMobs kill rewards — loot items and currency,
+  # blocked by damager-table exclusion (see above).
+  elitemobs-kill-rewards: true
+  # The suppression log, a plain-text file in this
+  # plugin's data folder, one line per blocked gain.
+  log-file: suppressed-gains.log
+  # Also mirror every suppressed-gain line to the
+  # server log. Off by default: the file is the
+  # oracle, the console stays readable.
+  log-to-console: false
