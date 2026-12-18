@@ -1,0 +1,13 @@
+# ExcelWhatsNew changelog block for ExcelBossTrial v13 (grantclaim emlootlevel form)
+# Filed as a MANIFEST TEXT entry: insert at TOP of entries: in
+# plugins/ExcelWhatsNew/changelog.yml, .bak first, then `whatsnew reload`.
+# Jar installed + boot-verified Dec 7, 2026 (failsafe run 20261207-1022).
+
+  - id: 2026-12-07-bosstrial-v13-emlootlevel
+    date: Dec 7
+    posted: '2026-12-07'
+    title: 'Owed Quest Rewards Can Now Be Paid at Their Own Level (ExcelBossTrial v13)!'
+    changes:
+      - 'Behind the scenes, ExcelBossTrial (the plugin behind the seal boss trials and the rewards chest) learned a new staff-only grant form: it stores one EliteMobs class-loot item into a player''s /rewardschest at the exact level named.'
+      - 'It exists so a quest reward that was owed can be paid later at the quest''s own level — the older grant form could not set a level at all (its last number was a copy count, not a level).'
+      - 'Nothing changes in play: no new player commands, no items moved, and every grant is recorded exactly once, so running it again stores nothing new.'
