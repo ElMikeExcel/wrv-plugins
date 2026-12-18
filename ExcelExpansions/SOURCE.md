@@ -1,0 +1,3 @@
+# SOURCE - ExcelExpansions 0.1.2
+Jar: ExcelExpansions-0.1.2.jar - 67,021 B / SHA-256 38fee0cd0ec1b96204d74ccb4847686b42c38aa74e3d9fbd7c59c2ce57e4c158 (build EXC-EXPANSIONS-0.1.2-WRV-20261201-01; deterministic, two consecutive build.sh runs byte-identical). Jar NOT in this package per house rule - referenced by hash here; it is live on the server (installed Dec 1, 2026, failsafe window wrv-install-failsafe-20261201-1634) and in the build folder ~/workspace/excelexpansions-012-build-20261201/.
+Sources: ExcelExpansions-0.1.2-sources.zip in this folder (src/ tree + build.sh), also present loose under src/.

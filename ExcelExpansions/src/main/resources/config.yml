@@ -1,0 +1,85 @@
+# ExcelExpansions 0.1.2 config
+# 0.1.2 changes ONLY the ACTIVE counting (Mike, Nov 30 2026 FINAL definition):
+# ACTIVE = a PERSON (Java+Bedrock accounts merged via the persons block below)
+# who played within the last 14 days AND logged more than 6 hours in that
+# window. Mike (all accounts) and Rylie are excluded by name/person below.
+# The fewer-than-N-actives guard (watcher.active-floor) is 2 (was 3).
+# Everything else is unchanged from 0.1.1: one tap = one pack, no
+# auto-release, storyline/phase order, seasonal windows.
+watcher:
+  # Dynamic rows carry no invented floor: floor TBD at build as a config setting, default unset.
+  dynamic-floor: null
+  cadence-hours: 6
+  active-window-hours: 336
+  # 0.1.2: guard lowered 3 -> 2 so the real 2-person roster can go DUE.
+  active-floor: 2
+  # ACTIVE needs MORE than this many hours inside the 14-day window.
+  active-min-hours: 6
+  timezone: America/Chicago
+  # Persons who never count toward ACTIVE (Mike's Nov 30 2026 definition:
+  # exclude Mike and Rylie). Matched against the persons-block id and
+  # against account names (a leading Bedrock '.' is ignored).
+  excluded-persons: ["mike", "rylie"]
+  excluded-names: ["MikeExcel", ".MikeExcel", "RylieDSunflower", ".RylieDSunflower"]
+# Person map (0.1.2): accounts belonging to one person. UUID match wins;
+# otherwise the account name (Bukkit OfflinePlayer.getName, leading '.'
+# ignored). An account in no block is its own person. Names/UUIDs below are
+# the live roster of record (Nov 30 2026 level-store pull + RELEASE-LIST.md).
+persons:
+  mike:
+    names: ["MikeExcel", ".MikeExcel"]
+    uuids: ["7401bc22-d42a-4492-a451-374bd12d9e2c", "00000000-0000-0000-0009-01feb74ea7be"]
+  rylie:
+    names: ["RylieDSunflower", ".RylieDSunflower"]
+    uuids: []
+  jester:
+    names: ["Jester_Turtle"]
+    uuids: ["e739fb4d-7cec-48f4-8a2b-7c25e27d8b9e"]
+  marvin:
+    names: ["GumGumJetPistol"]
+    uuids: ["8399c623-786f-448c-8b11-f54504721819"]
+  kailey:
+    names: [".coolgirlkail", "coolgirlkail"]
+    uuids: []
+in-band-source:
+  # LOCK-PREP #16: DB has no combat-level column (proven). Mike, Nov 14 2026: the
+  # watcher reads ExcelExpansions' own level store (below); its band signal is a
+  # NAMED EM field, never an invented or XP-converted number. Which signal is
+  # canonical (store signal vs /em profile vs guild rank) is the rig-owed decision.
+  source: "STORE"
+  note: "ExcelExpansions level store; band signal = EliteMobs PlayerData.HighestLevelKilled (EM stores no combat-level column - proven, #16). Canonical-source decision rig-owed."
+level-store:
+  # ExcelExpansions' own persistent per-player level store (Mike, Nov 14 2026).
+  # Fields: HighestLevelKilled + Score (EliteMobs PlayerData, read-only) and
+  # lastActive (Bukkit OfflinePlayer.getLastSeen / join / quit) for the 14-day
+  # ACTIVE window. 0.1.2 adds per-account name + window play minutes, accrued
+  # from Bukkit Statistic.PLAY_ONE_MINUTE deltas between refreshes (the
+  # window counter resets when its start ages past 14 days - a resetting
+  # window; it can only under-count near the boundary, never over-count).
+  # Refresh: on enable, on join, on quit, and periodically.
+  em-db-path: "EliteMobs/data/player_data.db"
+  refresh-minutes: 15
+  file: "level-store.txt"
+seasonal:
+  # LOCK-PREP #10 SETTLED - SEASONAL WINDOWS LOCKED (Mike, Nov 14 2026): calendar months/occasions only, NO exact open/close dates (SEASONAL-WINDOWS-LOCKED.md)
+  north-pole: { window: "December" }
+  fireworks: { window: "New Year turn" }
+  the-hallowed-haunt: { window: "October" }
+  craftenmines-harvester-event: { window: "October" }
+proposal:
+  # A tap is honoured only from Mike. The host authenticates BEFORE
+  # ReleaseService runs: console always; a player whose UUID is listed here;
+  # or an op when allow-op is true. A presented token must match the live
+  # proposal's token - that is the stale-card guard; a WRONG token is
+  # rejected from anyone, console included.
+  # UUIDs as keyed in EM PlayerData (G4 pull, 2026-11-14): MikeExcel (Java)
+  # and .MikeExcel (Bedrock, Floodgate-prefixed).
+  mike-uuids:
+    - "7401bc22-d42a-4492-a451-374bd12d9e2c"
+    - "00000000-0000-0000-0009-01feb74ea7be"
+  allow-op: true
+release:
+  # The live release-state overlay (due / proposed / released /
+  # retirement-proposed / retired-seasonal + audit fields + the per-episode
+  # tap token), persisted beside the level store.
+  state-file: "release-state.txt"
