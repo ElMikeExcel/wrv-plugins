@@ -1,0 +1,14 @@
+name: ExcelTestMode
+version: v3
+main: exceltestmode.ExcelTestMode
+api-version: '1.13'
+softdepend: [mcMMO, Jobs, EliteMobs]
+description: Fleet testing tool — NOT a gameplay feature. A damage floor for proof and test sessions plus gain suppression for the players on its list. The floor — players on the list take full, real damage (every hit fires and counts exactly as stock, and combat state, aggro and heal mechanics engage untouched) but the portion of a hit that would take them below a configured health floor (shipped 2.0 HP, one heart) is trimmed so the hit lands exactly on the floor; a listed player can be hurt but never killed while a mechanic is being measured. Built after a staged test character died mid-measurement during a boss heal proof (Nov 27, 2026). The gain suppression (added in v2 at the owner's direction, Nov 28, 2026) — while a player is listed, their XP and reward gains from mcMMO, Jobs and EliteMobs are blocked at those plugins' own cancellable events and every blocked gain is written with its amount to a plain text suppression log in the plugin folder, so a proof session measures exact awards without touching real progression. EliteMobs kill rewards have no cancellable event in that plugin's API and are blocked by exclusion from the dead elite's damagers table instead, logged as excluded with no invented amount. The three integrations are soft dependencies hooked only when present; the plugin loads cleanly when any of them is absent. Ships armed at boot (enabled set to true) with an empty list, so nobody is protected or suppressed until an operator lists them; toggles per player from the console or an operator command take effect immediately and write the list through to config so it survives restarts. Setting enabled to false and restarting is a hard off in which the command refuses toggles outright — v2 shipped enabled set to false while its command kept accepting toggles through Bukkit's default executor even though no handler or hook had registered, so a live session ran on a false ON report with neither the floor nor the suppression running; v3 (the activation fix) removes that half-state. This code lived for one evening as a module inside ExcelEMFixes v31; it moved out to this standalone plugin in ExcelEMFixes v32 because ExcelEMFixes is the EliteMobs fix pack and test mode fixes nothing.
+commands:
+  testmode:
+    description: Toggle test mode for a player (operator tool for test sessions).
+    usage: /testmode <player> on|off | /testmode status | /testmode <player>
+permissions:
+  exceltestmode.admin:
+    description: Toggle test mode for a player from in game (/testmode <player> on|off); console is always allowed.
+    default: op
