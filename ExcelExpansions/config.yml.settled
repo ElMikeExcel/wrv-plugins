@@ -1,0 +1,109 @@
+# ExcelExpansions 0.1.2 config - settled from the live 0.1.1 config Dec 1 2026 (floor 25 preserved)
+watcher:
+  # Dynamic rows carry no invented floor: floor TBD at build as a config setting, default unset.
+  dynamic-floor: "25"
+  # 0.1.3 PER-PACK DYNAMIC FLOORS (Mike, Dec 3 2026 - DYNAMIC RELEASE LADDER):
+  # every UNRELEASED dynamic storyline pack is judged against its OWN gate,
+  # climbing +5 in storyline order (phase, then phase_order in releases.yml).
+  # A row listed here uses its own gate instead of the global dynamic-floor
+  # above; the global stays the fallback for dynamic rows with no entry
+  # (today only already-released M-12 and the seasonal rows, which the
+  # watcher never floor-judges - seasonals fire on calendar windows).
+  # Already-released dynamics (M-12 Yggdrasil, M-30 North Pole) are NOT in
+  # this map and stay released. Nothing auto-releases: a pack proposes only
+  # on a strict majority of ACTIVE persons at/above its OWN gate, and a
+  # 0.1.4: a DUE ladder proposal AUTO-RELEASES (no tap - see release: below).
+  dynamic-floors:
+    M-03: "35"
+    M-04: "40"
+    M-05: "45"
+    M-07: "50"
+    M-09: "55"
+    M-10: "60"
+    M-13: "65"
+    M-14: "70"
+    M-15: "75"
+    M-16: "80"
+    M-17: "85"
+    M-18: "90"
+    M-19: "95"
+    M-20: "100"
+    M-21: "105"
+    M-22: "110"
+    M-23: "115"
+    M-28: "120"
+  cadence-hours: 6
+  active-window-hours: 336
+  active-floor: 2
+  active-min-hours: 6
+  excluded-persons: ["mike", "rylie"]
+  excluded-names: ["MikeExcel", ".MikeExcel", "RylieDSunflower", ".RylieDSunflower"]
+  timezone: America/Chicago
+# Person map (0.1.2): accounts belonging to one person (ACTIVE counts persons, not accounts).
+persons:
+  mike:
+    names: ["MikeExcel", ".MikeExcel"]
+    uuids: ["7401bc22-d42a-4492-a451-374bd12d9e2c", "00000000-0000-0000-0009-01feb74ea7be"]
+  rylie:
+    names: ["RylieDSunflower", ".RylieDSunflower"]
+    uuids: []
+  jester:
+    names: ["Jester_Turtle"]
+    uuids: ["e739fb4d-7cec-48f4-8a2b-7c25e27d8b9e"]
+  marvin:
+    names: ["GumGumJetPistol"]
+    uuids: ["8399c623-786f-448c-8b11-f54504721819"]
+  kailey:
+    names: [".coolgirlkail", "coolgirlkail"]
+    uuids: []
+in-band-source:
+  # LOCK-PREP #16: DB has no combat-level column (proven). Mike, Nov 14 2026: the
+  # watcher reads ExcelExpansions' own level store (below); its band signal is a
+  # NAMED EM field, never an invented or XP-converted number. Which signal is
+  # canonical (store signal vs /em profile vs guild rank) is the rig-owed decision.
+  source: "STORE"
+  note: "ExcelExpansions level store; band signal = EliteMobs PlayerData.HighestLevelKilled (EM stores no combat-level column - proven, #16). Canonical-source decision rig-owed."
+level-store:
+  # ExcelExpansions' own persistent per-player level store (Mike, Nov 14 2026).
+  # Fields: HighestLevelKilled + Score (EliteMobs PlayerData, read-only) and
+  # lastActive (Bukkit OfflinePlayer.getLastSeen / join / quit) for the 14-day
+  # ACTIVE window. Refresh: on enable, on join, on quit, and periodically.
+  em-db-path: "EliteMobs/data/player_data.db"
+  refresh-minutes: 15
+  file: "level-store.txt"
+seasonal:
+  # LOCK-PREP #10 SETTLED - SEASONAL WINDOWS LOCKED (Mike, Nov 14 2026): calendar months/occasions only, NO exact open/close dates (SEASONAL-WINDOWS-LOCKED.md)
+  north-pole: { window: "December" }
+  fireworks: { window: "New Year turn" }
+  the-hallowed-haunt: { window: "October" }
+  craftenmines-harvester-event: { window: "October" }
+proposal:
+  # 0.1.1 (DESIGN 3 + 7.12): a tap is honoured only from Mike. The host
+  # authenticates BEFORE ReleaseService runs: console always; a player whose
+  # UUID is listed here; or an op when allow-op is true. A presented token
+  # must match the live proposal's token - that is the stale-card guard; a
+  # WRONG token is rejected from anyone, console included.
+  # UUIDs as keyed in EM PlayerData (G4 pull, 2026-11-14): MikeExcel (Java)
+  # and .MikeExcel (Bedrock, Floodgate-prefixed).
+  mike-uuids:
+    - "7401bc22-d42a-4492-a451-374bd12d9e2c"
+    - "00000000-0000-0000-0009-01feb74ea7be"
+  allow-op: true
+  # The proposer tick rides watcher.cadence-hours (DESIGN 2.6: every 6 hours),
+  # plus one tick ~1 minute after enable and one shortly after each tap.
+release:
+  # 0.1.1 (DESIGN 1.2 + 5): the live release-state overlay (due / proposed /
+  # released / retirement-proposed / retired-seasonal + audit fields + the
+  # per-episode tap token), persisted beside the level store.
+  state-file: "release-state.txt"
+  # The flip (DESIGN 5 step 1) sets the anchored isEnabled flag in each row's
+  # content_package files under plugins/; every changed file first gets a
+  # sibling backup (<file>.bak-excelexpansions) and writes go through a temp
+  # file + move. SETTLED (mirror rig run 335, Nov 14 2026, DESIGN 7.8): a
+  # flip takes effect at the next server RESTART only - an EliteMobs reload
+  # does NOT apply it. The tap announcement promises no instant access.
+  # 0.1.4 AUTO-RELEASE (Mike, Dec 3 2026): when true, a proposer proposal
+  # for a dynamic non-seasonal row WITH a per-pack ladder gate is released
+  # in the same tick (flip + state advance), no tap. All other rows keep
+  # the tap path. Set false to revert to tap-only for every pack.
+  auto-release: true

@@ -1,0 +1,16 @@
+PASS M-03 is dynamic, non-seasonal, ladder-gated: autoReleasable
+PASS M-12 (released dynamic, no ladder entry): NOT autoReleasable
+PASS M-30 (seasonal): NOT autoReleasable
+PASS M-02 (fixed band): NOT autoReleasable
+PASS empty ladder: nothing autoReleasable
+PASS M-03 carries content files to flip
+PASS DUE at gate 35: exactly one proposal, M-03 (one per cycle)
+PASS autoRelease: RELEASED with no token and no tap
+PASS autoRelease: releasedBy names auto-release + Mike Dec 3 2026 ruling
+PASS autoRelease: note names automatic follow-ons (beacon + Whats New + Guide + announcement)
+PASS autoRelease: every M-03 content file flipped isEnabled true
+PASS autoRelease: double auto-release returns ALREADY_RELEASED
+PASS proposer after auto-release: released row never re-proposed
+PASS autoRelease with no live proposal: REJECTED_NOT_PROPOSED
+PASS autoRelease flip failure: FLIP_FAILED and row stays proposed for retry
+RESULT pass=15 fail=0
