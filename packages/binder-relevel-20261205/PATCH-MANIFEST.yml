@@ -1,0 +1,878 @@
+patch: binder-relevel
+item: P-BINDER-RELEVEL-20261205
+created: '2026-12-05'
+design: ~/workspace/board-r1584-wave/BINDER-RELEVEL-DESIGN.md (SS2 scaling rule, SS5 patch design)
+decision_basis: 'Mike Dec 5 2026 03:28 CT re-level ruling + 03:38 CT decide-now: B1 contentLevel 50 -> 140; B2 dragon multipliers unchanged in this patch (decided by Supervisor from mirror leg-3 numbers
+  after proof); B3 zappers unchanged as authored (level 170 per rule only)'
+source_zip:
+  path: ~/workspace/user/files/em-free-content-binder-of-worlds_23_o643.zip
+  md5: b35d47daaa8484839493a2d40e75d066
+upstream_state: LIVE pre-patch bytes, fresh-pulled 2026-12-05 via the bridge router (router file route, no panel) into ~/workspace/board-r1586-wave/live-pulls/. EliteMobs setup regenerates pack files on
+  import (adds default fields, LF endings), so zip bytes differ from live bytes for all 52 level-bearing files; the LIVE bytes are the operative upstream state the patch keys on. zip_sha256 is recorded
+  per entry for provenance only.
+known_local_divergences_preserved:
+- 'descriptor dungeonLockoutMinutes: 120 (D190 local edit; patch preserves it)'
+- 'descriptor isEnabled: false (WRV gating; patch preserves it)'
+class_loot_templates:
+  count: 19
+  edit: none - no level field; generated items inherit the dropping boss level (phase 4 -> 180 after this patch). Proof leg 4 verifies.
+  files:
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_axes_56f5b9b4.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_bows_8c45fe50.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_crossbows_6b01094d.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_dps_boots_0fab9b4a.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_dps_chestplates_d2031b73.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_dps_helmets_e0a72c91.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_dps_leggings_cc607691.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_hoes_370df57c.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_maces_02acd3e0.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_shields_1f298119.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_spears_47972073.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_staves_6b56b521.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_swords_ae3c4ef1.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_tank_boots_26c51be6.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_tank_chestplates_4e2a309a.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_tank_helmets_27323914.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_tank_leggings_1169d97b.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_tridents_113a13dd.yml
+  - customitems/the_binder_of_worlds/loot/cl_binder_of_worlds_unbound_wands_4bdaf703.yml
+entry_count: 56
+entry_counts:
+  relevel_original: 53
+  addendum_zapper_fix: 3
+addendum:
+  id: zapper-summon-fix
+  added: '2026-12-05'
+  added_by: Board Supervisor run 1589 desk lane (Supervisor decision logged in decision-log.md, run 1589 zapper entry)
+  defect: 'The 3 ray-tower power files powers/the_binder_of_worlds/<diff>/em_id_the_binder_of_worlds_ray_towers_p3_<diff>.yml each carry 4 SUMMON_REINFORCEMENT sValues naming binder_of_worlds_phase_3_zapper_reinforcement_<diff>.yml WITHOUT the em_id_ prefix the actual reinforcement files carry - 12 broken references, so the phase-3 zapper never spawns on any difficulty (in-fight evidence: 4x WARN "not a valid reinforcement", mirror log 2026-12-05 06:49:29 CT). Upstream pack defect: the identical unprefixed strings are in the Nov 30 2026 pack pull, predating any local edit; the re-level patch never touched powers/.'
+  entries_marked: 'the last 3 entries in the entries list, each carrying section: addendum-zapper-fix; the original 53 entries above them are unchanged'
+  source_record: ~/workspace/board-r1589-wave/GEAR-STAGING-RECORD.md (SS7) + ~/workspace/board-r1589-wave/ZAPPER-ADDENDUM-RECORD.md
+entries:
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_melee_reinforcement.yml
+  kind: boss
+  tier_target: 140
+  changes:
+  - field: level
+    from: 100
+    to: 140
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 140'
+  upstream_sha256: a16618f11ab130614b15f193245b24f3549c5a2e23d203e3c2b3fdf6e13681cb
+  upstream_size: 451
+  patched_sha256: 552f7f72b1a562b4d11f31cee2043f67e0b3d9e0a378e81d7799685f2e5caae2
+  patched_size: 451
+  zip_sha256: 6c3f1a544b7593cd01a26a83238c3622412ff7baed0283539deb02d5ab1ea629
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_ranged_reinforcement.yml
+  kind: boss
+  tier_target: 140
+  changes:
+  - field: level
+    from: 100
+    to: 140
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 140'
+  upstream_sha256: 145f0060253640477f97a2a8390da227ef52dab3929504de7a2f336e34362b74
+  upstream_size: 499
+  patched_sha256: bebc47d333b13c20a19039baff8f2e7361f48a4342cde518881e0a630ba02d3b
+  patched_size: 499
+  zip_sha256: 0b481a71af4990606178f574e1fa5d2e0921297a865721c44ab5bd4e910b56ad
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_status_reinforcement.yml
+  kind: boss
+  tier_target: 140
+  changes:
+  - field: level
+    from: 100
+    to: 140
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 140'
+  upstream_sha256: 210690c19531e81ad0c9c1b216f8a33243c1161f72fbf9e42bcce62ecf8ba31e
+  upstream_size: 490
+  patched_sha256: a7a61e5d8a891c12871c4081b30eb733b3fd96faadfb63ee405cfb20d07060f9
+  patched_size: 490
+  zip_sha256: ad0a5b5753b682a60b32b54fb84c7b890934844f0a32a2fcbb822179c204ed7c
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_parkour_reinforcement.yml
+  kind: boss
+  tier_target: 140
+  changes:
+  - field: level
+    from: 100
+    to: 140
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 140'
+  upstream_sha256: d58c1655ca7a7161e9ec357afd5dade6e14070caca4e5360767fe783549ef35c
+  upstream_size: 442
+  patched_sha256: 2554eb76ba8edb57dbef110979165b6fd9ffc318789ca24aa42632436c4a5481
+  patched_size: 442
+  zip_sha256: 069688ec004394ee7ca5e97aeef59ca0f84db9b651bc833c85ee33300762f871
+- path: custombosses/the_binder_of_worlds/binder_of_worlds_phase_1_endermite_reinforcement.yml
+  kind: boss
+  tier_target: 140
+  changes:
+  - field: level
+    from: 100
+    to: 140
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 140'
+  upstream_sha256: 10a13ef13d29dec931094ca5f889f78ed7f86c53546cdf7060e4b3b3070d3c9c
+  upstream_size: 288
+  patched_sha256: c4492a3ee1d2dc0ccb9cb66fc235f91988b6c18a23e6eaab000bdcfde4db56b8
+  patched_size: 288
+  zip_sha256: 3f18d1537f945f9356c46f0e0339e01665b0a1934f6c09e516bbe67c21f1b152
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_melee_miniboss.yml
+  kind: boss
+  tier_target: 150
+  changes:
+  - field: level
+    from: 100
+    to: 150
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 150'
+  upstream_sha256: 53c849e8cef4d267bb3c0175370685e3011dc6c66f0d84b5da33783e0a717f89
+  upstream_size: 456
+  patched_sha256: 2af4c44ccc6605d1cfd55a973d8250ea3db2dda9458ede3d4345aa2a98ddc12b
+  patched_size: 456
+  zip_sha256: 189f9d7024bfc30ba9cd3f1c04e713f7dd2a55b100a32f08c10c6060a6787bc1
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_ranged_miniboss.yml
+  kind: boss
+  tier_target: 150
+  changes:
+  - field: level
+    from: 100
+    to: 150
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 150'
+  upstream_sha256: ccc421423b261b812424663bfe0ae910280064f9b27a665edd31d8e9b185dc93
+  upstream_size: 506
+  patched_sha256: ed1f3c9a4880b2a8782df7920f59892c9743bd490acc33b25ca530108fa3bf08
+  patched_size: 506
+  zip_sha256: b9ed4ee8e9e736674d4c96e9f04054cbc2556b54f2e42bb6c6896aa47074b4cf
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1_status_miniboss.yml
+  kind: boss
+  tier_target: 150
+  changes:
+  - field: level
+    from: 100
+    to: 150
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 150'
+  upstream_sha256: 2bac4989c894ba02c4a59036d6f0eb27032f816e6924d89fe8a6bef780901d7a
+  upstream_size: 484
+  patched_sha256: 66a0250d3caa792009472fbf60f400e92e27b80a96f6563861656357ec47aeab
+  patched_size: 484
+  zip_sha256: edac33174a3a311d496ece5d63a9904e5cb895c460f3cb3981fc39d304fab466
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_1.yml
+  kind: boss
+  tier_target: 150
+  changes:
+  - field: level
+    from: 100
+    to: 150
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 150'
+  upstream_sha256: 76d0058753f0a2a0fef26999ab38b196f388a861551dd4a8f87b0f6cd27e19a4
+  upstream_size: 7100
+  patched_sha256: 24b6c0131acb02767f337fc27afe006e139131d24e15801d31ff97a36b0b2a9e
+  patched_size: 7100
+  zip_sha256: 87b95e721ad3d3e24bd95e251233347b40f160ec53ba4c64a080932c3fbac041
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_2.yml
+  kind: boss
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: f8cb3683949c1042a69afbf849fc3e381aaaafadf153ee8a94c1a8cf38f01dfa
+  upstream_size: 964
+  patched_sha256: 04735aeab4cd1b5b60d5a2772ef32022c33f07cb45787540b761cc478d4df289
+  patched_size: 964
+  zip_sha256: afa624f05fd8601c46a25932c477e36624b778dbcd269cf427e4f9ab71e306db
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_3_enderman_reinforcement.yml
+  kind: boss
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 8726546f0a5ebdd308e09b9389bfa7596a2afade2493f2d5c7e0ece328d7c070
+  upstream_size: 290
+  patched_sha256: b6017267bfa308634ec31c8f08e3759d17cb5b4acc9e1eedfafc4355c5840ca8
+  patched_size: 290
+  zip_sha256: d3e303c3102a571f814c8b71907de25b73d1b24b57b1debaa1f8aa952dc19f23
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_3_ghast_reinforcement.yml
+  kind: boss
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 79c38e33ae5809a3a98e5ac2a4b0d0eae47f93139aad54a048dfb027c5980340
+  upstream_size: 291
+  patched_sha256: e3297780b83606466615a416ce4dfb033ba3f1f04942d1ed39d00fa0c08d5d14
+  patched_size: 291
+  zip_sha256: 9e5c59f889e159a7652cfb3e285a193519625c43a067bdd123b687ad49e9475f
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_3_shulker_reinforcement.yml
+  kind: boss
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: d7a044a8c2cbb906b9af2fc9b75eadf9361dc4cb4d62dc3248dee2f64b6567e9
+  upstream_size: 269
+  patched_sha256: 4b6fad57c5b98973a0cc859b85ed5e9df94f2965ccae70be27cc97cfbd0b8522
+  patched_size: 269
+  zip_sha256: 527ec3abe2bb309db220be8d2e7fd6acc704ab51b3071626ff44681f78d6e766
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_3.yml
+  kind: boss
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 72aad1212acb5c04f31f87e6f1d7db873a3ee93f4f83b84de124d424dfedfa1d
+  upstream_size: 5118
+  patched_sha256: d5cfe7970f5fdb1ff7a179ca4d9811bc76a9a5b53afb3215cfee03c23285beba
+  patched_size: 5118
+  zip_sha256: 3ab853755c3aa5dc9767853e28014e4cf4065b8fa2579f5caa2ff203229427b0
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_3_zapper_reinforcement_normal.yml
+  kind: boss
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 66afbf9bf8819f58ee23477a4af59cc5785e0f3de6ba169e732ff1d6485ab20e
+  upstream_size: 1400
+  patched_sha256: c6de3b3dcf2bc753102c151991733e6dee8c2d5be0ce77b8b3b606ad8743f997
+  patched_size: 1400
+  zip_sha256: 7b12de94f50a51f324585a05cdb5672db19ee00f4ccc51f912b6aa593b4eb0f6
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_3_zapper_reinforcement_hard.yml
+  kind: boss
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 4d347e2a69127fb2ce7a2675a7c4fefcdd6de540a31dcdae372993b38706a320
+  upstream_size: 1403
+  patched_sha256: e6b9ad85fbedd97e6d0d59f072e16b16b53ae781c9a148e35806b02514cd2552
+  patched_size: 1403
+  zip_sha256: 5997d183176135f13bcf93ea024d347ba39de435dfdf1a5dd84b06e554d86952
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml
+  kind: boss
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: b1c2c64861a63735dbc781f474fa9fb205bb3584b1213ec91d29f8e8341ec04d
+  upstream_size: 1403
+  patched_sha256: a44a46fe77ffe8856e3516db448fdb913670946d5904045f642a8f799229fcad
+  patched_size: 1403
+  zip_sha256: 01eedae864317aa1f33d60acd1e79aed7d25e3b14200b0555ed833881bbffbd7
+- path: custombosses/the_binder_of_worlds/em_id_binder_of_worlds_phase_4.yml
+  kind: boss
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 5e60e0e67bea81c1cbeb5a65c9fcbd99f8cfa07ed6d9941b262a44450e3ee515
+  upstream_size: 7100
+  patched_sha256: ad9268b24d48a8a392da9ec053a3e1ab0f6541b9f9b666aae4143f877251f8f3
+  patched_size: 7100
+  zip_sha256: 9831f1e629720aece43673ac22f8d37831a201dba9fb3bb76ca3fe471095f3cd
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_axe_tank_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 3b7bfaa3442d51cf1fea3df21c3e997091bb56176ba381a1cfe6bfe9341498e0
+  upstream_size: 497
+  patched_sha256: 152817223d0a8a27c0919c45bd44e4fd03860d6d67560ca691c6c9742f26c9ae
+  patched_size: 497
+  zip_sha256: ee035076a5d1df8d606eb7d654209a07d4dc40431457dafca0ec7e7134fb3434
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_boots_dps_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 00094ec61a1bb1f23ab2e2b0bd6ade0f4ee4c89bb0ff615dff57b33cf7997a3f
+  upstream_size: 560
+  patched_sha256: 8bd6451739e397b272c08796e88b7ee6fb0509f5a537cb37879466aeea1c53e1
+  patched_size: 560
+  zip_sha256: a784b38b417a5cf8b0d3963017cf92118d2b1a301fad6c07d480e95b5a8dab4b
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_boots_tank_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 659b04998d06defc3b69c3d94a40d011d8b7dba0ec2b11753e9783d39d716f11
+  upstream_size: 561
+  patched_sha256: 236eb331b02af54067c78eeac2a57decb05c5ecca50af92fa4585ee9813a95e1
+  patched_size: 561
+  zip_sha256: b86ede1cf8a87cd201a85a5c0bd849eec38ff8b7e9744cfb5168e7da6f636540
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_chestplate_dps_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 5e202c40de10693f1aa339b919f70b5fe826ac8dc26d04f474b563cf8cc93cc6
+  upstream_size: 574
+  patched_sha256: bd5d611b13d868042394e3072dccec9d89d41e7237582c70ea67229b44b46dc3
+  patched_size: 574
+  zip_sha256: dc6be9476233214077ca5d173a0497e8800ed7e0c9cc5c1d386a542f6bb23043
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_chestplate_tank_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 417c99f45826e88991891519a69acad816c9870db7ef0094602c4dfe491f4b85
+  upstream_size: 608
+  patched_sha256: 7608465fbdc7fe4b3dd620f06eb3c5324a5718bc256f58edc330dd8b7f626589
+  patched_size: 608
+  zip_sha256: 336adf61ab008b4ea53d019663350a6d999787df8df5f994d5ed9fd775419194
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_helmet_dps_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 776c807ac5b9af989572d39d19525ac74b8ddb2568320d31cdf3d81de8d2438c
+  upstream_size: 560
+  patched_sha256: 524ad6c621953c2bbe1d71ca9ae12554eedef3ff56e1d596ebd42b3002eddf69
+  patched_size: 560
+  zip_sha256: bf71b8c829ecbbeedf48e6446274f379405dbe02a8a6583c2ff430a1dc99907c
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_helmet_tank_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 9d80e95826eab9164b8d1fe36c4dbd676c2f7bbdbd691a55a46b750a3d80943b
+  upstream_size: 561
+  patched_sha256: 7fc3e752e8fd1a823f62227d06afd96963e4a9559497c09ac8833171c447083a
+  patched_size: 561
+  zip_sha256: a2377c33a7ecf1d214e643f0c30506cb61d929d955e0c272ee5d30f297eadb4e
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_leggings_dps_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: f9d96c07cb29da352293ed571ce67707e51feaf4e30ef3592fe9942ba2cdda90
+  upstream_size: 536
+  patched_sha256: 50e29b59e34beec60f1a353403f37f887054551d915c11b16125217776b2ab01
+  patched_size: 536
+  zip_sha256: ea382905f81c1f012d9d102a12f20a98dece16262fca9ca3eb112c4a1a4b72f6
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_leggings_tank_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: 2bec9f5fbbf40d0a0e6f29d6ba1f771b36df2f551a95bd59e9b280b371c4ff89
+  upstream_size: 537
+  patched_sha256: 78355598b87c5d3f9bf8f4fb01dfa684abe68ab44fdb71423d4826243a5018e7
+  patched_size: 537
+  zip_sha256: 1a45fcccebc7073c6c55428456b31945c8c900c7d78afacecefab59c2ae04f51
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_shield_tank_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: b663803b0f54fb11343aed887f7ba71d35a33b9060174a8bf3a029523be9b88f
+  upstream_size: 556
+  patched_sha256: e83805548873d439bccbcfeba1f9ab7edf2304cb690c51576faab338f693a6ac
+  patched_size: 556
+  zip_sha256: 2fcc58afca337c8982f31421eacb52be0350395824ac7d76ecf30ead166b9a19
+- path: customitems/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_drop_sword_dps_normal.yml
+  kind: item
+  difficulty: normal
+  tier_target: 160
+  changes:
+  - field: level
+    from: 100
+    to: 160
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 160'
+  upstream_sha256: f2b2587079e2c98367ec304e7030531203788c52f3a226a4224f00f6c14ac540
+  upstream_size: 539
+  patched_sha256: 1edef2da9399253a0244e33fda04e06cab922e847463154168d025d61a7132f6
+  patched_size: 539
+  zip_sha256: b05706949afaec6b3b10ebef9a3b09c1c72bc3c5aaf3b2a5f7a44cb3b06d7719
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_axe_tank_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 411f807089e50c75ef6d9f8059b99b1b7cfff230a26113025c7843efb90cba7b
+  upstream_size: 531
+  patched_sha256: 74152cf74a684a49328ce64862397043c67e22184345b0de3199448edb3ccef2
+  patched_size: 531
+  zip_sha256: 3d52d8af89c98becd26905f486eaa0ce7cd1cc92395185fc0166f66505d0af0d
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_boots_dps_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 336bf64daec1781a4dcaed34a4dff6580096137308976af808edb806a5ac354d
+  upstream_size: 567
+  patched_sha256: ead8db63d29b17aac02b3123105f99f5bebefdc271aefa7bc3a155a040b344b6
+  patched_size: 567
+  zip_sha256: 96b9767f79385fa762fa3fdb898aeb36c8b65966521d8a3413c53d39a3433a2f
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_boots_tank_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 479857aa5de300df636d53b07280614dcec73e33f7607d02be1678a4683cdc11
+  upstream_size: 595
+  patched_sha256: 07a4267ee38915e38bf092b686bda84e20ed35db6fa28dfa5f541d66c8b57c5b
+  patched_size: 595
+  zip_sha256: 897fed788c16ac57ee292a087c2d2b2c3eb64125da1e9397b5c86b064b02da93
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_chestplate_dps_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 6b05a4e74c854ebffcb5a15d6d5e0f26c3e3b87110e55632ed49f358faee455d
+  upstream_size: 581
+  patched_sha256: a1076f39909bf24e7d6739866622ab984e346b5ad9076619c7f700d95222bc07
+  patched_size: 581
+  zip_sha256: c81173e54931130cb02447ff2b311adc03e07744b6f39c6fad711214590cdd72
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_chestplate_tank_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: d4b81721a89734d695c0642af0e16287c70eb6427644e5712ec8d573a65b44e6
+  upstream_size: 642
+  patched_sha256: d72442b1258e6deddaff09142ffa30655b3da926bffbd82fee03b20550abc5e1
+  patched_size: 642
+  zip_sha256: 79bf836e706e8264da253f1e7bb28179f676a6043b6a401dab9dfe0f6b2d8d73
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_helmet_dps_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 57626abb6fb50150e09c969511716f2e32d2eec138e33e0ba374ae9223842975
+  upstream_size: 567
+  patched_sha256: c026b85ee594900bee177651859ce9140de46ed203a487519562328c972e39c1
+  patched_size: 567
+  zip_sha256: 48eaa02ce7c476a904c0ba1597d675fe1a79743b7ed990cd9c81e74764dbbff4
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_helmet_tank_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 03e9f4c27b2c786b46164c361de8a1e5fcab27d967dccdcebe31ebdfebba89f4
+  upstream_size: 595
+  patched_sha256: 001fcd872832236919799e1f74330b8ffd6cb769d21b28d07db8f625f6b7aa8e
+  patched_size: 595
+  zip_sha256: f73f0b82b47a393565cf0419dde6b0ed7e4d15dcae49639d7ea745d39572c399
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_leggings_dps_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 626ff607d036f6cdc8f5efc8891f4f58192bb5f071b16532eb6813300e01a15e
+  upstream_size: 543
+  patched_sha256: 01d1242568536e94f9bf224e0ea188a88fbd4c594c09feec7823e3475e287472
+  patched_size: 543
+  zip_sha256: 25adcc65756c1c71c87a764fce5041a13553cb3e83166973b68ca30c96a5462e
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_leggings_tank_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 01dbd7ee6425cf45342fee7c602e2326ed2772afb82149080315a2e154cf8a66
+  upstream_size: 571
+  patched_sha256: 5c0481fab3e52f36051fe8ecb933652e8e4eb205131b0f335529be3eba381e39
+  patched_size: 571
+  zip_sha256: 971d55ab5719e9a432b2d76855ad609b65e9ded9e558a35edb0f5bda810a7724
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_shield_tank_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: 90c3e54159e8ce1a4f8178fed6d576231d0c3a41a23f87305d3c0be2ec9a382d
+  upstream_size: 590
+  patched_sha256: 41d8d31c2dcb2ed26b52ef1302cc5609ce2610b7cff4d9910a057d6f80d2480b
+  patched_size: 590
+  zip_sha256: 495667b56b8c3bc780b625f2d2720aaa50dfceffbff13dfd66b6cf82777ccb1a
+- path: customitems/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_drop_sword_dps_hard.yml
+  kind: item
+  difficulty: hard
+  tier_target: 170
+  changes:
+  - field: level
+    from: 100
+    to: 170
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 170'
+  upstream_sha256: e2ed424573763ddfacb3d44e53d4fe6f200614a87d3000a0ff58ab7caa3bcb6a
+  upstream_size: 546
+  patched_sha256: 9f7fa1cb3ce55cfbd58e081efca267fc3d01166de223876de809c412a58e5007
+  patched_size: 546
+  zip_sha256: d36789e0ab36bb13d13fda9802af72421af32a968b6c1a270e134b96dd5d8161
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_axe_tank_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 99e873ff9f423ae94ff9dc377c301fc82b40ab3648e1376c43e4d8925da66f19
+  upstream_size: 533
+  patched_sha256: 660b8531e7228c1acb510e9048f223940b3718407d1f342002694d900c30cbe6
+  patched_size: 533
+  zip_sha256: 18c4a5efc48c574bd0bbf453a994744c120747a00dd8078ebb464ce0f361ca2e
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_boots_dps_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: c9e8f970678b77337faea70348c10444e1fad929310065a7f3c5f2acb88a4091
+  upstream_size: 569
+  patched_sha256: eb29e4e510db598fcc705838487812d83cc718da952bf5f2a3bafcb746989626
+  patched_size: 569
+  zip_sha256: a55c1ab375cd23cf29c2ea79e908e00c648476c9b065008d38aaaeed3c8a8b27
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_boots_tank_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 8c8a14db4290bb47ca1109408e6eee93afafad6ce9b2badb4a1036016fe605e9
+  upstream_size: 597
+  patched_sha256: c3a98298208cfe768aae8085f4c57e78c67faf46d0d2fd5cfb0447c21d8a69ad
+  patched_size: 597
+  zip_sha256: c3ad1726c4fc832ac1abe29e93ee0395d887e54332726d6aa7e599975f38d905
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_chestplate_dps_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 91dfc72c01ded4819bbf1ad6460df3dcab40a918beed255025a83e53c6994162
+  upstream_size: 583
+  patched_sha256: 8c1fd85264a351c61fd145ee4b4861be4402b0f27bb6ec27e82ce609b9723215
+  patched_size: 583
+  zip_sha256: 58175793687f57e506b0d0eb3894919f29609b1e918f2b5831bc72275241486f
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_chestplate_tank_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 8d9410b1e5fb90d17559cffcb1ee5e8f73f68bca7cb5ad0b436b67719eb4d0ea
+  upstream_size: 644
+  patched_sha256: c3f92ceb104a78d526b7cabd29ed2b1d4b3abc02cf56480846d7a925f7523ce7
+  patched_size: 644
+  zip_sha256: c69e2584b47a7938f6806d646d0f4be39afd21c076de3ea295ddb4fc018c51a5
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_helmet_dps_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 5fe037e6df7dffe5ca51be882c5d355f0664ff961406f3a9a25c7ba10cac49c0
+  upstream_size: 569
+  patched_sha256: c84d96df89312bb3f9c855e3d4d2d8e4b295ac6ce4581b7bb1734946b62fdb57
+  patched_size: 569
+  zip_sha256: d4640e6bfd12593b55d27af6c92a05c4c2a1d286a5baf827cf96db76b6d02a2e
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_helmet_tank_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 96fd963dff28dab62f13e27d317cce0cc2ccf6ac1efda2e76dea3e5ee116fcce
+  upstream_size: 597
+  patched_sha256: ba44b1dbeb47b2f3f77163d1794966cb4d73822f0d933efeb113709de4b42e77
+  patched_size: 597
+  zip_sha256: 7598566e3e27ae1855600403a66dba541631d54396b37b496bd99e3101abc581
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_leggings_dps_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: b3b52945247c5e4673eba4822ee455e7a87f744f956a230dfd4857203403dbf6
+  upstream_size: 545
+  patched_sha256: 91e021247c6abbb6257c931eaa04c104693638e398caa1ecee4101ce78151a93
+  patched_size: 545
+  zip_sha256: 22a5577b3603a1d9085fd3c50696358a7f4d6fd209291abd85fd66450856a890
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_leggings_tank_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: dba4718d441adf73b1ab0c7039b92fbf5bc584c09cbdf7110c8ff8b98043cccd
+  upstream_size: 573
+  patched_sha256: 715313acf8ef224a6386797edfc0c831eaedf61f4a1553e0d06232782c427575
+  patched_size: 573
+  zip_sha256: 82738a510372d397a8d0d6dc3b95e5759778b1733dba0ff18aa3d25329333a96
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_shield_dps_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: abba1e74b0d040f35c9d7044b410d1269319aa0ad1e62886eb59834124295d51
+  upstream_size: 586
+  patched_sha256: c966c89c6a8a4227f36720b9c95c22f39c4162c62fdbfb47565a6b2fe68bc7d2
+  patched_size: 586
+  zip_sha256: ed6d2a8547725eb0880ee3a9cb1132a55055c0f4c88f8d606e74444c675f707e
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_shield_tank_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 26bb6d27bfe2fcc602b3e387b4adbc11cba9ed0ce67830f6d14c0c703787ff27
+  upstream_size: 592
+  patched_sha256: 39c716359de78b73b1f117733c50bb809044dfc964fa9f011d526a00432027db
+  patched_size: 592
+  zip_sha256: c81cf7d94312bd636db9c593c2e928f313e6fdf0c7d187a7e1f1090b987dae0d
+- path: customitems/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_drop_sword_dps_mythic.yml
+  kind: item
+  difficulty: mythic
+  tier_target: 180
+  changes:
+  - field: level
+    from: 100
+    to: 180
+    anchor_from: 'level: 100'
+    anchor_to: 'level: 180'
+  upstream_sha256: 3dd490ac1133cd7346b787e563af3c47647ddc574dc2484c25c8d95d1ec6df5c
+  upstream_size: 548
+  patched_sha256: 6a28de0d5a4d4dedb2fa53761654c285e2e6b465ba3467ce40463a701232e1b6
+  patched_size: 548
+  zip_sha256: 131adaf27f0c587fd501b9ae284db884760255ebc69727248fe8269139e6e9ff
+- path: content_packages/binder_of_worlds_sanctum.yml
+  kind: descriptor
+  changes:
+  - field: name
+    from: '&2[lvl 100] &5The Binder Of Worlds'
+    to: '&2[lvl 140-180] &5The Binder Of Worlds'
+    anchor_from: 'name: ''&2[lvl 100] &5The Binder Of Worlds'''
+    anchor_to: 'name: ''&2[lvl 140-180] &5The Binder Of Worlds'''
+  - field: contentLevel
+    from: 50
+    to: 140
+    anchor_from: 'contentLevel: 50'
+    anchor_to: 'contentLevel: 140'
+  upstream_sha256: 226dc99ba59c9f4d23df116141d56b8505f739f9f89a790cf7ba253c27cfffd2
+  upstream_size: 1201
+  patched_sha256: f734f2f5cb37e8aa275abb9dafe00df2fb9ac88adcbbc3bba1014657c857a285
+  patched_size: 1206
+  zip_note: zip carries only a 38 B dungeonVersion stub for this path; the operative descriptor is the live file (EM setup output)
+- path: powers/the_binder_of_worlds/normal/em_id_the_binder_of_worlds_ray_towers_p3_normal.yml
+  kind: power
+  section: addendum-zapper-fix
+  changes:
+  - field: sValue (SUMMON_REINFORCEMENT reinforcement filename, one per ray tower)
+    from: binder_of_worlds_phase_3_zapper_reinforcement_normal.yml
+    to: em_id_binder_of_worlds_phase_3_zapper_reinforcement_normal.yml
+    anchor_from: '      sValue: binder_of_worlds_phase_3_zapper_reinforcement_normal.yml'
+    anchor_to: '      sValue: em_id_binder_of_worlds_phase_3_zapper_reinforcement_normal.yml'
+    occurrences: 4
+  upstream_sha256: 0d2ecf95e11716dd4cdbd3ff4f8c876ceb7268852ecf3589f506153763b27c00
+  upstream_size: 4158
+  patched_sha256: 2ee8b1162cd3265cabf84666bba7aa033b5f07d9c6a5f13ec957b089bc04229b
+  patched_size: 4182
+  pack_pull_sha256: ed8c9f46da007998efb37ce58d1c76920392613ad2dcd7c04aebb27ba0822a6c
+  pack_pull_note: Nov 30 2026 pack pull bytes (quoted sValue form); same 4 unprefixed references - provenance that the defect predates any local edit. Upstream hash keys on the LIVE bytes (EM re-serialization), like every other entry.
+- path: powers/the_binder_of_worlds/hard/em_id_the_binder_of_worlds_ray_towers_p3_hard.yml
+  kind: power
+  section: addendum-zapper-fix
+  changes:
+  - field: sValue (SUMMON_REINFORCEMENT reinforcement filename, one per ray tower)
+    from: binder_of_worlds_phase_3_zapper_reinforcement_hard.yml
+    to: em_id_binder_of_worlds_phase_3_zapper_reinforcement_hard.yml
+    anchor_from: '      sValue: binder_of_worlds_phase_3_zapper_reinforcement_hard.yml'
+    anchor_to: '      sValue: em_id_binder_of_worlds_phase_3_zapper_reinforcement_hard.yml'
+    occurrences: 4
+  upstream_sha256: 493084a675489949538c673b99dc13a48f195dbac9477385c9200a80f31e0194
+  upstream_size: 4150
+  patched_sha256: 05ba18d44bfba7abda0a67ad0ebc0125d4a0a5df32c89573caaa226d1aff9fc7
+  patched_size: 4174
+  pack_pull_sha256: 54762465f396de899289e0439a56087ab99266a4255b015a29a497914f6c1799
+  pack_pull_note: Nov 30 2026 pack pull bytes (quoted sValue form); same 4 unprefixed references - provenance that the defect predates any local edit. Upstream hash keys on the LIVE bytes (EM re-serialization), like every other entry.
+- path: powers/the_binder_of_worlds/mythic/em_id_the_binder_of_worlds_ray_towers_p3_mythic.yml
+  kind: power
+  section: addendum-zapper-fix
+  changes:
+  - field: sValue (SUMMON_REINFORCEMENT reinforcement filename, one per ray tower)
+    from: binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml
+    to: em_id_binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml
+    anchor_from: '      sValue: binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml'
+    anchor_to: '      sValue: em_id_binder_of_worlds_phase_3_zapper_reinforcement_mythic.yml'
+    occurrences: 4
+  upstream_sha256: d1fb02b969cfb571bc3a9cc182650966cbd8ee30fbb3a7dcbb099644a9ff787b
+  upstream_size: 4158
+  patched_sha256: fdd45b7cda7ed2775b4e046b5ef92d40ec9917688c3bcf46f9b92a096864657f
+  patched_size: 4182
+  pack_pull_sha256: 5824fb65ec09a28b762ba3ebcac882a6a10c34661d5fc59e8eb326b869827f51
+  pack_pull_note: Nov 30 2026 pack pull bytes (quoted sValue form); same 4 unprefixed references - provenance that the defect predates any local edit. Upstream hash keys on the LIVE bytes (EM re-serialization), like every other entry.
