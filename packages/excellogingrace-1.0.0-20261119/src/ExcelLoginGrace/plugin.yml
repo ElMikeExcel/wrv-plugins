@@ -1,0 +1,14 @@
+name: ExcelLoginGrace
+version: 1.0.0
+main: com.winkreyes.excellogingrace.ExcelLoginGrace
+api-version: "1.21"
+author: WinkReyesValley
+description: "Login grace period (D132, Mike Nov 19 2026): 10 seconds of no-damage protection on login/reconnect in all worlds; ends early on the player's first move or attack (Nether precedent: protection holds until the player hits something)."
+commands:
+  logingrace:
+    description: ExcelLoginGrace admin.
+    usage: /logingrace <status [player]|reload>
+permissions:
+  excelgrace.admin:
+    description: Run /logingrace status and reload.
+    default: op
