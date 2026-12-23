@@ -1,0 +1,56 @@
+# ExcelEMFixes v90 — CHANGELOG
+
+Single-version increment v89 -> v90 on the cumulative ExcelEMFixes
+lineage. v90 is v89 plus one new module, class-loot-credit-watch,
+shipped OFF. Built Dec 22, 2026 for review; not installed (no
+install packet in this package).
+
+## Added
+- Module `class-loot-credit-watch` (no commands, no permissions, no
+  data files). On each death of an instanced boss whose config has
+  classLoot on (and EliteMobs' global class loot on), it writes one
+  log line per damager: boss id and name, player, recorded damage,
+  encounter max health, the denominator's source, the damager's
+  share, PASS/FAIL/UNKNOWN against the gate, and the damager's
+  dungeon lockout state for that kill (FRESH / ALREADY_LOCKED /
+  NONE / UNKNOWN). Makes EliteMobs 10.9.29's silent class-loot
+  contribution gate (`ClassLootCoverage.dropLoot`: recorded damage /
+  encounter max health >= 0.1) visible in the log.
+- Optional player warning (`warn-players`, default false): each
+  damager who FAILED the gate and was freshly locked out by the kill
+  (or whose lockout state cannot be read) gets one chat message with
+  their exact share and the required share.
+- Config: new section `modules.class-loot-credit-watch` with
+  `enabled: false`, `gate-share: 0.1`, `warn-players: false`,
+  `warn-message: "..."`.
+- Core: `FixModule.enabledByDefault()` (default true). The core now
+  uses it when `modules.<id>.enabled` is absent; only
+  class-loot-credit-watch returns false, so a live config without
+  the new section keeps the module off. Every other module's
+  behaviour is unchanged (they all still default to true).
+
+## Unchanged / safety
+- Observability only: the module generates, moves and duplicates no
+  loot, changes no loot, damage or lockout behaviour, and never
+  cancels or modifies any event (MONITOR priority, read-only).
+- EliteMobs stays a softdepend; the module's EliteMobs-typed listener
+  is loaded only when EliteMobs is present and enabled.
+- No other module's source changed. Compile baseline unchanged
+  (EliteMobs 10.9.10 compile jar); `getEncounterMaxHealth()` (10.9.29)
+  is bound by reflection and degrades to "share unavailable" when
+  missing.
+- Rollback = restore the v89 jar; the new config section can stay
+  (harmless) or be removed.
+
+## Tests (local Windows build, Dec 22, 2026)
+- ClassLootCreditWatchTest: 95/95 PASS (Binder scale: exactly 10%
+  PASS, 9% FAIL, 11% PASS; zero damagers; zero/unavailable
+  denominators; toggle off; scope; warnings; settings; shipped
+  config; observability source guard).
+- Full run-tests.sh: TestMain 2798 passed / 9 failed — the same 9
+  pre-existing harness failures as v89 (8x deploy/*.yml cwd + 1 stale
+  v79 version expectation); failure set identical to an untouched
+  v89 baseline run on the same machine. Gear-set suites all pass.
+- API linkage probe: all 12 EliteMobs members used resolve on the
+  publisher EliteMobs-10.9.29.jar; getEncounterMaxHealth found.
+- Build deterministic: two consecutive builds byte-identical.
