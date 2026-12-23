@@ -1,0 +1,21 @@
+# ExcelTestGear — tester lock list.
+# A player is a tester when ANY of these match: their UUID is in tester-uuids,
+# their exact (case-insensitive) name is in tester-names, or they hold the
+# exceltestgear.use permission (default: op).
+# Non-testers can never hold, pick up, wear, or use a tagged TEST GEAR item:
+# the guard removes tagged items from non-tester inventories on sight.
+testers:
+  names:
+    - MikeExcel
+    - ".MikeExcel"
+    - RigBot
+  uuids:
+    - "7401bc22-d42a-4492-a451-374bd12d9e2c"
+    - "00000000-0000-0000-0009-01feb74ea7be"
+    # RigBot offline-mode UUID (Java UUID.nameUUIDFromBytes of "OfflinePlayer:RigBot")
+    - "954ada36-c87f-37b8-a996-14b0fe20cb4b"
+# Fraction of incoming damage a wearer of any tagged armor piece takes.
+# 0.01 = 99% reduction ("near-immunity"). The armor attributes do the rest.
+armor-damage-multiplier: 0.01
+# How often (ticks) the inventory sweep re-checks online players. 100 = 5s.
+sweep-period-ticks: 100
