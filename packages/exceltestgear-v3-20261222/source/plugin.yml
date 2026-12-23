@@ -1,0 +1,15 @@
+name: ExcelTestGear
+version: v3
+main: com.winkreyes.exceltestgear.ExcelTestGear
+api-version: '1.21'
+author: Excel (Wink Reyes Valley)
+description: 'Tester-only TEST GEAR: a huge-damage test sword, a long-range test bow, and near-immunity test armor, locked to tester accounts. Internal proof tooling — never player content.'
+commands:
+  testgear:
+    description: Give, clear, or check the tester-only TEST GEAR set
+    usage: /testgear [give|clear|status]
+    permission: exceltestgear.use
+permissions:
+  exceltestgear.use:
+    description: Use /testgear and hold TEST GEAR (tester accounts also match the config list)
+    default: op
