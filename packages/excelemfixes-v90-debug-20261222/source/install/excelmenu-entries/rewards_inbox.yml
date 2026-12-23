@@ -1,0 +1,57 @@
+# ExcelMenu 2.0 registry entry — Rewards (ExcelEMFixes v87 Rewards Inbox).
+# INSTALL-PACKET DROP-IN: shipped in the ExcelEMFixes build tree, not in
+# the ExcelEMFixes jar. The installer copies this file to
+# plugins/ExcelMenu/entries/ and runs /excelmenu reload. ExcelMenu
+# renders it for Java (chest GUI) and Bedrock (form) from this one entry.
+#
+# The waiting count comes from ExcelEMFixes' PlaceholderAPI expansion
+# (identifier excelrewards), which reads the Rewards Inbox registry, so
+# any future reward source is counted with no change to this file:
+#   %excelrewards_status%  -> waiting / none
+#   %excelrewards_waiting% -> the number waiting
+#
+# The existing boss_rewards entry ("My Boss Rewards", [player] bossrewards)
+# also lands in the inbox from v87 on; keep both or retire boss_rewards —
+# the installer's call (see DELIVERY.md).
+id: rewards_inbox
+menu: server_menu
+group: me
+order: 79
+order-bedrock: 129
+icon: CHEST
+label: '&6&lRewards'
+lore:
+  - '&7Everything saved for you, in one place'
+  - '&7Boss loot, rewards chest items and weapon picks'
+action:
+  - '[close]'
+  - '[player] rewards'
+requires-plugin: ExcelEMFixes
+status-placeholder: '%excelrewards_status%'
+states:
+  'waiting':
+    icon: CHEST_MINECART
+    label: '&6&lRewards &e(%excelrewards_waiting% waiting)'
+    lore:
+      - '&e%excelrewards_waiting% reward(s) waiting for you'
+      - '&7Tap to claim them'
+    action:
+      - '[close]'
+      - '[player] rewards'
+  'none':
+    icon: CHEST
+    label: '&6&lRewards'
+    lore:
+      - '&7Nothing waiting right now'
+      - '&7Boss loot, rewards chest items and weapon picks'
+    action:
+      - '[close]'
+      - '[player] rewards'
+  'default':
+    icon: CHEST
+    label: '&6&lRewards'
+    lore:
+      - '&7Everything saved for you, in one place'
+    action:
+      - '[close]'
+      - '[player] rewards'
